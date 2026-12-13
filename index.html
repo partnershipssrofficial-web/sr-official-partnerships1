@@ -3,116 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR Official Partnerships — Sponsorship Portal</title>
+  <title>SR Official — Order &amp; Live Status Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200" style="font-family: 'Inter', sans-serif;">
-  <!-- Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-extrabold text-sm flex items-center justify-center shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center font-extrabold text-emerald-400 text-sm shrink-0">
           SR
-        </span>
+        </div>
         <div class="min-w-0">
-          <p class="text-sm font-extrabold text-white truncate">SR Official Partnerships</p>
+          <h1 class="text-sm sm:text-base font-bold text-white truncate">SR Official Partnerships</h1>
           <p class="text-[11px] text-slate-400 truncate">@aftab_ssc • 527K+ Subs • 9M+ Monthly Views</p>
         </div>
       </div>
+
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="openAdminModalBtn"
+        <button type="button" id="toggleOwnerBtn"
                 class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition">
           Owner Panel
         </button>
-        <a href="#book"
-           class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">
+        <a href="#orderSection"
+           class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
           Book Slot
         </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
-    <!-- Hero & Direct Order Form -->
-    <section id="book" class="grid lg:grid-cols-12 gap-6 items-start">
-      <!-- Channel Overview -->
-      <div class="lg:col-span-6 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-          Official Sponsorship Portal • 2026
-        </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-          Sponsor <span class="text-emerald-400">@aftab_ssc</span> &amp; Reach 9M+ Monthly Viewers
-        </h1>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          High-retention Shorts and dedicated Long-Form integrations reaching active adult audiences across MENA (77% in the last 28 days) and the United States (9.9%).
-        </p>
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <!-- Toast / Inline Notification Banner -->
+    <div id="noticeBanner" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200"></div>
 
-        <div class="grid grid-cols-3 gap-3">
-          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5">
-            <p class="text-xs text-slate-400">Subscribers</p>
-            <p class="text-lg sm:text-xl font-extrabold text-white mt-0.5">527K+</p>
-          </div>
-          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5">
-            <p class="text-xs text-slate-400">Monthly Views</p>
-            <p class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">9M+</p>
-          </div>
-          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3.5">
-            <p class="text-xs text-slate-400">Adult Audience</p>
-            <p class="text-lg sm:text-xl font-extrabold text-sky-400 mt-0.5">100%</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <a href="https://youtube.com/@aftab_ssc?si=MK5Qijb45CM8yOrt"
-             target="_blank" rel="noopener noreferrer"
-             class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-white transition">
-            Visit YouTube Channel
-          </a>
-          <a href="mailto:partnerships.srofficial@gmail.com"
-             class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-emerald-300 transition">
-            partnerships.srofficial@gmail.com
-          </a>
-        </div>
-
-        <!-- Audience Geography Summary -->
-        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-2">
-          <p class="text-xs font-semibold text-sky-300 uppercase">Verified Audience Geography</p>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            <strong>Last 28 Days:</strong> Algeria 17.9% • Iraq 16.2% • Saudi Arabia 12.3% • Egypt 11.4% • United States 9.9% • Morocco 7.1% • Jordan 4.9% • Tunisia 3.2% • Oman 2.1% • Palestine 1.9%
-          </p>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            <strong>Last 365 Days:</strong> Algeria 20.8% • Iraq 20.5% • United States 10.6% • Saudi Arabia 10.2% • Egypt 7.4% • Morocco 6.5% • Jordan 4.3% • Syria 3.4% • Palestine 1.9% • Oman 1.8%
+    <!-- Place New Order + Payment Details (Original Clean Order First) -->
+    <section id="orderSection" class="grid lg:grid-cols-5 gap-5">
+      <!-- Order Submission Form (Posts natively to Formspree via hidden iframe) -->
+      <div class="lg:col-span-3 rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">Submit New Sponsorship Order</h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Pay 100% upfront below, submit your TXID, and track live status (<span class="text-amber-300 font-semibold">Pending</span> → <span class="text-emerald-300 font-semibold">Successful</span>).
           </p>
         </div>
-      </div>
 
-      <!-- Direct Order & Payment Card -->
-      <div class="lg:col-span-6 rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <h2 class="text-lg sm:text-xl font-bold text-white">Place Direct Sponsorship Order</h2>
-            <p class="text-xs text-slate-400 mt-0.5">
-              Pay 100% upfront below, submit your TXID, and track live status (<strong class="text-amber-300">Pending</strong> → <strong class="text-emerald-300">Successful</strong>).
-            </p>
-          </div>
-          <span id="syncModeBadge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[10px] font-semibold text-slate-300 shrink-0">
-            Formspree + Local
-          </span>
-        </div>
+        <form id="orderForm" action="https://formspree.io/f/xljnbbja" method="POST" target="formspreeTarget" class="space-y-3">
+          <input type="hidden" name="orderId" id="formOrderId" value="" />
+          <input type="hidden" name="status" value="Pending" />
 
-        <form id="orderForm" class="space-y-3">
           <div class="grid sm:grid-cols-2 gap-3">
-            <input id="brandName" type="text" required placeholder="Brand / Company Name"
+            <input id="brandInput" name="brand" type="text" required placeholder="Brand / Company Name"
                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-            <input id="contactEmail" type="email" required placeholder="Your Business Email"
+            <input id="emailInput" name="email" type="email" required placeholder="Business Email"
                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
           </div>
 
-          <select id="packageSelect" aria-label="Select sponsorship package"
+          <select id="packageInput" name="package" aria-label="Select Package"
                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500">
             <option value="Single Short Video ($600 - $700)">Single Short Video ($600 – $700)</option>
             <option value="3x Shorts Pack ($1,700 - $1,950)">3x Shorts Pack ($1,700 – $1,950)</option>
@@ -122,201 +77,180 @@
             <option value="3x Long Videos 4–8 Min ($3,300 - $4,300)">3x Long Videos 4–8 Min ($3,300 – $4,300)</option>
             <option value="Single Long Video 8–20 Min ($2,000 - $3,000)">Single Long Video 8–20 Min ($2,000 – $3,000)</option>
             <option value="3x Long Videos 8–20 Min ($5,500 - $8,100)">3x Long Videos 8–20 Min ($5,500 – $8,100)</option>
-            <option value="Monthly Retainer Contract (Custom Quote)">Monthly Retainer Contract (Custom Quote)</option>
+            <option value="Monthly Retainer Contract (Custom)">Monthly Retainer Contract (Custom)</option>
           </select>
 
           <div class="grid sm:grid-cols-2 gap-3">
-            <select id="paymentMethod" aria-label="Select payment method"
+            <select id="paymentInput" name="paymentMethod" aria-label="Select Payment Method"
                     class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500">
               <option value="USDT (TRC20)">USDT — Tron (TRC20)</option>
               <option value="Binance Pay (ID: 1191555183)">Binance Pay (ID: 1191555183)</option>
             </select>
-            <input id="txidInput" type="text" required placeholder="Payment TXID / Reference"
+            <input id="txidInput" name="txid" type="text" required placeholder="Payment TXID / Reference"
                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
           </div>
 
-          <textarea id="orderNotes" rows="2" required placeholder="Product URL, target launch date & key talking points..."
+          <textarea id="notesInput" name="notes" rows="2" required placeholder="Product URL, publish date & campaign notes..."
                     class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
 
           <button type="submit"
                   class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
-            Submit Order (Starts as Pending)
+            Submit Order &amp; Generate Tracking ID
           </button>
         </form>
+        <iframe id="formspreeTarget" name="formspreeTarget" title="Formspree submission target" class="hidden"></iframe>
+      </div>
 
-        <div id="statusMessage" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-200"></div>
+      <!-- Upfront Payment Details with QR Codes -->
+      <div class="lg:col-span-2 rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+        <h3 class="text-base font-bold text-white">Official Payment Channels</h3>
 
-        <!-- Payment Details with QR Codes -->
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-3">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-amber-400">Payment 1: USDT • Tron (TRC20)</span>
-              <button type="button" id="copyTrc20Btn"
-                      class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-amber-300 shrink-0 transition">
-                Copy TRC20
-              </button>
-            </div>
-            <div class="mt-2 flex items-center gap-3">
-              <div id="trc20Qr" class="w-20 h-20 rounded-lg bg-white p-1.5 shrink-0 flex items-center justify-center overflow-hidden"></div>
-              <p id="trc20Address" class="font-mono text-[11px] text-slate-200 break-all select-all leading-relaxed">
-                TDgg7uHWHMfGWTELups891X7HQSDy99VL1
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-amber-400">Payment 1: USDT • Tron (TRC20)</span>
+            <button type="button" data-copy="TDgg7uHWHMfGWTELups891X7HQSDy99VL1"
+                    class="copy-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-amber-300 shrink-0 transition">
+              Copy TRC20
+            </button>
+          </div>
+          <div class="flex items-center gap-3">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=TDgg7uHWHMfGWTELups891X7HQSDy99VL1"
+                 onerror="this.src='https://placehold.co/80x80/0f172a/fbbf24?text=TRC20'"
+                 alt="USDT TRC20 QR Code"
+                 class="w-16 h-16 rounded-lg bg-white p-1 shrink-0 object-contain" />
+            <p class="font-mono text-[11px] text-slate-200 break-all select-all leading-relaxed">
+              TDgg7uHWHMfGWTELups891X7HQSDy99VL1
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-yellow-300">Payment 2: Binance Pay ID</span>
+            <button type="button" data-copy="1191555183"
+                    class="copy-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-yellow-300 shrink-0 transition">
+              Copy Binance ID
+            </button>
+          </div>
+          <div class="flex items-center gap-3">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=1191555183"
+                 onerror="this.src='https://placehold.co/80x80/0f172a/fde047?text=PAY'"
+                 alt="Binance Pay QR Code"
+                 class="w-16 h-16 rounded-lg bg-white p-1 shrink-0 object-contain" />
+            <div class="min-w-0">
+              <p class="font-mono text-sm font-bold text-white select-all">1191555183</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                Scan QR or copy Binance Pay ID for 100% upfront checkout.
               </p>
             </div>
           </div>
-
-          <div class="border-t border-slate-800 pt-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-yellow-300">Payment 2: Binance Pay ID</span>
-              <button type="button" id="copyBinanceBtn"
-                      class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-yellow-300 shrink-0 transition">
-                Copy Binance ID
-              </button>
-            </div>
-            <div class="mt-2 flex items-center gap-3">
-              <div id="binanceQr" class="w-20 h-20 rounded-lg bg-white p-1.5 shrink-0 flex items-center justify-center overflow-hidden"></div>
-              <div>
-                <p id="binancePayId" class="font-mono text-xs font-bold text-slate-100 select-all">1191555183</p>
-                <p class="text-[11px] text-slate-400 mt-0.5">Scan QR or copy Binance Pay ID for 100% upfront checkout.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Client Live Order Tracker -->
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2">
-          <p class="text-xs font-semibold text-white">Live Order Status Lookup</p>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="trackOrderInput" type="text" placeholder="Order ID (e.g. ORD-1001)"
-                   class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-            <button type="button" id="trackOrderBtn"
-                    class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold shrink-0 transition">
-              Check Status
-            </button>
-          </div>
-          <div id="trackResult" class="hidden rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-slate-200"></div>
         </div>
       </div>
     </section>
 
-    <!-- Rate Card & Packages -->
-    <section id="packages" class="space-y-5">
+    <!-- Client Order Tracking Card (Placed neatly under Payment) -->
+    <section class="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
       <div>
-        <h2 class="text-2xl font-extrabold text-white">Packages &amp; Rate Card</h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-          Click any package below to auto-select it in the booking form.
+        <h2 class="text-lg sm:text-xl font-bold text-white">Track Submitted Order</h2>
+        <p class="text-xs text-slate-400 mt-1">
+          Enter your Order ID (for example <span class="font-mono text-slate-200">ORD-1001</span>) to see live status: <span class="text-amber-300 font-medium">Pending</span>, <span class="text-emerald-300 font-medium">Successful</span>, or <span class="text-rose-300 font-medium">Declined</span>.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-5">
-        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
-          <p class="text-xs font-semibold text-emerald-400 uppercase">Shorts Packages</p>
-          <h3 class="text-lg font-bold text-white">Vertical Short-Form</h3>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
-            <li><button type="button" data-pick-package="Single Short Video ($600 - $700)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-emerald-300 transition"><span>1x Short</span><span class="font-bold text-emerald-400">$600 – $700</span></button></li>
-            <li><button type="button" data-pick-package="3x Shorts Pack ($1,700 - $1,950)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-emerald-300 transition"><span>3x Shorts Pack</span><span class="font-bold text-emerald-400">$1,700 – $1,950</span></button></li>
-            <li><button type="button" data-pick-package="10x Shorts Pack ($5,200 - $6,000)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-emerald-300 transition"><span>10x Shorts Pack</span><span class="font-bold text-emerald-400">$5,200 – $6,000</span></button></li>
-            <li><button type="button" data-pick-package="20x Shorts Pack ($9,600 - $11,200)" class="w-full flex justify-between hover:text-emerald-300 transition"><span>20x Shorts Pack</span><span class="font-bold text-emerald-400">$9,600 – $11,200</span></button></li>
-          </ul>
-        </div>
-
-        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
-          <p class="text-xs font-semibold text-sky-400 uppercase">Long Video • Tier 1 &amp; 2</p>
-          <h3 class="text-lg font-bold text-white">Dedicated Integrations</h3>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
-            <li><button type="button" data-pick-package="Single Long Video 4–8 Min ($1,200 - $1,600)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-sky-300 transition"><span>1x Long (4–8 Min)</span><span class="font-bold text-sky-400">$1,200 – $1,600</span></button></li>
-            <li><button type="button" data-pick-package="3x Long Videos 4–8 Min ($3,300 - $4,300)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-sky-300 transition"><span>3x Long (4–8 Min)</span><span class="font-bold text-sky-400">$3,300 – $4,300</span></button></li>
-            <li><button type="button" data-pick-package="Single Long Video 8–20 Min ($2,000 - $3,000)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-amber-300 transition"><span>1x Long (8–20 Min)</span><span class="font-bold text-amber-400">$2,000 – $3,000</span></button></li>
-            <li><button type="button" data-pick-package="3x Long Videos 8–20 Min ($5,500 - $8,100)" class="w-full flex justify-between hover:text-amber-300 transition"><span>3x Long (8–20 Min)</span><span class="font-bold text-amber-400">$5,500 – $8,100</span></button></li>
-          </ul>
-        </div>
-
-        <div class="rounded-2xl bg-slate-900 border border-emerald-500/40 p-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-2">
-            <p class="text-xs font-semibold text-emerald-400 uppercase">Campaign Terms</p>
-            <h3 class="text-lg font-bold text-white">Monthly Retainer &amp; Delivery</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Every video includes a private Unlisted draft preview, up to 2 minor revisions, pinned comment link placement, and a 24–48 hour post-publish report.
-            </p>
-          </div>
-          <button type="button" data-pick-package="Monthly Retainer Contract (Custom Quote)"
-                  class="py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition">
-            Request Custom Monthly Quote
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Owner Order Control Panel (Toggleable from Header) -->
-    <section id="adminSection" class="hidden rounded-2xl bg-slate-900 border border-emerald-500/30 p-5 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg font-bold text-white">Owner Order Management Panel</h2>
-          <p class="text-xs text-slate-400">
-            Mark orders as <strong class="text-emerald-300">Successful</strong> or <strong class="text-rose-300">Declined</strong> after verifying TXID in Binance/Tronscan.
-          </p>
-        </div>
-        <button type="button" id="closeAdminModalBtn"
-                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-semibold transition">
-          Hide Panel
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input id="trackInput" type="text" placeholder="Enter Order ID (e.g. ORD-1001)"
+               class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+        <button type="button" id="trackBtn"
+                class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-bold text-xs sm:text-sm shrink-0 transition">
+          Check Status
         </button>
       </div>
 
-      <!-- Optional Cloud Sync Endpoint (Google Apps Script Web App URL) -->
-      <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2">
-        <label for="cloudApiInput" class="block text-xs font-semibold text-sky-300">
-          Live Cross-Device Sync URL (Google Apps Script Web App)
-        </label>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="cloudApiInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
-                 class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white font-mono placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-          <button type="button" id="saveCloudApiBtn"
-                  class="px-3.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold shrink-0 transition">
-            Connect Live Sync
-          </button>
-          <button type="button" id="refreshOrdersBtn"
-                  class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold shrink-0 transition">
-            Refresh
-          </button>
+      <!-- Visual Progress Result -->
+      <div id="trackResultCard" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p id="trackResultTitle" class="text-sm font-bold text-white"></p>
+            <p id="trackResultMeta" class="text-xs text-slate-400 mt-0.5"></p>
+          </div>
+          <span id="trackResultBadge" class="px-3 py-1 rounded-full border text-xs font-semibold"></span>
         </div>
-        <p class="text-[11px] text-slate-400">
-          Once connected, clicking <strong>Successful</strong> here updates the status globally for clients on any phone.
+
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px] font-semibold">
+          <div id="stepSubmitted" class="rounded-lg border px-2 py-2">1. Submitted</div>
+          <div id="stepPending" class="rounded-lg border px-2 py-2">2. Pending Review</div>
+          <div id="stepFinal" class="rounded-lg border px-2 py-2">3. Successful</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages & Rate Card (Restored Clean Grid) -->
+    <section class="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold text-white">Packages &amp; Rate Card</h2>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Transparent pricing for single integrations, discounted multi-video packs, and monthly retainers.
         </p>
       </div>
 
-      <!-- Summary Counters -->
-      <div class="grid grid-cols-3 gap-2.5 text-xs">
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
-          <p class="text-amber-300">Pending</p>
-          <p id="statPending" class="text-lg font-extrabold text-amber-300 mt-0.5">0</p>
+      <div class="grid sm:grid-cols-2 gap-4 text-xs">
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+          <p class="text-[11px] font-bold tracking-wider uppercase text-emerald-400">Shorts Packages</p>
+          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">Single Short Video</span><span class="font-semibold text-white">$600 – $700</span></div>
+          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">3x Shorts Pack</span><span class="font-semibold text-white">$1,700 – $1,950</span></div>
+          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">10x Shorts Pack</span><span class="font-semibold text-white">$5,200 – $6,000</span></div>
+          <div class="flex justify-between gap-2 pt-1"><span class="text-slate-300">20x Shorts Pack</span><span class="font-semibold text-white">$9,600 – $11,200</span></div>
         </div>
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
-          <p class="text-emerald-300">Successful</p>
-          <p id="statSuccess" class="text-lg font-extrabold text-emerald-300 mt-0.5">0</p>
-        </div>
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
-          <p class="text-rose-300">Declined</p>
-          <p id="statDeclined" class="text-lg font-extrabold text-rose-300 mt-0.5">0</p>
+
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+          <p class="text-[11px] font-bold tracking-wider uppercase text-sky-400">Long-Form &amp; Retainers</p>
+          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">Single Long (4–8 Min)</span><span class="font-semibold text-white">$1,200 – $1,600</span></div>
+          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">3x Long (4–8 Min)</span><span class="font-semibold text-white">$3,300 – $4,300</span></div>
+          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">Single Long (8–20 Min)</span><span class="font-semibold text-white">$2,000 – $3,000</span></div>
+          <div class="flex justify-between gap-2 pt-1"><span class="text-slate-300">3x Long (8–20 Min)</span><span class="font-semibold text-white">$5,500 – $8,100</span></div>
         </div>
       </div>
-
-      <div id="adminOrdersList" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
     </section>
-  </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-400 px-4">
-    © 2026 SR Official Partnerships • partnerships.srofficial@gmail.com
+    <!-- Owner Panel (Hidden by default; mark Pending orders Successful or Declined + optional Cloud Sync URL) -->
+    <section id="ownerSection" class="hidden rounded-2xl bg-slate-900 border border-emerald-500/30 p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-white">Owner Review &amp; Status Control</h2>
+          <p class="text-xs text-slate-400">
+            Click <span class="text-emerald-300 font-semibold">Successful</span> after confirming payment, or connect a Google Apps Script Web App URL for cross-device live sync.
+          </p>
+        </div>
+        <span id="ownerPendingBadge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+          0 Pending
+        </span>
+      </div>
+
+      <!-- Optional Cross-Device Google Apps Script URL -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="cloudEndpointInput" type="url" placeholder="Optional: Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)"
+  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-400 px-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-center gap-2.5">
+      <a href="https://wa.me/601174859137"
+         target="_blank" rel="noopener noreferrer"
+         class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold text-xs transition">
+        WhatsApp: +601174859137
+      </a>
+      <a href="mailto:partnerships.srofficial@gmail.com"
+         class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs transition">
+        Email: partnerships.srofficial@gmail.com
+      </a>
+    </div>
+    <p>© 2026 SR Official Partnerships • Live Order Tracker</p>
   </footer>
 
   <script>
-    // Primary Formspree endpoint connected to partnerships.srofficial@gmail.com & WhatsApp
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xljnbbja';
-    // Optional default Google Apps Script Web App URL for global cross-device status sync
-    const DEFAULT_CLOUD_SYNC_URL = '';
+    const ORDERS_KEY = 'sr_tracker_orders_v1';
+    const CLOUD_KEY = 'sr_tracker_cloud_url_v1';
 
-    const STORAGE_KEY = 'sr_official_modern_orders_v2';
-    const CLOUD_URL_KEY = 'sr_official_cloud_sync_url_v1';
-
+    /**
+     * Safely read JSON data from localStorage.
+     */
     function loadJson(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -326,155 +260,131 @@
       }
     }
 
+    /**
+     * Safely persist JSON data to localStorage.
+     */
     function saveJson(key, value) {
       try {
         localStorage.setItem(key, JSON.stringify(value));
       } catch (err) {
-        // Ignore storage errors
+        // Ignore storage quota errors in restricted browsers
       }
     }
 
-    let orders = loadJson(STORAGE_KEY, []);
-
-    function getCloudUrl() {
-      try {
-        return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_SYNC_URL).trim();
-      } catch (err) {
-        return DEFAULT_CLOUD_SYNC_URL;
-      }
-    }
-
-    function escapeHtml(value) {
-      return String(value || '')
+    /**
+     * Escape HTML characters before rendering user-provided text.
+     */
+    function escapeHtml(text) {
+      return String(text || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
 
-    function showStatus(text) {
-      const box = document.getElementById('statusMessage');
-      box.textContent = text;
-      box.classList.remove('hidden');
+    /**
+     * Show an inline notification banner instead of native alert().
+     */
+    function showNotice(message) {
+      const banner = document.getElementById('noticeBanner');
+      banner.textContent = message;
+      banner.classList.remove('hidden');
     }
 
-    function updateSyncBadge() {
-      const badge = document.getElementById('syncModeBadge');
-      const url = getCloudUrl();
-      if (url) {
-        badge.textContent = 'Live Cloud Sync ON';
-        badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-semibold text-emerald-300 shrink-0';
+    const orders = loadJson(ORDERS_KEY, []);
+
+    function getCloudUrl() {
+      try {
+        return (localStorage.getItem(CLOUD_KEY) || '').trim();
+      } catch (err) {
+        return '';
+      }
+    }
+
+    /**
+     * Render visual status card for a tracked order object.
+     */
+    function displayTrackedOrder(order) {
+      const card = document.getElementById('trackResultCard');
+      const title = document.getElementById('trackResultTitle');
+      const meta = document.getElementById('trackResultMeta');
+      const badge = document.getElementById('trackResultBadge');
+      const stepSubmitted = document.getElementById('stepSubmitted');
+      const stepPending = document.getElementById('stepPending');
+      const stepFinal = document.getElementById('stepFinal');
+
+      card.classList.remove('hidden');
+      title.textContent = order.id + (order.brand ? ' — ' + order.brand : '');
+      meta.textContent = (order.pkg ? order.pkg + ' • ' : '') + (order.txid ? 'TXID: ' + order.txid : 'Live status check');
+
+      const status = order.status || 'Pending';
+      stepSubmitted.className = 'rounded-lg border px-2 py-2 border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+
+      if (status === 'Successful') {
+        badge.className = 'px-3 py-1 rounded-full border text-xs font-semibold border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+        badge.textContent = 'Successful';
+        stepPending.className = 'rounded-lg border px-2 py-2 border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+        stepFinal.className = 'rounded-lg border px-2 py-2 border-emerald-500/50 bg-emerald-500/20 text-emerald-200';
+        stepFinal.textContent = '3. Successful';
+      } else if (status === 'Declined') {
+        badge.className = 'px-3 py-1 rounded-full border text-xs font-semibold border-rose-500/40 bg-rose-500/15 text-rose-300';
+        badge.textContent = 'Declined';
+        stepPending.className = 'rounded-lg border px-2 py-2 border-slate-700 bg-slate-900 text-slate-400';
+        stepFinal.className = 'rounded-lg border px-2 py-2 border-rose-500/50 bg-rose-500/20 text-rose-200';
+        stepFinal.textContent = '3. Declined';
       } else {
-        badge.textContent = 'Formspree + Local';
-        badge.className = 'px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[10px] font-semibold text-slate-300 shrink-0';
+        badge.className = 'px-3 py-1 rounded-full border text-xs font-semibold border-amber-500/40 bg-amber-500/15 text-amber-300';
+        badge.textContent = 'Pending';
+        stepPending.className = 'rounded-lg border px-2 py-2 border-amber-500/40 bg-amber-500/15 text-amber-200';
+        stepFinal.className = 'rounded-lg border px-2 py-2 border-slate-800 bg-slate-900 text-slate-500';
+        stepFinal.textContent = '3. Successful';
       }
     }
 
-    // Copy helper compatible with mobile browsers
-    function copyText(value, label) {
-      try {
-        const temp = document.createElement('textarea');
-        temp.value = value;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.left = '-9999px';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        showStatus(label + ' copied: ' + value);
-      } catch (err) {
-        showStatus('Please copy manually: ' + value);
-      }
-    }
-
-    document.getElementById('copyTrc20Btn').addEventListener('click', function () {
-      copyText(document.getElementById('trc20Address').textContent.trim(), 'USDT (TRC20) address');
-    });
-
-    document.getElementById('copyBinanceBtn').addEventListener('click', function () {
-      copyText(document.getElementById('binancePayId').textContent.trim(), 'Binance Pay ID');
-    });
-
-    // Quick package selection buttons
-    document.querySelectorAll('button[data-pick-package]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const pkg = btn.getAttribute('data-pick-package');
-        document.getElementById('packageSelect').value = pkg;
-        document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
-        showStatus('Selected package: ' + pkg);
-      });
-    });
-
-    // Generate QR codes
-    window.addEventListener('load', function () {
-      document.getElementById('cloudApiInput').value = getCloudUrl();
-      updateSyncBadge();
-      renderAdminOrders();
-
-      try {
-        if (typeof QRCode !== 'undefined') {
-          new QRCode(document.getElementById('trc20Qr'), {
-            text: document.getElementById('trc20Address').textContent.trim(),
-            width: 68,
-            height: 68
-          });
-          new QRCode(document.getElementById('binanceQr'), {
-            text: document.getElementById('binancePayId').textContent.trim(),
-            width: 68,
-            height: 68
-          });
-        }
-      } catch (err) {
-        // Ignore QR load errors
-      }
-    });
-
-    function renderAdminOrders() {
+    /**
+     * Render all orders inside the Owner Panel with Successful / Declined / Pending controls.
+     */
+    function renderOwnerOrders() {
+      const list = document.getElementById('ownerOrdersList');
+      const badge = document.getElementById('ownerPendingBadge');
       const pendingCount = orders.filter(function (o) { return o.status === 'Pending'; }).length;
-      const successCount = orders.filter(function (o) { return o.status === 'Successful'; }).length;
-      const declinedCount = orders.filter(function (o) { return o.status === 'Declined'; }).length;
+      badge.textContent = pendingCount + ' Pending';
 
-      document.getElementById('statPending').textContent = String(pendingCount);
-      document.getElementById('statSuccess').textContent = String(successCount);
-      document.getElementById('statDeclined').textContent = String(declinedCount);
-
-      const container = document.getElementById('adminOrdersList');
       if (orders.length === 0) {
-        container.innerHTML =
+        list.innerHTML =
           '<div class="rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs text-slate-400 text-center">' +
-          'No orders loaded yet. Submit an order above or connect your Live Sync URL.' +
+          'No orders recorded in this browser yet. Submit an order above to test live tracking.' +
           '</div>';
         return;
       }
 
-      container.innerHTML = orders.map(function (order) {
+      list.innerHTML = orders.map(function (order) {
         const pillClass = order.status === 'Successful'
-          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
           : order.status === 'Declined'
-            ? 'bg-rose-500/15 border-rose-500/40 text-rose-300'
-            : 'bg-amber-500/15 border-amber-500/40 text-amber-300';
+            ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
+            : 'border-amber-500/40 bg-amber-500/15 text-amber-300';
 
         return (
-          '<div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs space-y-1.5">' +
+          '<div class="rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs space-y-2">' +
             '<div class="flex flex-wrap items-center justify-between gap-2">' +
-              '<p class="font-bold text-white">' + escapeHtml(order.id) + ' — ' + escapeHtml(order.brand) + '</p>' +
+              '<p class="text-sm font-bold text-white">' + escapeHtml(order.id) + ' — ' + escapeHtml(order.brand) + '</p>' +
               '<span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ' + pillClass + '">' + escapeHtml(order.status) + '</span>' +
             '</div>' +
             '<p class="text-slate-300"><strong>Email:</strong> ' + escapeHtml(order.email) + ' • <strong>Package:</strong> ' + escapeHtml(order.pkg) + '</p>' +
             '<p class="text-slate-300"><strong>Payment:</strong> ' + escapeHtml(order.pay) + ' • <strong>TXID:</strong> <span class="font-mono text-amber-300">' + escapeHtml(order.txid) + '</span></p>' +
-            '<p class="text-slate-400"><strong>Details:</strong> ' + escapeHtml(order.notes) + '</p>' +
+            '<p class="text-slate-400"><strong>Notes:</strong> ' + escapeHtml(order.notes) + '</p>' +
             '<div class="flex flex-wrap gap-2 pt-1">' +
-              '<button type="button" data-set-status="Successful" data-order-id="' + escapeHtml(order.id) + '" ' +
+              '<button type="button" data-status="Successful" data-id="' + escapeHtml(order.id) + '" ' +
                 'class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">' +
                 'Mark Successful' +
               '</button>' +
-              '<button type="button" data-set-status="Pending" data-order-id="' + escapeHtml(order.id) + '" ' +
-                'class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold transition">' +
-                'Set Pending' +
+              '<button type="button" data-status="Pending" data-id="' + escapeHtml(order.id) + '" ' +
+                'class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 font-semibold transition">' +
+                'Pending' +
               '</button>' +
-              '<button type="button" data-set-status="Declined" data-order-id="' + escapeHtml(order.id) + '" ' +
-                'class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-rose-300 font-semibold transition">' +
+              '<button type="button" data-status="Declined" data-id="' + escapeHtml(order.id) + '" ' +
+                'class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 font-semibold transition">' +
                 'Decline' +
               '</button>' +
             '</div>' +
@@ -483,219 +393,162 @@
       }).join('');
     }
 
-    // Open & hide Owner Panel
-    document.getElementById('openAdminModalBtn').addEventListener('click', function () {
-      const section = document.getElementById('adminSection');
-      section.classList.remove('hidden');
-      renderAdminOrders();
-      section.scrollIntoView({ behavior: 'smooth' });
+    // Toggle Owner Panel visibility
+    document.getElementById('toggleOwnerBtn').addEventListener('click', function () {
+      const section = document.getElementById('ownerSection');
+      section.classList.toggle('hidden');
+      renderOwnerOrders();
     });
 
-    document.getElementById('closeAdminModalBtn').addEventListener('click', function () {
-      document.getElementById('adminSection').classList.add('hidden');
-    });
-
-    // Save optional Google Apps Script URL
-    document.getElementById('saveCloudApiBtn').addEventListener('click', function () {
-      const val = document.getElementById('cloudApiInput').value.trim();
+    // Save optional Google Apps Script Web App URL for cross-device live status sync
+    document.getElementById('cloudEndpointInput').value = getCloudUrl();
+    document.getElementById('saveCloudBtn').addEventListener('click', function () {
+      const value = document.getElementById('cloudEndpointInput').value.trim();
       try {
-        localStorage.setItem(CLOUD_URL_KEY, val);
+        localStorage.setItem(CLOUD_KEY, value);
+        showNotice(value ? 'Cloud sync URL saved.' : 'Cloud sync URL cleared (using local browser storage).');
       } catch (err) {
-        // Ignore storage errors
-      }
-      updateSyncBadge();
-      showStatus(val ? 'Live Cloud Sync URL connected!' : 'Cleared Live Cloud Sync URL.');
-    });
-
-    // Refresh orders from cloud endpoint if supported
-    document.getElementById('refreshOrdersBtn').addEventListener('click', async function () {
-      const cloudUrl = getCloudUrl();
-      if (!cloudUrl) {
-        renderAdminOrders();
-        showStatus('Showing orders saved in this browser. Add a Cloud Sync URL for multi-device sync.');
-        return;
-      }
-      try {
-        const res = await fetch(cloudUrl + '?action=list');
-        const data = await res.json();
-        if (data && Array.isArray(data.orders)) {
-          orders = data.orders;
-          saveJson(STORAGE_KEY, orders);
-          renderAdminOrders();
-          showStatus('Synced ' + orders.length + ' orders from Live Cloud.');
-        }
-      } catch (err) {
-        showStatus('Could not fetch list from Cloud Sync URL.');
+        showNotice('Could not save sync URL in this browser.');
       }
     });
 
-    // Handle owner clicking Mark Successful / Set Pending / Decline
-    document.getElementById('adminOrdersList').addEventListener('click', async function (event) {
-      const btn = event.target.closest('button[data-set-status]');
-      if (!btn) return;
-
-      const orderId = btn.getAttribute('data-order-id');
-      const nextStatus = btn.getAttribute('data-set-status');
-      const target = orders.find(function (o) { return o.id === orderId; });
-      if (!target) return;
-
-      target.status = nextStatus;
-      saveJson(STORAGE_KEY, orders);
-      renderAdminOrders();
-
-      const cloudUrl = getCloudUrl();
-      if (cloudUrl) {
+    // Copy payment addresses using document.execCommand('copy') for iframe compatibility
+    document.querySelectorAll('.copy-btn').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const text = button.getAttribute('data-copy') || '';
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
         try {
-          await fetch(cloudUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'updateStatus',
-              orderId: orderId,
-              status: nextStatus
-            })
-          });
+          document.execCommand('copy');
+          showNotice('Copied: ' + text);
         } catch (err) {
-          // Local status already updated
+          showNotice('Copy failed. Please copy manually: ' + text);
         }
-      }
-
-      showStatus('Order ' + orderId + ' updated to ' + nextStatus + '.');
+        document.body.removeChild(temp);
+      });
     });
 
-    // Submit order using standard FormData (most reliable with Formspree email + WhatsApp)
-    document.getElementById('orderForm').addEventListener('submit', async function (event) {
-      event.preventDefault();
-      const form = event.target;
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const originalLabel = submitBtn.textContent;
-
-      try {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting Order...';
-
-        const newOrder = {
-          id: 'ORD-' + (1001 + orders.length),
-          brand: document.getElementById('brandName').value.trim(),
-          email: document.getElementById('contactEmail').value.trim(),
-          pkg: document.getElementById('packageSelect').value,
-          pay: document.getElementById('paymentMethod').value,
-          txid: document.getElementById('txidInput').value.trim(),
-          notes: document.getElementById('orderNotes').value.trim(),
-          status: 'Pending'
-        };
-
-        const formData = new FormData();
-        formData.append('orderId', newOrder.id);
-        formData.append('brand', newOrder.brand);
-        formData.append('email', newOrder.email);
-        formData.append('package', newOrder.pkg);
-        formData.append('paymentMethod', newOrder.pay);
-        formData.append('txid', newOrder.txid);
-        formData.append('notes', newOrder.notes);
-        formData.append('status', 'Pending');
-
-        const response = await fetch(FORMSPREE_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: formData
-        });
-
-        if (!response.ok) {
-          throw new Error('Formspree HTTP ' + response.status);
-        }
-
-        const cloudUrl = getCloudUrl();
-        if (cloudUrl) {
-          try {
-            const cloudRes = await fetch(cloudUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                action: 'create',
-                orderId: newOrder.id,
-                brand: newOrder.brand,
-                email: newOrder.email,
-                pkg: newOrder.pkg,
-                pay: newOrder.pay,
-                txid: newOrder.txid,
-                notes: newOrder.notes,
-                status: 'Pending'
-              })
-            });
-            const cloudJson = await cloudRes.json();
-            if (cloudJson && cloudJson.orderId) {
-              newOrder.id = cloudJson.orderId;
-            }
-          } catch (err) {
-            // Continue even if optional cloud sync fails
-          }
-        }
-
-        orders.unshift(newOrder);
-        saveJson(STORAGE_KEY, orders);
-        renderAdminOrders();
-        form.reset();
-        document.getElementById('trackOrderInput').value = newOrder.id;
-        showStatus('Order ' + newOrder.id + ' submitted as Pending! Notification sent to Gmail & WhatsApp.');
-      } catch (err) {
-        showStatus('Order could not be sent right now. Please try again or email partnerships.srofficial@gmail.com.');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalLabel;
-      }
-    });
-
-    // Check order status (checks Live Cloud first if connected, then local store)
-    document.getElementById('trackOrderBtn').addEventListener('click', async function () {
-      const code = document.getElementById('trackOrderInput').value.trim().toUpperCase();
-      const resultBox = document.getElementById('trackResult');
-      resultBox.classList.remove('hidden');
-
+    // Handle order tracking lookup (checks optional Cloud URL first, then local storage)
+    document.getElementById('trackBtn').addEventListener('click', async function () {
+      const code = document.getElementById('trackInput').value.trim().toUpperCase();
       if (!code) {
-        resultBox.textContent = 'Please enter an Order ID (e.g. ORD-1001).';
+        showNotice('Please enter an Order ID such as ORD-1001.');
         return;
       }
 
+      const localOrder = orders.find(function (o) { return o.id.toUpperCase() === code; });
       const cloudUrl = getCloudUrl();
+
       if (cloudUrl) {
         try {
-          const res = await fetch(cloudUrl + '?orderId=' + encodeURIComponent(code));
-          const data = await res.json();
-          if (data && data.ok) {
-            applyTrackResult(resultBox, data.orderId, data.status);
+          const response = await fetch(cloudUrl + '?orderId=' + encodeURIComponent(code));
+          const payload = await response.json();
+          if (payload && payload.ok) {
+            displayTrackedOrder({
+              id: payload.orderId || code,
+              brand: localOrder ? localOrder.brand : '',
+              pkg: localOrder ? localOrder.pkg : '',
+              txid: localOrder ? localOrder.txid : '',
+              status: payload.status || 'Pending'
+            });
             return;
           }
         } catch (err) {
-          // Fall back to local lookup
+          // Fall back to local order record if cloud request fails
         }
       }
 
-      const found = orders.find(function (item) {
-        return item.id.toUpperCase() === code;
-      });
-
-      if (!found) {
-        resultBox.className = 'rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-slate-300';
-        resultBox.textContent = 'Order ID not found yet. Check your email confirmation or try again shortly.';
-        return;
+      if (localOrder) {
+        displayTrackedOrder(localOrder);
+      } else {
+        document.getElementById('trackResultCard').classList.add('hidden');
+        showNotice('Order ID "' + code + '" was not found. Double-check the ID and try again.');
       }
-
-      applyTrackResult(resultBox, found.id, found.status);
     });
 
-    function applyTrackResult(box, id, status) {
-      if (status === 'Successful') {
-        box.className = 'rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-3 py-2.5 text-xs font-semibold text-emerald-200';
-        box.textContent = id + ' — Successful! Payment verified & campaign confirmed.';
-      } else if (status === 'Declined') {
-        box.className = 'rounded-lg border border-rose-500/50 bg-rose-500/15 px-3 py-2.5 text-xs font-semibold text-rose-200';
-        box.textContent = id + ' — Declined. Please contact partnerships.srofficial@gmail.com.';
-      } else {
-        box.className = 'rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-xs font-semibold text-amber-200';
-        box.textContent = id + ' — Pending Review.';
+    // Update order status from Owner Panel
+    document.getElementById('ownerOrdersList').addEventListener('click', function (event) {
+      const btn = event.target.closest('button[data-status]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-id');
+      const nextStatus = btn.getAttribute('data-status');
+      const target = orders.find(function (o) { return o.id === id; });
+      if (!target) return;
+
+      target.status = nextStatus;
+      saveJson(ORDERS_KEY, orders);
+      renderOwnerOrders();
+
+      if (document.getElementById('trackInput').value.trim().toUpperCase() === id.toUpperCase()) {
+        displayTrackedOrder(target);
       }
-    }
+
+      const cloudUrl = getCloudUrl();
+      if (cloudUrl) {
+        fetch(cloudUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'update', orderId: id, status: nextStatus })
+        }).catch(function () {});
+      }
+
+      showNotice('Order ' + id + ' marked as ' + nextStatus + '.');
+    });
+
+    // Native HTML POST to Formspree via hidden iframe + local Pending tracking record
+    document.getElementById('orderForm').addEventListener('submit', function () {
+      const nextId = 'ORD-' + (1001 + orders.length);
+      document.getElementById('formOrderId').value = nextId;
+
+      const orderRecord = {
+        id: nextId,
+        brand: document.getElementById('brandInput').value.trim(),
+        email: document.getElementById('emailInput').value.trim(),
+        pkg: document.getElementById('packageInput').value,
+        pay: document.getElementById('paymentInput').value,
+        txid: document.getElementById('txidInput').value.trim(),
+        notes: document.getElementById('notesInput').value.trim(),
+        status: 'Pending'
+      };
+
+      orders.unshift(orderRecord);
+      saveJson(ORDERS_KEY, orders);
+      renderOwnerOrders();
+
+      document.getElementById('trackInput').value = nextId;
+      displayTrackedOrder(orderRecord);
+
+      const cloudUrl = getCloudUrl();
+      if (cloudUrl) {
+        fetch(cloudUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'create',
+            orderId: orderRecord.id,
+            brand: orderRecord.brand,
+            email: orderRecord.email,
+            pkg: orderRecord.pkg,
+            pay: orderRecord.pay,
+            txid: orderRecord.txid,
+            notes: orderRecord.notes,
+            status: 'Pending'
+          })
+        }).catch(function () {});
+      }
+
+      showNotice('Order ' + nextId + ' submitted as Pending and dispatched to Formspree.');
+      setTimeout(function () {
+        document.getElementById('orderForm').reset();
+      }, 150);
+    });
+
+    renderOwnerOrders();
   </script>
 </body>
 </html>
