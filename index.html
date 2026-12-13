@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR Official Partnerships — Sponsorship Booking</title>
+  <title>SR Official Partnerships — Sponsorship Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,10 +24,10 @@
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <a href="#packages"
-           class="hidden sm:inline-block px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition">
-          Rate Card
-        </a>
+        <button type="button" id="openAdminModalBtn"
+                class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+          Owner Panel
+        </button>
         <a href="#book"
            class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">
           Book Slot
@@ -92,11 +92,16 @@
 
       <!-- Direct Order & Payment Card -->
       <div class="lg:col-span-6 rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-white">Place Direct Sponsorship Order</h2>
-          <p class="text-xs text-slate-400 mt-0.5">
-            Complete 100% upfront payment below, enter your TXID, and submit to notify our team immediately.
-          </p>
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Place Direct Sponsorship Order</h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Pay 100% upfront below, submit your TXID, and track live status (<strong class="text-amber-300">Pending</strong> → <strong class="text-emerald-300">Successful</strong>).
+            </p>
+          </div>
+          <span id="syncModeBadge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[10px] font-semibold text-slate-300 shrink-0">
+            Formspree + Local
+          </span>
         </div>
 
         <form id="orderForm" class="space-y-3">
@@ -135,7 +140,7 @@
 
           <button type="submit"
                   class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
-            Confirm Full Payment &amp; Submit Order
+            Submit Order (Starts as Pending)
           </button>
         </form>
 
@@ -177,9 +182,9 @@
           </div>
         </div>
 
-        <!-- Client Order Status Lookup -->
+        <!-- Client Live Order Tracker -->
         <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2">
-          <p class="text-xs font-semibold text-white">Track Submitted Order (This Browser)</p>
+          <p class="text-xs font-semibold text-white">Live Order Status Lookup</p>
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="trackOrderInput" type="text" placeholder="Order ID (e.g. ORD-1001)"
                    class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
@@ -188,7 +193,7 @@
               Check Status
             </button>
           </div>
-          <div id="trackResult" class="hidden rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200"></div>
+          <div id="trackResult" class="hidden rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-slate-200"></div>
         </div>
       </div>
     </section>
@@ -198,7 +203,7 @@
       <div>
         <h2 class="text-2xl font-extrabold text-white">Packages &amp; Rate Card</h2>
         <p class="text-xs sm:text-sm text-slate-400 mt-1">
-          Transparent pricing for single integrations, discounted multi-video packs, and monthly retainers.
+          Click any package below to auto-select it in the booking form.
         </p>
       </div>
 
@@ -207,10 +212,10 @@
           <p class="text-xs font-semibold text-emerald-400 uppercase">Shorts Packages</p>
           <h3 class="text-lg font-bold text-white">Vertical Short-Form</h3>
           <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
-            <li class="flex justify-between border-b border-slate-800 pb-2"><span>1x Short</span><span class="font-bold text-emerald-400">$600 – $700</span></li>
-            <li class="flex justify-between border-b border-slate-800 pb-2"><span>3x Shorts Pack</span><span class="font-bold text-emerald-400">$1,700 – $1,950</span></li>
-            <li class="flex justify-between border-b border-slate-800 pb-2"><span>10x Shorts Pack</span><span class="font-bold text-emerald-400">$5,200 – $6,000</span></li>
-            <li class="flex justify-between"><span>20x Shorts Pack</span><span class="font-bold text-emerald-400">$9,600 – $11,200</span></li>
+            <li><button type="button" data-pick-package="Single Short Video ($600 - $700)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-emerald-300 transition"><span>1x Short</span><span class="font-bold text-emerald-400">$600 – $700</span></button></li>
+            <li><button type="button" data-pick-package="3x Shorts Pack ($1,700 - $1,950)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-emerald-300 transition"><span>3x Shorts Pack</span><span class="font-bold text-emerald-400">$1,700 – $1,950</span></button></li>
+            <li><button type="button" data-pick-package="10x Shorts Pack ($5,200 - $6,000)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-emerald-300 transition"><span>10x Shorts Pack</span><span class="font-bold text-emerald-400">$5,200 – $6,000</span></button></li>
+            <li><button type="button" data-pick-package="20x Shorts Pack ($9,600 - $11,200)" class="w-full flex justify-between hover:text-emerald-300 transition"><span>20x Shorts Pack</span><span class="font-bold text-emerald-400">$9,600 – $11,200</span></button></li>
           </ul>
         </div>
 
@@ -218,10 +223,10 @@
           <p class="text-xs font-semibold text-sky-400 uppercase">Long Video • Tier 1 &amp; 2</p>
           <h3 class="text-lg font-bold text-white">Dedicated Integrations</h3>
           <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
-            <li class="flex justify-between border-b border-slate-800 pb-2"><span>1x Long (4–8 Min)</span><span class="font-bold text-sky-400">$1,200 – $1,600</span></li>
-            <li class="flex justify-between border-b border-slate-800 pb-2"><span>3x Long (4–8 Min)</span><span class="font-bold text-sky-400">$3,300 – $4,300</span></li>
-            <li class="flex justify-between border-b border-slate-800 pb-2"><span>1x Long (8–20 Min)</span><span class="font-bold text-amber-400">$2,000 – $3,000</span></li>
-            <li class="flex justify-between"><span>3x Long (8–20 Min)</span><span class="font-bold text-amber-400">$5,500 – $8,100</span></li>
+            <li><button type="button" data-pick-package="Single Long Video 4–8 Min ($1,200 - $1,600)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-sky-300 transition"><span>1x Long (4–8 Min)</span><span class="font-bold text-sky-400">$1,200 – $1,600</span></button></li>
+            <li><button type="button" data-pick-package="3x Long Videos 4–8 Min ($3,300 - $4,300)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-sky-300 transition"><span>3x Long (4–8 Min)</span><span class="font-bold text-sky-400">$3,300 – $4,300</span></button></li>
+            <li><button type="button" data-pick-package="Single Long Video 8–20 Min ($2,000 - $3,000)" class="w-full flex justify-between border-b border-slate-800 pb-2 hover:text-amber-300 transition"><span>1x Long (8–20 Min)</span><span class="font-bold text-amber-400">$2,000 – $3,000</span></button></li>
+            <li><button type="button" data-pick-package="3x Long Videos 8–20 Min ($5,500 - $8,100)" class="w-full flex justify-between hover:text-amber-300 transition"><span>3x Long (8–20 Min)</span><span class="font-bold text-amber-400">$5,500 – $8,100</span></button></li>
           </ul>
         </div>
 
@@ -233,12 +238,68 @@
               Every video includes a private Unlisted draft preview, up to 2 minor revisions, pinned comment link placement, and a 24–48 hour post-publish report.
             </p>
           </div>
-          <a href="#book"
-             class="inline-block text-center py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition">
+          <button type="button" data-pick-package="Monthly Retainer Contract (Custom Quote)"
+                  class="py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition">
             Request Custom Monthly Quote
-          </a>
+          </button>
         </div>
       </div>
+    </section>
+
+    <!-- Owner Order Control Panel (Toggleable from Header) -->
+    <section id="adminSection" class="hidden rounded-2xl bg-slate-900 border border-emerald-500/30 p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">Owner Order Management Panel</h2>
+          <p class="text-xs text-slate-400">
+            Mark orders as <strong class="text-emerald-300">Successful</strong> or <strong class="text-rose-300">Declined</strong> after verifying TXID in Binance/Tronscan.
+          </p>
+        </div>
+        <button type="button" id="closeAdminModalBtn"
+                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-semibold transition">
+          Hide Panel
+        </button>
+      </div>
+
+      <!-- Optional Cloud Sync Endpoint (Google Apps Script Web App URL) -->
+      <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2">
+        <label for="cloudApiInput" class="block text-xs font-semibold text-sky-300">
+          Live Cross-Device Sync URL (Google Apps Script Web App)
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="cloudApiInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+                 class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white font-mono placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+          <button type="button" id="saveCloudApiBtn"
+                  class="px-3.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold shrink-0 transition">
+            Connect Live Sync
+          </button>
+          <button type="button" id="refreshOrdersBtn"
+                  class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold shrink-0 transition">
+            Refresh
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-400">
+          Once connected, clicking <strong>Successful</strong> here updates the status globally for clients on any phone.
+        </p>
+      </div>
+
+      <!-- Summary Counters -->
+      <div class="grid grid-cols-3 gap-2.5 text-xs">
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+          <p class="text-amber-300">Pending</p>
+          <p id="statPending" class="text-lg font-extrabold text-amber-300 mt-0.5">0</p>
+        </div>
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+          <p class="text-emerald-300">Successful</p>
+          <p id="statSuccess" class="text-lg font-extrabold text-emerald-300 mt-0.5">0</p>
+        </div>
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+          <p class="text-rose-300">Declined</p>
+          <p id="statDeclined" class="text-lg font-extrabold text-rose-300 mt-0.5">0</p>
+        </div>
+      </div>
+
+      <div id="adminOrdersList" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
     </section>
   </main>
 
@@ -248,28 +309,48 @@
   </footer>
 
   <script>
-    // Verified Formspree endpoint connected to partnerships.srofficial@gmail.com
+    // Primary Formspree endpoint connected to partnerships.srofficial@gmail.com & WhatsApp
     const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xljnbbja';
-    const STORAGE_KEY = 'sr_official_aftab_orders_v1';
+    // Optional default Google Apps Script Web App URL for global cross-device status sync
+    const DEFAULT_CLOUD_SYNC_URL = '';
 
-    function loadOrders() {
+    const STORAGE_KEY = 'sr_official_modern_orders_v2';
+    const CLOUD_URL_KEY = 'sr_official_cloud_sync_url_v1';
+
+    function loadJson(key, fallback) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
       } catch (err) {
-        return [];
+        return fallback;
       }
     }
 
-    function saveOrders(list) {
+    function saveJson(key, value) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        localStorage.setItem(key, JSON.stringify(value));
       } catch (err) {
-        // Ignore storage quota errors in restricted browsers
+        // Ignore storage errors
       }
     }
 
-    const orders = loadOrders();
+    let orders = loadJson(STORAGE_KEY, []);
+
+    function getCloudUrl() {
+      try {
+        return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_SYNC_URL).trim();
+      } catch (err) {
+        return DEFAULT_CLOUD_SYNC_URL;
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function showStatus(text) {
       const box = document.getElementById('statusMessage');
@@ -277,7 +358,19 @@
       box.classList.remove('hidden');
     }
 
-    // Copy text safely using execCommand fallback for mobile & iframe compatibility
+    function updateSyncBadge() {
+      const badge = document.getElementById('syncModeBadge');
+      const url = getCloudUrl();
+      if (url) {
+        badge.textContent = 'Live Cloud Sync ON';
+        badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-semibold text-emerald-300 shrink-0';
+      } else {
+        badge.textContent = 'Formspree + Local';
+        badge.className = 'px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[10px] font-semibold text-slate-300 shrink-0';
+      }
+    }
+
+    // Copy helper compatible with mobile browsers
     function copyText(value, label) {
       try {
         const temp = document.createElement('textarea');
@@ -303,8 +396,22 @@
       copyText(document.getElementById('binancePayId').textContent.trim(), 'Binance Pay ID');
     });
 
-    // Render QR codes for USDT (TRC20) and Binance Pay ID
+    // Quick package selection buttons
+    document.querySelectorAll('button[data-pick-package]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const pkg = btn.getAttribute('data-pick-package');
+        document.getElementById('packageSelect').value = pkg;
+        document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        showStatus('Selected package: ' + pkg);
+      });
+    });
+
+    // Generate QR codes
     window.addEventListener('load', function () {
+      document.getElementById('cloudApiInput').value = getCloudUrl();
+      updateSyncBadge();
+      renderAdminOrders();
+
       try {
         if (typeof QRCode !== 'undefined') {
           new QRCode(document.getElementById('trc20Qr'), {
@@ -319,11 +426,144 @@
           });
         }
       } catch (err) {
-        // Payment IDs remain copyable even if QR library fails to load
+        // Ignore QR load errors
       }
     });
 
-    // Submit order directly to Formspree and store receipt ID locally
+    function renderAdminOrders() {
+      const pendingCount = orders.filter(function (o) { return o.status === 'Pending'; }).length;
+      const successCount = orders.filter(function (o) { return o.status === 'Successful'; }).length;
+      const declinedCount = orders.filter(function (o) { return o.status === 'Declined'; }).length;
+
+      document.getElementById('statPending').textContent = String(pendingCount);
+      document.getElementById('statSuccess').textContent = String(successCount);
+      document.getElementById('statDeclined').textContent = String(declinedCount);
+
+      const container = document.getElementById('adminOrdersList');
+      if (orders.length === 0) {
+        container.innerHTML =
+          '<div class="rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs text-slate-400 text-center">' +
+          'No orders loaded yet. Submit an order above or connect your Live Sync URL.' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = orders.map(function (order) {
+        const pillClass = order.status === 'Successful'
+          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+          : order.status === 'Declined'
+            ? 'bg-rose-500/15 border-rose-500/40 text-rose-300'
+            : 'bg-amber-500/15 border-amber-500/40 text-amber-300';
+
+        return (
+          '<div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs space-y-1.5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<p class="font-bold text-white">' + escapeHtml(order.id) + ' — ' + escapeHtml(order.brand) + '</p>' +
+              '<span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ' + pillClass + '">' + escapeHtml(order.status) + '</span>' +
+            '</div>' +
+            '<p class="text-slate-300"><strong>Email:</strong> ' + escapeHtml(order.email) + ' • <strong>Package:</strong> ' + escapeHtml(order.pkg) + '</p>' +
+            '<p class="text-slate-300"><strong>Payment:</strong> ' + escapeHtml(order.pay) + ' • <strong>TXID:</strong> <span class="font-mono text-amber-300">' + escapeHtml(order.txid) + '</span></p>' +
+            '<p class="text-slate-400"><strong>Details:</strong> ' + escapeHtml(order.notes) + '</p>' +
+            '<div class="flex flex-wrap gap-2 pt-1">' +
+              '<button type="button" data-set-status="Successful" data-order-id="' + escapeHtml(order.id) + '" ' +
+                'class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">' +
+                'Mark Successful' +
+              '</button>' +
+              '<button type="button" data-set-status="Pending" data-order-id="' + escapeHtml(order.id) + '" ' +
+                'class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold transition">' +
+                'Set Pending' +
+              '</button>' +
+              '<button type="button" data-set-status="Declined" data-order-id="' + escapeHtml(order.id) + '" ' +
+                'class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-rose-300 font-semibold transition">' +
+                'Decline' +
+              '</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    // Open & hide Owner Panel
+    document.getElementById('openAdminModalBtn').addEventListener('click', function () {
+      const section = document.getElementById('adminSection');
+      section.classList.remove('hidden');
+      renderAdminOrders();
+      section.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('closeAdminModalBtn').addEventListener('click', function () {
+      document.getElementById('adminSection').classList.add('hidden');
+    });
+
+    // Save optional Google Apps Script URL
+    document.getElementById('saveCloudApiBtn').addEventListener('click', function () {
+      const val = document.getElementById('cloudApiInput').value.trim();
+      try {
+        localStorage.setItem(CLOUD_URL_KEY, val);
+      } catch (err) {
+        // Ignore storage errors
+      }
+      updateSyncBadge();
+      showStatus(val ? 'Live Cloud Sync URL connected!' : 'Cleared Live Cloud Sync URL.');
+    });
+
+    // Refresh orders from cloud endpoint if supported
+    document.getElementById('refreshOrdersBtn').addEventListener('click', async function () {
+      const cloudUrl = getCloudUrl();
+      if (!cloudUrl) {
+        renderAdminOrders();
+        showStatus('Showing orders saved in this browser. Add a Cloud Sync URL for multi-device sync.');
+        return;
+      }
+      try {
+        const res = await fetch(cloudUrl + '?action=list');
+        const data = await res.json();
+        if (data && Array.isArray(data.orders)) {
+          orders = data.orders;
+          saveJson(STORAGE_KEY, orders);
+          renderAdminOrders();
+          showStatus('Synced ' + orders.length + ' orders from Live Cloud.');
+        }
+      } catch (err) {
+        showStatus('Could not fetch list from Cloud Sync URL.');
+      }
+    });
+
+    // Handle owner clicking Mark Successful / Set Pending / Decline
+    document.getElementById('adminOrdersList').addEventListener('click', async function (event) {
+      const btn = event.target.closest('button[data-set-status]');
+      if (!btn) return;
+
+      const orderId = btn.getAttribute('data-order-id');
+      const nextStatus = btn.getAttribute('data-set-status');
+      const target = orders.find(function (o) { return o.id === orderId; });
+      if (!target) return;
+
+      target.status = nextStatus;
+      saveJson(STORAGE_KEY, orders);
+      renderAdminOrders();
+
+      const cloudUrl = getCloudUrl();
+      if (cloudUrl) {
+        try {
+          await fetch(cloudUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'updateStatus',
+              orderId: orderId,
+              status: nextStatus
+            })
+          });
+        } catch (err) {
+          // Local status already updated
+        }
+      }
+
+      showStatus('Order ' + orderId + ' updated to ' + nextStatus + '.');
+    });
+
+    // Submit order using standard FormData (most reliable with Formspree email + WhatsApp)
     document.getElementById('orderForm').addEventListener('submit', async function (event) {
       event.preventDefault();
       const form = event.target;
@@ -342,61 +582,120 @@
           pay: document.getElementById('paymentMethod').value,
           txid: document.getElementById('txidInput').value.trim(),
           notes: document.getElementById('orderNotes').value.trim(),
-          status: 'Submitted (Pending Review)'
+          status: 'Pending'
         };
+
+        const formData = new FormData();
+        formData.append('orderId', newOrder.id);
+        formData.append('brand', newOrder.brand);
+        formData.append('email', newOrder.email);
+        formData.append('package', newOrder.pkg);
+        formData.append('paymentMethod', newOrder.pay);
+        formData.append('txid', newOrder.txid);
+        formData.append('notes', newOrder.notes);
+        formData.append('status', 'Pending');
 
         const response = await fetch(FORMSPREE_ENDPOINT, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            orderId: newOrder.id,
-            brand: newOrder.brand,
-            email: newOrder.email,
-            package: newOrder.pkg,
-            paymentMethod: newOrder.pay,
-            txid: newOrder.txid,
-            notes: newOrder.notes,
-            status: newOrder.status
-          })
+          headers: { 'Accept': 'application/json' },
+          body: formData
         });
 
         if (!response.ok) {
-          throw new Error('Submission failed with HTTP ' + response.status);
+          throw new Error('Formspree HTTP ' + response.status);
+        }
+
+        const cloudUrl = getCloudUrl();
+        if (cloudUrl) {
+          try {
+            const cloudRes = await fetch(cloudUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'create',
+                orderId: newOrder.id,
+                brand: newOrder.brand,
+                email: newOrder.email,
+                pkg: newOrder.pkg,
+                pay: newOrder.pay,
+                txid: newOrder.txid,
+                notes: newOrder.notes,
+                status: 'Pending'
+              })
+            });
+            const cloudJson = await cloudRes.json();
+            if (cloudJson && cloudJson.orderId) {
+              newOrder.id = cloudJson.orderId;
+            }
+          } catch (err) {
+            // Continue even if optional cloud sync fails
+          }
         }
 
         orders.unshift(newOrder);
-        saveOrders(orders);
+        saveJson(STORAGE_KEY, orders);
+        renderAdminOrders();
         form.reset();
         document.getElementById('trackOrderInput').value = newOrder.id;
-        showStatus('Order received! Your Order ID is ' + newOrder.id + '. Sent to partnerships.srofficial@gmail.com.');
+        showStatus('Order ' + newOrder.id + ' submitted as Pending! Notification sent to Gmail & WhatsApp.');
       } catch (err) {
-        showStatus('Could not send order right now. Please try again or email partnerships.srofficial@gmail.com.');
+        showStatus('Order could not be sent right now. Please try again or email partnerships.srofficial@gmail.com.');
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
       }
     });
 
-    // Client Order ID lookup for orders placed in this browser
-    document.getElementById('trackOrderBtn').addEventListener('click', function () {
+    // Check order status (checks Live Cloud first if connected, then local store)
+    document.getElementById('trackOrderBtn').addEventListener('click', async function () {
       const code = document.getElementById('trackOrderInput').value.trim().toUpperCase();
       const resultBox = document.getElementById('trackResult');
       resultBox.classList.remove('hidden');
 
-      const found = orders.find(function (item) {
-        return item.id === code;
-      });
-
-      if (!found) {
-        resultBox.textContent = 'Order ID not found in this browser. Check your confirmation email from SR Official Partnerships.';
+      if (!code) {
+        resultBox.textContent = 'Please enter an Order ID (e.g. ORD-1001).';
         return;
       }
 
-      resultBox.textContent = found.id + ' (' + found.brand + ') — ' + found.status;
+      const cloudUrl = getCloudUrl();
+      if (cloudUrl) {
+        try {
+          const res = await fetch(cloudUrl + '?orderId=' + encodeURIComponent(code));
+          const data = await res.json();
+          if (data && data.ok) {
+            applyTrackResult(resultBox, data.orderId, data.status);
+            return;
+          }
+        } catch (err) {
+          // Fall back to local lookup
+        }
+      }
+
+      const found = orders.find(function (item) {
+        return item.id.toUpperCase() === code;
+      });
+
+      if (!found) {
+        resultBox.className = 'rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-slate-300';
+        resultBox.textContent = 'Order ID not found yet. Check your email confirmation or try again shortly.';
+        return;
+      }
+
+      applyTrackResult(resultBox, found.id, found.status);
     });
+
+    function applyTrackResult(box, id, status) {
+      if (status === 'Successful') {
+        box.className = 'rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-3 py-2.5 text-xs font-semibold text-emerald-200';
+        box.textContent = id + ' — Successful! Payment verified & campaign confirmed.';
+      } else if (status === 'Declined') {
+        box.className = 'rounded-lg border border-rose-500/50 bg-rose-500/15 px-3 py-2.5 text-xs font-semibold text-rose-200';
+        box.textContent = id + ' — Declined. Please contact partnerships.srofficial@gmail.com.';
+      } else {
+        box.className = 'rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-xs font-semibold text-amber-200';
+        box.textContent = id + ' — Pending Review.';
+      }
+    }
   </script>
 </body>
 </html>
