@@ -45,14 +45,14 @@
     <!-- Toast / Inline Notification Banner -->
     <div id="noticeBanner" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200"></div>
 
-    <!-- Place New Order + Payment Details (Original Clean Order First) -->
+    <!-- Place New Order + Payment Details -->
     <section id="orderSection" class="grid lg:grid-cols-5 gap-5">
       <!-- Order Submission Form (Posts natively to Formspree via hidden iframe) -->
       <div class="lg:col-span-3 rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
         <div>
           <h2 class="text-lg font-bold text-white">Submit New Sponsorship Order</h2>
           <p class="text-xs text-slate-400 mt-0.5">
-            Pay 100% upfront below, submit your TXID, and track live status (<span class="text-amber-300 font-semibold">Pending</span> → <span class="text-emerald-300 font-semibold">Successful</span>).
+            Pay 100% upfront below, submit your TXID, and track live status (<span class="text-amber-300 font-semibold">Processing</span> → <span class="text-emerald-300 font-semibold">Successful</span>).
           </p>
         </div>
 
@@ -113,7 +113,7 @@
             </button>
           </div>
           <p id="tokenStatusText" class="text-xs font-semibold text-amber-200">
-            Status: Processing (Pending Review)
+            Status: Processing
           </p>
         </div>
       </div>
@@ -165,13 +165,29 @@
       </div>
     </section>
 
-    <!-- Client Order Tracking Card (Placed neatly under Payment) -->
+    <!-- Client Order Tracking Card with Live Order Counters -->
     <section class="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
       <div>
         <h2 class="text-lg sm:text-xl font-bold text-white">Track Submitted Order</h2>
         <p class="text-xs text-slate-400 mt-1">
-          Enter your Order ID (for example <span class="font-mono text-slate-200">ORD-1001</span>) to see live status: <span class="text-amber-300 font-medium">Pending</span>, <span class="text-emerald-300 font-medium">Successful</span>, or <span class="text-rose-300 font-medium">Declined</span>.
+          Enter your Order ID (for example <span class="font-mono text-slate-200">ORD-1001</span>) to see live status: <span class="text-amber-300 font-medium">Processing</span>, <span class="text-emerald-300 font-medium">Successful</span>, or <span class="text-rose-300 font-medium">Declined</span>.
         </p>
+      </div>
+
+      <!-- 3 Live Order Counters: Total Submitted, Still Processing, Accepted Successful -->
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+          <p id="countTotal" class="text-lg sm:text-xl font-extrabold text-white">0</p>
+          <p class="text-[11px] font-medium text-slate-400 mt-0.5">Total Orders</p>
+        </div>
+        <div class="rounded-xl bg-slate-950 border border-amber-500/30 p-3">
+          <p id="countProcessing" class="text-lg sm:text-xl font-extrabold text-amber-300">0</p>
+          <p class="text-[11px] font-medium text-amber-200/80 mt-0.5">Processing</p>
+        </div>
+        <div class="rounded-xl bg-slate-950 border border-emerald-500/30 p-3">
+          <p id="countSuccessful" class="text-lg sm:text-xl font-extrabold text-emerald-300">0</p>
+          <p class="text-[11px] font-medium text-emerald-200/80 mt-0.5">Successful</p>
+        </div>
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2.5">
@@ -183,8 +199,8 @@
         </button>
       </div>
 
-      <!-- Visual Progress Result -->
-      <div id="trackResultCard" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-3">
+      <!-- Selected Order Result Card -->
+      <div id="trackResultCard" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p id="trackResultTitle" class="text-sm font-bold text-white"></p>
@@ -192,16 +208,11 @@
           </div>
           <span id="trackResultBadge" class="px-3 py-1 rounded-full border text-xs font-semibold"></span>
         </div>
-
-        <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px] font-semibold">
-          <div id="stepSubmitted" class="rounded-lg border px-2 py-2">1. Submitted</div>
-          <div id="stepPending" class="rounded-lg border px-2 py-2">2. Processing</div>
-          <div id="stepFinal" class="rounded-lg border px-2 py-2">3. Successful</div>
-        </div>
+        <p id="trackResultNote" class="text-xs text-slate-300"></p>
       </div>
     </section>
 
-    <!-- Packages & Rate Card (Restored Clean Grid) -->
+    <!-- Packages & Rate Card -->
     <section class="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
       <div>
         <h2 class="text-lg sm:text-xl font-bold text-white">Packages &amp; Rate Card</h2>
@@ -229,17 +240,17 @@
       </div>
     </section>
 
-    <!-- Owner Panel (Hidden by default; mark Pending orders Successful or Declined + optional Cloud Sync URL) -->
+    <!-- Owner Panel (Hidden by default; accept Processing orders as Successful) -->
     <section id="ownerSection" class="hidden rounded-2xl bg-slate-900 border border-emerald-500/30 p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-lg font-bold text-white">Owner Review &amp; Status Control</h2>
           <p class="text-xs text-slate-400">
-            Click <span class="text-emerald-300 font-semibold">Successful</span> after confirming payment, or connect a Google Apps Script Web App URL for cross-device live sync.
+            Every new order starts in <span class="text-amber-300 font-semibold">Processing</span>. Click <span class="text-emerald-300 font-semibold">Accept (Successful)</span> to move it into <span class="text-emerald-300 font-semibold">Successful</span>.
           </p>
         </div>
         <span id="ownerPendingBadge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
-          0 Pending
+          0 Processing
         </span>
       </div>
 
@@ -330,42 +341,50 @@
     }
 
     /**
-     * Render visual status card for a tracked order object.
+     * Update the 3 live counters: Total Orders, Processing, and Successful.
+     */
+    function updateSummaryCounters() {
+      const total = orders.length;
+      const processing = orders.filter(function (o) {
+        return o.status !== 'Successful' && o.status !== 'Declined';
+      }).length;
+      const successful = orders.filter(function (o) {
+        return o.status === 'Successful';
+      }).length;
+
+      document.getElementById('countTotal').textContent = String(total);
+      document.getElementById('countProcessing').textContent = String(processing);
+      document.getElementById('countSuccessful').textContent = String(successful);
+    }
+
+    /**
+     * Render status card for a tracked order object.
      */
     function displayTrackedOrder(order) {
       const card = document.getElementById('trackResultCard');
       const title = document.getElementById('trackResultTitle');
       const meta = document.getElementById('trackResultMeta');
       const badge = document.getElementById('trackResultBadge');
-      const stepSubmitted = document.getElementById('stepSubmitted');
-      const stepPending = document.getElementById('stepPending');
-      const stepFinal = document.getElementById('stepFinal');
+      const note = document.getElementById('trackResultNote');
 
       card.classList.remove('hidden');
       title.textContent = order.id + (order.brand ? ' — ' + order.brand : '');
       meta.textContent = (order.pkg ? order.pkg + ' • ' : '') + (order.txid ? 'TXID: ' + order.txid : 'Live status check');
 
       const status = order.status || 'Pending';
-      stepSubmitted.className = 'rounded-lg border px-2 py-2 border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
 
       if (status === 'Successful') {
         badge.className = 'px-3 py-1 rounded-full border text-xs font-semibold border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
         badge.textContent = 'Successful';
-        stepPending.className = 'rounded-lg border px-2 py-2 border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
-        stepFinal.className = 'rounded-lg border px-2 py-2 border-emerald-500/50 bg-emerald-500/20 text-emerald-200';
-        stepFinal.textContent = '3. Successful';
+        note.textContent = 'This order has been accepted and confirmed as Successful.';
       } else if (status === 'Declined') {
         badge.className = 'px-3 py-1 rounded-full border text-xs font-semibold border-rose-500/40 bg-rose-500/15 text-rose-300';
         badge.textContent = 'Declined';
-        stepPending.className = 'rounded-lg border px-2 py-2 border-slate-700 bg-slate-900 text-slate-400';
-        stepFinal.className = 'rounded-lg border px-2 py-2 border-rose-500/50 bg-rose-500/20 text-rose-200';
-        stepFinal.textContent = '3. Declined';
+        note.textContent = 'This order was declined. Contact partnerships.srofficial@gmail.com for details.';
       } else {
         badge.className = 'px-3 py-1 rounded-full border text-xs font-semibold border-amber-500/40 bg-amber-500/15 text-amber-300';
-        badge.textContent = 'Processing (Pending)';
-        stepPending.className = 'rounded-lg border px-2 py-2 border-amber-500/40 bg-amber-500/15 text-amber-200';
-        stepFinal.className = 'rounded-lg border px-2 py-2 border-slate-800 bg-slate-900 text-slate-500';
-        stepFinal.textContent = '3. Successful';
+        badge.textContent = 'Processing';
+        note.textContent = 'This order is currently in Processing until accepted by the owner.';
       }
     }
 
@@ -383,7 +402,7 @@
       if (status === 'Successful') {
         box.className = 'rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 space-y-2';
         statusEl.className = 'text-xs font-semibold text-emerald-200';
-        statusEl.textContent = 'Status: Successful — Order Confirmed';
+        statusEl.textContent = 'Status: Successful — Order Accepted';
       } else if (status === 'Declined') {
         box.className = 'rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 space-y-2';
         statusEl.className = 'text-xs font-semibold text-rose-200';
@@ -391,18 +410,21 @@
       } else {
         box.className = 'rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 space-y-2';
         statusEl.className = 'text-xs font-semibold text-amber-200';
-        statusEl.textContent = 'Status: Processing (Pending Review)';
+        statusEl.textContent = 'Status: Processing';
       }
     }
 
     /**
-     * Render all orders inside the Owner Panel with Successful / Declined / Pending controls.
+     * Render all orders inside the Owner Panel with Accept (Successful), Processing, and Decline controls.
      */
     function renderOwnerOrders() {
+      updateSummaryCounters();
       const list = document.getElementById('ownerOrdersList');
       const badge = document.getElementById('ownerPendingBadge');
-      const pendingCount = orders.filter(function (o) { return o.status === 'Pending'; }).length;
-      badge.textContent = pendingCount + ' Pending';
+      const processingCount = orders.filter(function (o) {
+        return o.status !== 'Successful' && o.status !== 'Declined';
+      }).length;
+      badge.textContent = processingCount + ' Processing';
 
       if (orders.length === 0) {
         list.innerHTML =
@@ -413,9 +435,15 @@
       }
 
       list.innerHTML = orders.map(function (order) {
-        const pillClass = order.status === 'Successful'
-          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+        const displayStatus = order.status === 'Successful'
+          ? 'Successful'
           : order.status === 'Declined'
+            ? 'Declined'
+            : 'Processing';
+
+        const pillClass = displayStatus === 'Successful'
+          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+          : displayStatus === 'Declined'
             ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
             : 'border-amber-500/40 bg-amber-500/15 text-amber-300';
 
@@ -423,7 +451,7 @@
           '<div class="rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs space-y-2">' +
             '<div class="flex flex-wrap items-center justify-between gap-2">' +
               '<p class="text-sm font-bold text-white">' + escapeHtml(order.id) + ' — ' + escapeHtml(order.brand) + '</p>' +
-              '<span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ' + pillClass + '">' + escapeHtml(order.status) + '</span>' +
+              '<span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ' + pillClass + '">' + escapeHtml(displayStatus) + '</span>' +
             '</div>' +
             '<p class="text-slate-300"><strong>Email:</strong> ' + escapeHtml(order.email) + ' • <strong>Package:</strong> ' + escapeHtml(order.pkg) + '</p>' +
             '<p class="text-slate-300"><strong>Payment:</strong> ' + escapeHtml(order.pay) + ' • <strong>TXID:</strong> <span class="font-mono text-amber-300">' + escapeHtml(order.txid) + '</span></p>' +
@@ -431,11 +459,11 @@
             '<div class="flex flex-wrap gap-2 pt-1">' +
               '<button type="button" data-status="Successful" data-id="' + escapeHtml(order.id) + '" ' +
                 'class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">' +
-                'Mark Successful' +
+                'Accept (Successful)' +
               '</button>' +
               '<button type="button" data-status="Pending" data-id="' + escapeHtml(order.id) + '" ' +
                 'class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 font-semibold transition">' +
-                'Pending' +
+                'Processing' +
               '</button>' +
               '<button type="button" data-status="Declined" data-id="' + escapeHtml(order.id) + '" ' +
                 'class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 font-semibold transition">' +
@@ -554,7 +582,8 @@
         }).catch(function () {});
       }
 
-      showNotice('Order ' + id + ' marked as ' + nextStatus + '.');
+      const label = nextStatus === 'Pending' ? 'Processing' : nextStatus;
+      showNotice('Order ' + id + ' updated to ' + label + '.');
     });
 
     // Copy latest generated token number
@@ -576,7 +605,7 @@
       document.body.removeChild(temp);
     });
 
-    // Native HTML POST to Formspree via hidden iframe + local Pending tracking record
+    // Native HTML POST to Formspree via hidden iframe + local Processing tracking record
     document.getElementById('orderForm').addEventListener('submit', function () {
       const nextId = 'ORD-' + (1001 + orders.length);
       document.getElementById('formOrderId').value = nextId;
@@ -619,7 +648,7 @@
         }).catch(function () {});
       }
 
-      showNotice('Token ' + nextId + ' created — Status: Processing (Pending Review).');
+      showNotice('Token ' + nextId + ' created — Status: Processing.');
       setTimeout(function () {
         document.getElementById('orderForm').reset();
       }, 150);
