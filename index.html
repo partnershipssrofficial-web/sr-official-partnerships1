@@ -99,6 +99,23 @@
           </button>
         </form>
         <iframe id="formspreeTarget" name="formspreeTarget" title="Formspree submission target" class="hidden"></iframe>
+
+        <!-- Instant Token Number & Processing Status Box -->
+        <div id="tokenBox" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-amber-300">Your Order Token Number</p>
+              <p id="tokenNumberText" class="text-lg font-extrabold font-mono text-white mt-0.5">ORD-1001</p>
+            </div>
+            <button type="button" id="copyTokenBtn"
+                    class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-200 text-xs font-semibold transition">
+              Copy Token
+            </button>
+          </div>
+          <p id="tokenStatusText" class="text-xs font-semibold text-amber-200">
+            Status: Processing (Pending Review)
+          </p>
+        </div>
       </div>
 
       <!-- Upfront Payment Details with QR Codes -->
@@ -178,7 +195,7 @@
 
         <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px] font-semibold">
           <div id="stepSubmitted" class="rounded-lg border px-2 py-2">1. Submitted</div>
-          <div id="stepPending" class="rounded-lg border px-2 py-2">2. Pending Review</div>
+          <div id="stepPending" class="rounded-lg border px-2 py-2">2. Processing</div>
           <div id="stepFinal" class="rounded-lg border px-2 py-2">3. Successful</div>
         </div>
       </div>
@@ -229,6 +246,17 @@
       <!-- Optional Cross-Device Google Apps Script URL -->
       <div class="flex flex-col sm:flex-row gap-2">
         <input id="cloudEndpointInput" type="url" placeholder="Optional: Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)"
+               class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+        <button type="button" id="saveCloudBtn"
+                class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold shrink-0 transition">
+          Save Sync URL
+        </button>
+      </div>
+
+      <div id="ownerOrdersList" class="space-y-3"></div>
+    </section>
+  </main>
+
   <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-400 px-4 space-y-3">
     <div class="flex flex-wrap items-center justify-center gap-2.5">
       <a href="https://wa.me/601174859137"
@@ -334,10 +362,36 @@
         stepFinal.textContent = '3. Declined';
       } else {
         badge.className = 'px-3 py-1 rounded-full border text-xs font-semibold border-amber-500/40 bg-amber-500/15 text-amber-300';
-        badge.textContent = 'Pending';
+        badge.textContent = 'Processing (Pending)';
         stepPending.className = 'rounded-lg border px-2 py-2 border-amber-500/40 bg-amber-500/15 text-amber-200';
         stepFinal.className = 'rounded-lg border px-2 py-2 border-slate-800 bg-slate-900 text-slate-500';
         stepFinal.textContent = '3. Successful';
+      }
+    }
+
+    /**
+     * Show the instant token card right beneath the order form.
+     */
+    function showTokenBox(orderId, status) {
+      const box = document.getElementById('tokenBox');
+      const numEl = document.getElementById('tokenNumberText');
+      const statusEl = document.getElementById('tokenStatusText');
+      if (!box || !numEl || !statusEl) return;
+
+      box.classList.remove('hidden');
+      numEl.textContent = orderId;
+      if (status === 'Successful') {
+        box.className = 'rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 space-y-2';
+        statusEl.className = 'text-xs font-semibold text-emerald-200';
+        statusEl.textContent = 'Status: Successful — Order Confirmed';
+      } else if (status === 'Declined') {
+        box.className = 'rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 space-y-2';
+        statusEl.className = 'text-xs font-semibold text-rose-200';
+        statusEl.textContent = 'Status: Declined';
+      } else {
+        box.className = 'rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 space-y-2';
+        statusEl.className = 'text-xs font-semibold text-amber-200';
+        statusEl.textContent = 'Status: Processing (Pending Review)';
       }
     }
 
@@ -487,6 +541,9 @@
       if (document.getElementById('trackInput').value.trim().toUpperCase() === id.toUpperCase()) {
         displayTrackedOrder(target);
       }
+      if (document.getElementById('tokenNumberText').textContent.trim().toUpperCase() === id.toUpperCase()) {
+        showTokenBox(id, nextStatus);
+      }
 
       const cloudUrl = getCloudUrl();
       if (cloudUrl) {
@@ -498,6 +555,25 @@
       }
 
       showNotice('Order ' + id + ' marked as ' + nextStatus + '.');
+    });
+
+    // Copy latest generated token number
+    document.getElementById('copyTokenBtn').addEventListener('click', function () {
+      const token = document.getElementById('tokenNumberText').textContent.trim();
+      const temp = document.createElement('textarea');
+      temp.value = token;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showNotice('Token copied: ' + token);
+      } catch (err) {
+        showNotice('Copy manually: ' + token);
+      }
+      document.body.removeChild(temp);
     });
 
     // Native HTML POST to Formspree via hidden iframe + local Pending tracking record
@@ -520,6 +596,7 @@
       saveJson(ORDERS_KEY, orders);
       renderOwnerOrders();
 
+      showTokenBox(nextId, 'Pending');
       document.getElementById('trackInput').value = nextId;
       displayTrackedOrder(orderRecord);
 
@@ -542,12 +619,17 @@
         }).catch(function () {});
       }
 
-      showNotice('Order ' + nextId + ' submitted as Pending and dispatched to Formspree.');
+      showNotice('Token ' + nextId + ' created — Status: Processing (Pending Review).');
       setTimeout(function () {
         document.getElementById('orderForm').reset();
       }, 150);
     });
 
+    if (orders.length > 0) {
+      showTokenBox(orders[0].id, orders[0].status);
+      document.getElementById('trackInput').value = orders[0].id;
+      displayTrackedOrder(orders[0]);
+    }
     renderOwnerOrders();
   </script>
 </body>
