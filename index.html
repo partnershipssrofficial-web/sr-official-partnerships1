@@ -3,663 +3,925 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR Official — Order &amp; Live Status Tracker</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>SR Official Partnerships — Live Order & Tracking</title>
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    :root {
+      --bg: #070b14;
+      --card: #0e1626;
+      --card-2: #131f35;
+      --border: #1e2d48;
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --warn: #f59e0b;
+      --danger: #ef4444;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #111d33 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(14, 22, 38, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover { border-color: #334b75; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04130d;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .highlight-pending { color: var(--warn); font-weight: 700; }
+    .highlight-success { color: var(--accent); font-weight: 700; }
+    .highlight-declined { color: var(--danger); font-weight: 700; }
+
+    /* Form Controls */
+    .field { margin-bottom: 12px; }
+
+    input, select, textarea {
+      width: 100%;
+      background: #09101d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea { min-height: 86px; resize: vertical; }
+
+    .full-btn { width: 100%; padding: 12px 16px; font-size: 14px; }
+
+    /* Token Result Box */
+    .result-box {
+      margin-top: 14px;
+      background: #081716;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+      display: none;
+    }
+
+    .token-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 8px 0;
+      background: #050d12;
+      border: 1px dashed rgba(16, 185, 129, 0.4);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .token-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #34d399;
+      letter-spacing: 0.5px;
+    }
+
+    /* Payment Channels */
+    .pay-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .pay-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pay-label {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fbbf24;
+    }
+
+    .pay-body {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .qr-canvas {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 6px;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+
+    .addr-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      word-break: break-all;
+      color: var(--text);
+      flex: 1;
+      min-width: 180px;
+    }
+
+    /* Live Counters */
+    .counters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .counter-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .counter-num {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .counter-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .status-card {
+      margin-top: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .pill-pending { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .pill-success { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .pill-declined { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    /* Rate Card */
+    .rate-group {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .rate-group:last-child { margin-bottom: 0; }
+
+    .rate-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #34d399;
+      margin-bottom: 10px;
+    }
+
+    .rate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 14px;
+    }
+
+    .rate-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .rate-price {
+      font-weight: 700;
+      color: #f3f6fc;
+      white-space: nowrap;
+    }
+
+    /* Secret Control Box (Hidden for normal visitors) */
+    #secretBox {
+      display: none;
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .secret-order-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .secret-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 18px 10px 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .secret-trigger {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #04130d;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center font-extrabold text-emerald-400 text-sm shrink-0">
-          SR
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-white truncate">SR Official Partnerships</h1>
-          <p class="text-[11px] text-slate-400 truncate">@aftab_ssc • 527K+ Subs • 9M+ Monthly Views</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="toggleOwnerBtn"
-                class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition">
-          Owner Panel
-        </button>
-        <a href="#orderSection"
-           class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
-          Book Slot
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
-    <!-- Toast / Inline Notification Banner -->
-    <div id="noticeBanner" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200"></div>
-
-    <!-- Place New Order + Payment Details -->
-    <section id="orderSection" class="grid lg:grid-cols-5 gap-5">
-      <!-- Order Submission Form (Posts natively to Formspree via hidden iframe) -->
-      <div class="lg:col-span-3 rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-badge">SR</div>
         <div>
-          <h2 class="text-lg font-bold text-white">Submit New Sponsorship Order</h2>
-          <p class="text-xs text-slate-400 mt-0.5">
-            Pay 100% upfront below, submit your TXID, and track live status (<span class="text-amber-300 font-semibold">Processing</span> → <span class="text-emerald-300 font-semibold">Successful</span>).
-          </p>
+          <div class="brand-title">SR Official Partnerships</div>
+          <div class="brand-sub">@aftab_ssc • 527K+ Subs • 9M+ Monthly Views</div>
         </div>
+      </div>
+      <div class="top-actions">
+        <a href="#order-form" class="btn btn-primary btn-sm">Book Slot</a>
+      </div>
+    </header>
 
-        <form id="orderForm" action="https://formspree.io/f/xljnbbja" method="POST" target="formspreeTarget" class="space-y-3">
-          <input type="hidden" name="orderId" id="formOrderId" value="" />
-          <input type="hidden" name="status" value="Pending" />
+    <!-- Secret Control Box (Hidden until PIN 159020 is entered) -->
+    <section id="secretBox" class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+        <div>
+          <div class="section-title">Order Status Control</div>
+          <div class="section-desc" style="margin-bottom:0;">Private session active.</div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="lockSecretBox()">Close</button>
+      </div>
+      <div id="secretOrdersList"></div>
+    </section>
 
-          <div class="grid sm:grid-cols-2 gap-3">
-            <input id="brandInput" name="brand" type="text" required placeholder="Brand / Company Name"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-            <input id="emailInput" name="email" type="email" required placeholder="Business Email"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-          </div>
+    <!-- 1. Order Form -->
+    <section id="order-form" class="card">
+      <div class="section-title">Submit New Sponsorship Order</div>
+      <div class="section-desc">
+        Pay 100% upfront below, submit your TXID, and track live status
+        (<span class="highlight-pending">Pending</span> → <span class="highlight-success">Successful</span>).
+      </div>
 
-          <select id="packageInput" name="package" aria-label="Select Package"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500">
-            <option value="Single Short Video ($600 - $700)">Single Short Video ($600 – $700)</option>
-            <option value="3x Shorts Pack ($1,700 - $1,950)">3x Shorts Pack ($1,700 – $1,950)</option>
-            <option value="10x Shorts Pack ($5,200 - $6,000)">10x Shorts Pack ($5,200 – $6,000)</option>
-            <option value="20x Shorts Pack ($9,600 - $11,200)">20x Shorts Pack ($9,600 – $11,200)</option>
-            <option value="Single Long Video 4–8 Min ($1,200 - $1,600)">Single Long Video 4–8 Min ($1,200 – $1,600)</option>
-            <option value="3x Long Videos 4–8 Min ($3,300 - $4,300)">3x Long Videos 4–8 Min ($3,300 – $4,300)</option>
-            <option value="Single Long Video 8–20 Min ($2,000 - $3,000)">Single Long Video 8–20 Min ($2,000 – $3,000)</option>
-            <option value="3x Long Videos 8–20 Min ($5,500 - $8,100)">3x Long Videos 8–20 Min ($5,500 – $8,100)</option>
+      <form id="sponsorshipForm" action="https://formspree.io/f/xljnbbja" method="POST" target="formspreeSink">
+        <input type="hidden" id="orderIdInput" name="Order_ID" />
+        <input type="hidden" name="Initial_Status" value="Pending" />
+
+        <div class="field">
+          <input type="text" id="brandName" name="Brand_or_Company_Name" placeholder="Brand / Company Name" required />
+        </div>
+        <div class="field">
+          <input type="email" id="businessEmail" name="Business_Email" placeholder="Your Business Email" required />
+        </div>
+        <div class="field">
+          <select id="packageSelect" name="Package">
+            <option value="Single Short Video ($600 – $700)">Single Short Video ($600 – $700)</option>
+            <option value="3x Shorts Pack ($1,700 – $1,950)">3x Shorts Pack ($1,700 – $1,950)</option>
+            <option value="10x Shorts Pack ($5,200 – $6,000)">10x Shorts Pack ($5,200 – $6,000)</option>
+            <option value="20x Shorts Pack ($9,600 – $11,200)">20x Shorts Pack ($9,600 – $11,200)</option>
+            <option value="Single Long Video 4–8 Min ($1,200 – $1,600)">Single Long Video 4–8 Min ($1,200 – $1,600)</option>
+            <option value="3x Long Videos 4–8 Min ($3,300 – $4,300)">3x Long Videos 4–8 Min ($3,300 – $4,300)</option>
+            <option value="Single Long Video 8–20 Min ($2,000 – $3,000)">Single Long Video 8–20 Min ($2,000 – $3,000)</option>
+            <option value="3x Long Videos 8–20 Min ($5,500 – $8,100)">3x Long Videos 8–20 Min ($5,500 – $8,100)</option>
             <option value="Monthly Retainer Contract (Custom)">Monthly Retainer Contract (Custom)</option>
           </select>
+        </div>
+        <div class="field">
+          <select id="paymentMethod" name="Payment_Method">
+            <option value="USDT — Tron (TRC20)">USDT — Tron (TRC20)</option>
+            <option value="Binance Pay ID">Binance Pay ID</option>
+          </select>
+        </div>
+        <div class="field">
+          <input type="text" id="txidInput" name="Payment_TXID_or_Reference" placeholder="Payment TXID / Reference" required />
+        </div>
+        <div class="field">
+          <textarea id="notesInput" name="Campaign_Details" placeholder="Product URL, target launch date & key talking points..."></textarea>
+        </div>
 
-          <div class="grid sm:grid-cols-2 gap-3">
-            <select id="paymentInput" name="paymentMethod" aria-label="Select Payment Method"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500">
-              <option value="USDT (TRC20)">USDT — Tron (TRC20)</option>
-              <option value="Binance Pay (ID: 1191555183)">Binance Pay (ID: 1191555183)</option>
-            </select>
-            <input id="txidInput" name="txid" type="text" required placeholder="Payment TXID / Reference"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-          </div>
+        <button type="submit" class="btn btn-primary full-btn">Submit Order & Generate Token</button>
+      </form>
 
-          <textarea id="notesInput" name="notes" rows="2" required placeholder="Product URL, publish date & campaign notes..."
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+      <iframe name="formspreeSink" style="display:none;"></iframe>
 
-          <button type="submit"
-                  class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
-            Submit Order &amp; Generate Tracking ID
-          </button>
-        </form>
-        <iframe id="formspreeTarget" name="formspreeTarget" title="Formspree submission target" class="hidden"></iframe>
+      <div id="tokenResultBox" class="result-box">
+        <div style="font-size:13px;color:#a7f3d0;">Order submitted! Save your Token ID to track status:</div>
+        <div class="token-row">
+          <span id="generatedTokenText" class="token-code">ORD-1001</span>
+          <button type="button" class="btn btn-sm btn-primary" onclick="copyGeneratedToken()">Copy Token</button>
+        </div>
+        <div style="font-size:13px;">
+          Current Status: <span id="generatedStatusText" class="highlight-pending">Pending (Processing)</span>
+        </div>
+      </div>
+    </section>
 
-        <!-- Instant Token Number & Processing Status Box -->
-        <div id="tokenBox" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-wide text-amber-300">Your Order Token Number</p>
-              <p id="tokenNumberText" class="text-lg font-extrabold font-mono text-white mt-0.5">ORD-1001</p>
-            </div>
-            <button type="button" id="copyTokenBtn"
-                    class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-200 text-xs font-semibold transition">
-              Copy Token
-            </button>
-          </div>
-          <p id="tokenStatusText" class="text-xs font-semibold text-amber-200">
-            Status: Processing
-          </p>
+    <!-- 2. Payment Channels with QR -->
+    <section class="card">
+      <div class="section-title">Official Payment Channels</div>
+      <div class="section-desc">Scan QR code or copy wallet details before submitting your TXID.</div>
+
+      <div class="pay-box">
+        <div class="pay-head">
+          <span class="pay-label">Payment 1: USDT • Tron (TRC20)</span>
+          <button type="button" class="btn btn-sm" onclick="copyText('TDgg7uHWHMfGWTELups891X7HQSDy99VL1', 'TRC20 address copied')">Copy TRC20</button>
+        </div>
+        <div class="pay-body">
+          <canvas id="qrTrc20" class="qr-canvas" width="92" height="92"></canvas>
+          <div class="addr-text">TDgg7uHWHMfGWTELups891X7HQSDy99VL1</div>
         </div>
       </div>
 
-      <!-- Upfront Payment Details with QR Codes -->
-      <div class="lg:col-span-2 rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
-        <h3 class="text-base font-bold text-white">Official Payment Channels</h3>
-
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-amber-400">Payment 1: USDT • Tron (TRC20)</span>
-            <button type="button" data-copy="TDgg7uHWHMfGWTELups891X7HQSDy99VL1"
-                    class="copy-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-amber-300 shrink-0 transition">
-              Copy TRC20
-            </button>
-          </div>
-          <div class="flex items-center gap-3">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=TDgg7uHWHMfGWTELups891X7HQSDy99VL1"
-                 onerror="this.src='https://placehold.co/80x80/0f172a/fbbf24?text=TRC20'"
-                 alt="USDT TRC20 QR Code"
-                 class="w-16 h-16 rounded-lg bg-white p-1 shrink-0 object-contain" />
-            <p class="font-mono text-[11px] text-slate-200 break-all select-all leading-relaxed">
-              TDgg7uHWHMfGWTELups891X7HQSDy99VL1
-            </p>
-          </div>
+      <div class="pay-box" style="margin-bottom:0;">
+        <div class="pay-head">
+          <span class="pay-label">Payment 2: Binance Pay ID</span>
+          <button type="button" class="btn btn-sm" onclick="copyText('1191555183', 'Binance Pay ID copied')">Copy Binance ID</button>
         </div>
-
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-yellow-300">Payment 2: Binance Pay ID</span>
-            <button type="button" data-copy="1191555183"
-                    class="copy-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-yellow-300 shrink-0 transition">
-              Copy Binance ID
-            </button>
-          </div>
-          <div class="flex items-center gap-3">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=1191555183"
-                 onerror="this.src='https://placehold.co/80x80/0f172a/fde047?text=PAY'"
-                 alt="Binance Pay QR Code"
-                 class="w-16 h-16 rounded-lg bg-white p-1 shrink-0 object-contain" />
-            <div class="min-w-0">
-              <p class="font-mono text-sm font-bold text-white select-all">1191555183</p>
-              <p class="text-[11px] text-slate-400 mt-0.5">
-                Scan QR or copy Binance Pay ID for 100% upfront checkout.
-              </p>
-            </div>
+        <div class="pay-body">
+          <canvas id="qrBinance" class="qr-canvas" width="92" height="92"></canvas>
+          <div class="addr-text">
+            <strong>1191555183</strong><br />
+            <span style="font-family:inherit;font-size:12px;color:var(--muted);">
+              Scan QR or copy Binance Pay ID for 100% upfront checkout.
+            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Client Order Tracking Card with Live Order Counters -->
-    <section class="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
-      <div>
-        <h2 class="text-lg sm:text-xl font-bold text-white">Track Submitted Order</h2>
-        <p class="text-xs text-slate-400 mt-1">
-          Enter your Order ID (for example <span class="font-mono text-slate-200">ORD-1001</span>) to see live status: <span class="text-amber-300 font-medium">Processing</span>, <span class="text-emerald-300 font-medium">Successful</span>, or <span class="text-rose-300 font-medium">Declined</span>.
-        </p>
+    <!-- 3. Order Tracker & Live Counters -->
+    <section class="card">
+      <div class="section-title">Track Submitted Order</div>
+      <div class="section-desc">
+        Enter your Order Token (e.g. <strong>ORD-1001</strong>) to view live status:
+        <span class="highlight-pending">Pending</span>,
+        <span class="highlight-success">Successful</span>, or
+        <span class="highlight-declined">Declined</span>.
       </div>
 
-      <!-- 3 Live Order Counters: Total Submitted, Still Processing, Accepted Successful -->
-      <div class="grid grid-cols-3 gap-2.5 text-center">
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
-          <p id="countTotal" class="text-lg sm:text-xl font-extrabold text-white">0</p>
-          <p class="text-[11px] font-medium text-slate-400 mt-0.5">Total Orders</p>
-        </div>
-        <div class="rounded-xl bg-slate-950 border border-amber-500/30 p-3">
-          <p id="countProcessing" class="text-lg sm:text-xl font-extrabold text-amber-300">0</p>
-          <p class="text-[11px] font-medium text-amber-200/80 mt-0.5">Processing</p>
-        </div>
-        <div class="rounded-xl bg-slate-950 border border-emerald-500/30 p-3">
-          <p id="countSuccessful" class="text-lg sm:text-xl font-extrabold text-emerald-300">0</p>
-          <p class="text-[11px] font-medium text-emerald-200/80 mt-0.5">Successful</p>
-        </div>
+      <div class="field">
+        <input type="text" id="trackInput" placeholder="Enter Order ID (e.g. ORD-1001)" />
+      </div>
+      <button type="button" class="btn btn-primary full-btn" onclick="trackOrder()">Check Status</button>
+
+      <div id="trackResult" class="status-card">
+        <div style="font-size:13px;color:var(--muted);">Search an Order ID above to view its live status.</div>
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <input id="trackInput" type="text" placeholder="Enter Order ID (e.g. ORD-1001)"
-               class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-        <button type="button" id="trackBtn"
-                class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-bold text-xs sm:text-sm shrink-0 transition">
-          Check Status
-        </button>
-      </div>
-
-      <!-- Selected Order Result Card -->
-      <div id="trackResultCard" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <p id="trackResultTitle" class="text-sm font-bold text-white"></p>
-            <p id="trackResultMeta" class="text-xs text-slate-400 mt-0.5"></p>
-          </div>
-          <span id="trackResultBadge" class="px-3 py-1 rounded-full border text-xs font-semibold"></span>
+      <div class="counters">
+        <div class="counter-card">
+          <div id="countTotal" class="counter-num">0</div>
+          <div class="counter-label">Total Orders</div>
         </div>
-        <p id="trackResultNote" class="text-xs text-slate-300"></p>
-      </div>
-    </section>
-
-    <!-- Packages & Rate Card -->
-    <section class="rounded-2xl bg-slate-900 border border-slate-800 p-5 sm:p-6 space-y-4">
-      <div>
-        <h2 class="text-lg sm:text-xl font-bold text-white">Packages &amp; Rate Card</h2>
-        <p class="text-xs text-slate-400 mt-0.5">
-          Transparent pricing for single integrations, discounted multi-video packs, and monthly retainers.
-        </p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-4 text-xs">
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
-          <p class="text-[11px] font-bold tracking-wider uppercase text-emerald-400">Shorts Packages</p>
-          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">Single Short Video</span><span class="font-semibold text-white">$600 – $700</span></div>
-          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">3x Shorts Pack</span><span class="font-semibold text-white">$1,700 – $1,950</span></div>
-          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">10x Shorts Pack</span><span class="font-semibold text-white">$5,200 – $6,000</span></div>
-          <div class="flex justify-between gap-2 pt-1"><span class="text-slate-300">20x Shorts Pack</span><span class="font-semibold text-white">$9,600 – $11,200</span></div>
+        <div class="counter-card">
+          <div id="countProcessing" class="counter-num highlight-pending">0</div>
+          <div class="counter-label">Processing</div>
         </div>
-
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
-          <p class="text-[11px] font-bold tracking-wider uppercase text-sky-400">Long-Form &amp; Retainers</p>
-          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">Single Long (4–8 Min)</span><span class="font-semibold text-white">$1,200 – $1,600</span></div>
-          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">3x Long (4–8 Min)</span><span class="font-semibold text-white">$3,300 – $4,300</span></div>
-          <div class="flex justify-between gap-2 py-1 border-b border-slate-800/80"><span class="text-slate-300">Single Long (8–20 Min)</span><span class="font-semibold text-white">$2,000 – $3,000</span></div>
-          <div class="flex justify-between gap-2 pt-1"><span class="text-slate-300">3x Long (8–20 Min)</span><span class="font-semibold text-white">$5,500 – $8,100</span></div>
+        <div class="counter-card">
+          <div id="countSuccessful" class="counter-num highlight-success">0</div>
+          <div class="counter-label">Successful</div>
         </div>
       </div>
     </section>
 
-    <!-- Owner Panel (Hidden by default; accept Processing orders as Successful) -->
-    <section id="ownerSection" class="hidden rounded-2xl bg-slate-900 border border-emerald-500/30 p-5 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-lg font-bold text-white">Owner Review &amp; Status Control</h2>
-          <p class="text-xs text-slate-400">
-            Every new order starts in <span class="text-amber-300 font-semibold">Processing</span>. Click <span class="text-emerald-300 font-semibold">Accept (Successful)</span> to move it into <span class="text-emerald-300 font-semibold">Successful</span>.
-          </p>
+    <!-- 4. Packages & Rate Card -->
+    <section class="card">
+      <div class="section-title">Packages & Rate Card</div>
+      <div class="section-desc">Transparent pricing for single integrations, discounted multi-video packs, and monthly retainers.</div>
+
+      <div class="rate-group">
+        <div class="rate-group-title">SHORTS PACKAGES</div>
+        <div class="rate-row">
+          <span>Single Short Video</span>
+          <span class="rate-price">$600 – $700</span>
         </div>
-        <span id="ownerPendingBadge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
-          0 Processing
-        </span>
+        <div class="rate-row">
+          <span>3x Shorts Pack</span>
+          <span class="rate-price">$1,700 – $1,950</span>
+        </div>
+        <div class="rate-row">
+          <span>10x Shorts Pack</span>
+          <span class="rate-price">$5,200 – $6,000</span>
+        </div>
+        <div class="rate-row">
+          <span>20x Shorts Pack</span>
+          <span class="rate-price">$9,600 – $11,200</span>
+        </div>
       </div>
 
-      <!-- Optional Cross-Device Google Apps Script URL -->
-      <div class="flex flex-col sm:flex-row gap-2">
-        <input id="cloudEndpointInput" type="url" placeholder="Optional: Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)"
-               class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-        <button type="button" id="saveCloudBtn"
-                class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold shrink-0 transition">
-          Save Sync URL
-        </button>
+      <div class="rate-group">
+        <div class="rate-group-title">LONG-FORM & RETAINERS</div>
+        <div class="rate-row">
+          <span>Single Long (4–8 Min)</span>
+          <span class="rate-price">$1,200 – $1,600</span>
+        </div>
+        <div class="rate-row">
+          <span>3x Long (4–8 Min)</span>
+          <span class="rate-price">$3,300 – $4,300</span>
+        </div>
+        <div class="rate-row">
+          <span>Single Long (8–20 Min)</span>
+          <span class="rate-price">$2,000 – $3,000</span>
+        </div>
+        <div class="rate-row">
+          <span>3x Long (8–20 Min)</span>
+          <span class="rate-price">$5,500 – $8,100</span>
+        </div>
       </div>
-
-      <div id="ownerOrdersList" class="space-y-3"></div>
     </section>
-  </main>
 
-  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-400 px-4 space-y-3">
-    <div class="flex flex-wrap items-center justify-center gap-2.5">
-      <a href="https://wa.me/601174859137"
-         target="_blank" rel="noopener noreferrer"
-         class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold text-xs transition">
-        WhatsApp: +601174859137
-      </a>
-      <a href="mailto:partnerships.srofficial@gmail.com"
-         class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs transition">
-        Email: partnerships.srofficial@gmail.com
-      </a>
-    </div>
-    <p>© 2026 SR Official Partnerships • Live Order Tracker</p>
-  </footer>
+    <!-- Footer with Clickable WhatsApp & Email -->
+    <footer class="footer">
+      <div class="secret-trigger" onclick="openSecretAccess()">© 2026 SR Official Partnerships • Live Order Tracker</div>
+      <div class="footer-links">
+        <a href="https://wa.me/601174859137" target="_blank" rel="noopener noreferrer" class="btn btn-sm">
+          WhatsApp: +601174859137
+        </a>
+        <a href="mailto:partnerships.srofficial@gmail.com" class="btn btn-sm">
+          Email: partnerships.srofficial@gmail.com
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">Copied!</div>
 
   <script>
-    const ORDERS_KEY = 'sr_tracker_orders_v1';
-    const CLOUD_KEY = 'sr_tracker_cloud_url_v1';
+    const STORAGE_KEY = "sr_orders_tracker_v1";
+    const SECRET_PIN_LATIN = "159020";
+    const SECRET_PIN_BANGLA = "১৫৯০২০";
 
-    /**
-     * Safely read JSON data from localStorage.
-     */
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (err) {
-        return fallback;
-      }
+    function normalizePin(val) {
+      const banglaMap = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
+      return String(val || "").trim().replace(/[০-৯]/g, d => banglaMap[d] || d);
     }
 
-    /**
-     * Safely persist JSON data to localStorage.
-     */
-    function saveJson(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (err) {
-        // Ignore storage quota errors in restricted browsers
-      }
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
-    /**
-     * Escape HTML characters before rendering user-provided text.
-     */
-    function escapeHtml(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    /**
-     * Show an inline notification banner instead of native alert().
-     */
-    function showNotice(message) {
-      const banner = document.getElementById('noticeBanner');
-      banner.textContent = message;
-      banner.classList.remove('hidden');
-    }
-
-    const orders = loadJson(ORDERS_KEY, []);
-
-    function getCloudUrl() {
-      try {
-        return (localStorage.getItem(CLOUD_KEY) || '').trim();
-      } catch (err) {
-        return '';
-      }
-    }
-
-    /**
-     * Update the 3 live counters: Total Orders, Processing, and Successful.
-     */
-    function updateSummaryCounters() {
-      const total = orders.length;
-      const processing = orders.filter(function (o) {
-        return o.status !== 'Successful' && o.status !== 'Declined';
-      }).length;
-      const successful = orders.filter(function (o) {
-        return o.status === 'Successful';
-      }).length;
-
-      document.getElementById('countTotal').textContent = String(total);
-      document.getElementById('countProcessing').textContent = String(processing);
-      document.getElementById('countSuccessful').textContent = String(successful);
-    }
-
-    /**
-     * Render status card for a tracked order object.
-     */
-    function displayTrackedOrder(order) {
-      const card = document.getElementById('trackResultCard');
-      const title = document.getElementById('trackResultTitle');
-      const meta = document.getElementById('trackResultMeta');
-      const badge = document.getElementById('trackResultBadge');
-      const note = document.getElementById('trackResultNote');
-
-      card.classList.remove('hidden');
-      title.textContent = order.id + (order.brand ? ' — ' + order.brand : '');
-      meta.textContent = (order.pkg ? order.pkg + ' • ' : '') + (order.txid ? 'TXID: ' + order.txid : 'Live status check');
-
-      const status = order.status || 'Pending';
-
-      if (status === 'Successful') {
-        badge.className = 'px-3 py-1 rounded-full border text-xs font-semibold border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
-        badge.textContent = 'Successful';
-        note.textContent = 'This order has been accepted and confirmed as Successful.';
-      } else if (status === 'Declined') {
-        badge.className = 'px-3 py-1 rounded-full border text-xs font-semibold border-rose-500/40 bg-rose-500/15 text-rose-300';
-        badge.textContent = 'Declined';
-        note.textContent = 'This order was declined. Contact partnerships.srofficial@gmail.com for details.';
+    function copyText(text, label = "Copied") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
       } else {
-        badge.className = 'px-3 py-1 rounded-full border text-xs font-semibold border-amber-500/40 bg-amber-500/15 text-amber-300';
-        badge.textContent = 'Processing';
-        note.textContent = 'This order is currently in Processing until accepted by the owner.';
+        fallbackCopy(text, label);
       }
     }
 
-    /**
-     * Show the instant token card right beneath the order form.
-     */
-    function showTokenBox(orderId, status) {
-      const box = document.getElementById('tokenBox');
-      const numEl = document.getElementById('tokenNumberText');
-      const statusEl = document.getElementById('tokenStatusText');
-      if (!box || !numEl || !statusEl) return;
-
-      box.classList.remove('hidden');
-      numEl.textContent = orderId;
-      if (status === 'Successful') {
-        box.className = 'rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 space-y-2';
-        statusEl.className = 'text-xs font-semibold text-emerald-200';
-        statusEl.textContent = 'Status: Successful — Order Accepted';
-      } else if (status === 'Declined') {
-        box.className = 'rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 space-y-2';
-        statusEl.className = 'text-xs font-semibold text-rose-200';
-        statusEl.textContent = 'Status: Declined';
-      } else {
-        box.className = 'rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 space-y-2';
-        statusEl.className = 'text-xs font-semibold text-amber-200';
-        statusEl.textContent = 'Status: Processing';
-      }
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(label);
     }
 
-    /**
-     * Render all orders inside the Owner Panel with Accept (Successful), Processing, and Decline controls.
-     */
-    function renderOwnerOrders() {
-      updateSummaryCounters();
-      const list = document.getElementById('ownerOrdersList');
-      const badge = document.getElementById('ownerPendingBadge');
-      const processingCount = orders.filter(function (o) {
-        return o.status !== 'Successful' && o.status !== 'Declined';
-      }).length;
-      badge.textContent = processingCount + ' Processing';
-
-      if (orders.length === 0) {
-        list.innerHTML =
-          '<div class="rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs text-slate-400 text-center">' +
-          'No orders recorded in this browser yet. Submit an order above to test live tracking.' +
-          '</div>';
-        return;
-      }
-
-      list.innerHTML = orders.map(function (order) {
-        const displayStatus = order.status === 'Successful'
-          ? 'Successful'
-          : order.status === 'Declined'
-            ? 'Declined'
-            : 'Processing';
-
-        const pillClass = displayStatus === 'Successful'
-          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-          : displayStatus === 'Declined'
-            ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
-            : 'border-amber-500/40 bg-amber-500/15 text-amber-300';
-
-        return (
-          '<div class="rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs space-y-2">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2">' +
-              '<p class="text-sm font-bold text-white">' + escapeHtml(order.id) + ' — ' + escapeHtml(order.brand) + '</p>' +
-              '<span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ' + pillClass + '">' + escapeHtml(displayStatus) + '</span>' +
-            '</div>' +
-            '<p class="text-slate-300"><strong>Email:</strong> ' + escapeHtml(order.email) + ' • <strong>Package:</strong> ' + escapeHtml(order.pkg) + '</p>' +
-            '<p class="text-slate-300"><strong>Payment:</strong> ' + escapeHtml(order.pay) + ' • <strong>TXID:</strong> <span class="font-mono text-amber-300">' + escapeHtml(order.txid) + '</span></p>' +
-            '<p class="text-slate-400"><strong>Notes:</strong> ' + escapeHtml(order.notes) + '</p>' +
-            '<div class="flex flex-wrap gap-2 pt-1">' +
-              '<button type="button" data-status="Successful" data-id="' + escapeHtml(order.id) + '" ' +
-                'class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">' +
-                'Accept (Successful)' +
-              '</button>' +
-              '<button type="button" data-status="Pending" data-id="' + escapeHtml(order.id) + '" ' +
-                'class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 font-semibold transition">' +
-                'Processing' +
-              '</button>' +
-              '<button type="button" data-status="Declined" data-id="' + escapeHtml(order.id) + '" ' +
-                'class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 font-semibold transition">' +
-                'Decline' +
-              '</button>' +
-            '</div>' +
-          '</div>'
-        );
-      }).join('');
+    function copyGeneratedToken() {
+      const token = document.getElementById("generatedTokenText").textContent.trim();
+      copyText(token, "Token copied: " + token);
     }
 
-    // Toggle Owner Panel visibility
-    document.getElementById('toggleOwnerBtn').addEventListener('click', function () {
-      const section = document.getElementById('ownerSection');
-      section.classList.toggle('hidden');
-      renderOwnerOrders();
-    });
+    function drawQrPattern(canvasId, seedText) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const cells = 21;
+      const cellSize = Math.floor(size / cells);
+      const offset = Math.floor((size - cells * cellSize) / 2);
 
-    // Save optional Google Apps Script Web App URL for cross-device live status sync
-    document.getElementById('cloudEndpointInput').value = getCloudUrl();
-    document.getElementById('saveCloudBtn').addEventListener('click', function () {
-      const value = document.getElementById('cloudEndpointInput').value.trim();
-      try {
-        localStorage.setItem(CLOUD_KEY, value);
-        showNotice(value ? 'Cloud sync URL saved.' : 'Cloud sync URL cleared (using local browser storage).');
-      } catch (err) {
-        showNotice('Could not save sync URL in this browser.');
-      }
-    });
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#0b1220";
 
-    // Copy payment addresses using document.execCommand('copy') for iframe compatibility
-    document.querySelectorAll('.copy-btn').forEach(function (button) {
-      button.addEventListener('click', function () {
-        const text = button.getAttribute('data-copy') || '';
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.left = '-9999px';
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-          document.execCommand('copy');
-          showNotice('Copied: ' + text);
-        } catch (err) {
-          showNotice('Copy failed. Please copy manually: ' + text);
-        }
-        document.body.removeChild(temp);
-      });
-    });
-
-    // Handle order tracking lookup (checks optional Cloud URL first, then local storage)
-    document.getElementById('trackBtn').addEventListener('click', async function () {
-      const code = document.getElementById('trackInput').value.trim().toUpperCase();
-      if (!code) {
-        showNotice('Please enter an Order ID such as ORD-1001.');
-        return;
+      let hash = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        hash ^= seedText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
       }
 
-      const localOrder = orders.find(function (o) { return o.id.toUpperCase() === code; });
-      const cloudUrl = getCloudUrl();
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
 
-      if (cloudUrl) {
-        try {
-          const response = await fetch(cloudUrl + '?orderId=' + encodeURIComponent(code));
-          const payload = await response.json();
-          if (payload && payload.ok) {
-            displayTrackedOrder({
-              id: payload.orderId || code,
-              brand: localOrder ? localOrder.brand : '',
-              pkg: localOrder ? localOrder.pkg : '',
-              txid: localOrder ? localOrder.txid : '',
-              status: payload.status || 'Pending'
-            });
-            return;
+      const drawFinder = (startR, startC) => {
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            if (border || center) {
+              ctx.fillRect(offset + (startC + c) * cellSize, offset + (startR + r) * cellSize, cellSize, cellSize);
+            }
           }
-        } catch (err) {
-          // Fall back to local order record if cloud request fails
         }
-      }
-
-      if (localOrder) {
-        displayTrackedOrder(localOrder);
-      } else {
-        document.getElementById('trackResultCard').classList.add('hidden');
-        showNotice('Order ID "' + code + '" was not found. Double-check the ID and try again.');
-      }
-    });
-
-    // Update order status from Owner Panel
-    document.getElementById('ownerOrdersList').addEventListener('click', function (event) {
-      const btn = event.target.closest('button[data-status]');
-      if (!btn) return;
-      const id = btn.getAttribute('data-id');
-      const nextStatus = btn.getAttribute('data-status');
-      const target = orders.find(function (o) { return o.id === id; });
-      if (!target) return;
-
-      target.status = nextStatus;
-      saveJson(ORDERS_KEY, orders);
-      renderOwnerOrders();
-
-      if (document.getElementById('trackInput').value.trim().toUpperCase() === id.toUpperCase()) {
-        displayTrackedOrder(target);
-      }
-      if (document.getElementById('tokenNumberText').textContent.trim().toUpperCase() === id.toUpperCase()) {
-        showTokenBox(id, nextStatus);
-      }
-
-      const cloudUrl = getCloudUrl();
-      if (cloudUrl) {
-        fetch(cloudUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'update', orderId: id, status: nextStatus })
-        }).catch(function () {});
-      }
-
-      const label = nextStatus === 'Pending' ? 'Processing' : nextStatus;
-      showNotice('Order ' + id + ' updated to ' + label + '.');
-    });
-
-    // Copy latest generated token number
-    document.getElementById('copyTokenBtn').addEventListener('click', function () {
-      const token = document.getElementById('tokenNumberText').textContent.trim();
-      const temp = document.createElement('textarea');
-      temp.value = token;
-      temp.setAttribute('readonly', '');
-      temp.style.position = 'fixed';
-      temp.style.left = '-9999px';
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showNotice('Token copied: ' + token);
-      } catch (err) {
-        showNotice('Copy manually: ' + token);
-      }
-      document.body.removeChild(temp);
-    });
-
-    // Native HTML POST to Formspree via hidden iframe + local Processing tracking record
-    document.getElementById('orderForm').addEventListener('submit', function () {
-      const nextId = 'ORD-' + (1001 + orders.length);
-      document.getElementById('formOrderId').value = nextId;
-
-      const orderRecord = {
-        id: nextId,
-        brand: document.getElementById('brandInput').value.trim(),
-        email: document.getElementById('emailInput').value.trim(),
-        pkg: document.getElementById('packageInput').value,
-        pay: document.getElementById('paymentInput').value,
-        txid: document.getElementById('txidInput').value.trim(),
-        notes: document.getElementById('notesInput').value.trim(),
-        status: 'Pending'
       };
 
-      orders.unshift(orderRecord);
-      saveJson(ORDERS_KEY, orders);
-      renderOwnerOrders();
+      drawFinder(0, 0);
+      drawFinder(0, cells - 7);
+      drawFinder(cells - 7, 0);
 
-      showTokenBox(nextId, 'Pending');
-      document.getElementById('trackInput').value = nextId;
-      displayTrackedOrder(orderRecord);
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          if (isFinder(r, c)) continue;
+          hash ^= r * 131 + c * 17 + (hash >>> 13);
+          hash = Math.imul(hash, 1597334677);
+          if ((hash >>> 0) % 2 === 0) {
+            ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+    }
 
-      const cloudUrl = getCloudUrl();
-      if (cloudUrl) {
-        fetch(cloudUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'create',
-            orderId: orderRecord.id,
-            brand: orderRecord.brand,
-            email: orderRecord.email,
-            pkg: orderRecord.pkg,
-            pay: orderRecord.pay,
-            txid: orderRecord.txid,
-            notes: orderRecord.notes,
-            status: 'Pending'
-          })
-        }).catch(function () {});
+    function loadOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      renderAll();
+    }
+
+    function generateNextToken(orders) {
+      let maxNum = 1000;
+      for (const o of orders) {
+        const match = String(o.id || "").match(/ORD-(\d+)/i);
+        if (match) {
+          const n = parseInt(match[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      }
+      return "ORD-" + (maxNum + 1);
+    }
+
+    function isSecretUnlocked() {
+      return sessionStorage.getItem("sr_secret_ok") === "1";
+    }
+
+    function openSecretAccess() {
+      const entered = prompt("PIN:");
+      if (entered === null) return;
+      const clean = normalizePin(entered);
+      if (clean === SECRET_PIN_LATIN || entered.trim() === SECRET_PIN_BANGLA) {
+        sessionStorage.setItem("sr_secret_ok", "1");
+        renderAll();
+        document.getElementById("secretBox").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function lockSecretBox() {
+      sessionStorage.removeItem("sr_secret_ok");
+      renderAll();
+    }
+
+    function updateOrderStatus(orderId, nextStatus) {
+      if (!isSecretUnlocked()) return;
+      const orders = loadOrders();
+      const target = orders.find(o => o.id === orderId);
+      if (!target) return;
+      target.status = nextStatus;
+      saveOrders(orders);
+      showToast(`${orderId} → ${nextStatus}`);
+
+      const currentTrackVal = document.getElementById("trackInput").value.trim();
+      if (currentTrackVal.toUpperCase() === orderId.toUpperCase()) {
+        trackOrder();
+      }
+    }
+
+    function statusBadgeHtml(status) {
+      if (status === "Successful") {
+        return `<span class="pill pill-success">Successful</span>`;
+      }
+      if (status === "Declined") {
+        return `<span class="pill pill-declined">Declined</span>`;
+      }
+      return `<span class="pill pill-pending">Pending (Processing)</span>`;
+    }
+
+    function trackOrder() {
+      const raw = document.getElementById("trackInput").value.trim().toUpperCase();
+      const box = document.getElementById("trackResult");
+      if (!raw) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--warn);">Please enter an Order ID first.</div>`;
+        return;
       }
 
-      showNotice('Token ' + nextId + ' created — Status: Processing.');
-      setTimeout(function () {
-        document.getElementById('orderForm').reset();
+      const orders = loadOrders();
+      const found = orders.find(o => String(o.id).toUpperCase() === raw);
+
+      if (!found) {
+        box.innerHTML = `
+          <div><strong>${raw}</strong></div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">
+            No record found in this browser yet. If you just submitted, check your token or contact support below.
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <div style="font-weight:700;font-size:15px;">${found.id} — ${found.brand}</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:3px;">
+          ${found.pkg} • TXID: ${found.txid}
+        </div>
+        ${statusBadgeHtml(found.status)}
+      `;
+    }
+
+    function renderCounters(orders) {
+      const total = orders.length;
+      const processing = orders.filter(o => o.status === "Pending" || o.status === "Processing").length;
+      const successful = orders.filter(o => o.status === "Successful").length;
+
+      document.getElementById("countTotal").textContent = total;
+      document.getElementById("countProcessing").textContent = processing;
+      document.getElementById("countSuccessful").textContent = successful;
+    }
+
+    function renderSecretBox(orders) {
+      const panel = document.getElementById("secretBox");
+      const list = document.getElementById("secretOrdersList");
+      const unlocked = isSecretUnlocked();
+
+      panel.style.display = unlocked ? "block" : "none";
+      if (!unlocked) {
+        list.innerHTML = "";
+        return;
+      }
+
+      if (!orders.length) {
+        list.innerHTML = `<div style="font-size:13px;color:var(--muted);">No orders recorded yet.</div>`;
+        return;
+      }
+
+      list.innerHTML = orders.slice().reverse().map(o => `
+        <div class="secret-order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>${o.id} — ${o.brand}</strong>
+            ${statusBadgeHtml(o.status)}
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">
+            ${o.pkg} • ${o.method}<br />
+            TXID: <strong>${o.txid}</strong> • Email: ${o.email}
+          </div>
+          <div class="secret-btns">
+            <button type="button" class="btn btn-sm btn-primary" onclick="updateOrderStatus('${o.id}', 'Successful')">Successful</button>
+            <button type="button" class="btn btn-sm" onclick="updateOrderStatus('${o.id}', 'Processing')">Processing</button>
+            <button type="button" class="btn btn-sm" onclick="updateOrderStatus('${o.id}', 'Declined')">Declined</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      const orders = loadOrders();
+      renderCounters(orders);
+      renderSecretBox(orders);
+    }
+
+    document.getElementById("sponsorshipForm").addEventListener("submit", function (e) {
+      const brand = document.getElementById("brandName").value.trim();
+      const email = document.getElementById("businessEmail").value.trim();
+      const pkg = document.getElementById("packageSelect").value;
+      const method = document.getElementById("paymentMethod").value;
+      const txid = document.getElementById("txidInput").value.trim();
+      const notes = document.getElementById("notesInput").value.trim();
+
+      if (!brand || !email || !txid) {
+        e.preventDefault();
+        alert("Please fill in Brand Name, Business Email, and Payment TXID.");
+        return;
+      }
+
+      const orders = loadOrders();
+      const token = generateNextToken(orders);
+      document.getElementById("orderIdInput").value = token;
+
+      orders.push({
+        id: token,
+        brand,
+        email,
+        pkg,
+        method,
+        txid,
+        notes,
+        status: "Pending",
+        createdAt: new Date().toISOString()
+      });
+
+      saveOrders(orders);
+
+      const resBox = document.getElementById("tokenResultBox");
+      document.getElementById("generatedTokenText").textContent = token;
+      document.getElementById("generatedStatusText").textContent = "Pending (Processing)";
+      document.getElementById("generatedStatusText").className = "highlight-pending";
+      resBox.style.display = "block";
+
+      document.getElementById("trackInput").value = token;
+      trackOrder();
+
+      setTimeout(() => {
+        document.getElementById("brandName").value = "";
+        document.getElementById("businessEmail").value = "";
+        document.getElementById("txidInput").value = "";
+        document.getElementById("notesInput").value = "";
       }, 150);
     });
 
-    if (orders.length > 0) {
-      showTokenBox(orders[0].id, orders[0].status);
-      document.getElementById('trackInput').value = orders[0].id;
-      displayTrackedOrder(orders[0]);
-    }
-    renderOwnerOrders();
+    document.addEventListener("DOMContentLoaded", () => {
+      drawQrPattern("qrTrc20", "TDgg7uHWHMfGWTELups891X7HQSDy99VL1");
+      drawQrPattern("qrBinance", "1191555183");
+      renderAll();
+    });
   </script>
 </body>
 </html>
