@@ -17,7 +17,6 @@
       --accent-2: #34d399;
       --sky: #38bdf8;
       --gold: #fbbf24;
-      --danger: #f87171;
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
@@ -73,14 +72,9 @@
     .hero h1 { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; letter-spacing: -0.6px; margin-bottom: 10px; }
     .hero p { color: var(--muted); font-size: 14px; max-width: 700px; }
 
-    .split-banner {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px;
-    }
+    .split-banner { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
     @media (max-width: 640px) { .split-banner { grid-template-columns: 1fr; } }
-    .split-box {
-      padding: 14px 16px; border-radius: 16px;
-      background: rgba(5, 8, 17, 0.72); border: 1px solid var(--border);
-    }
+    .split-box { padding: 14px 16px; border-radius: 16px; background: rgba(5, 8, 17, 0.72); border: 1px solid var(--border); }
     .split-pct { font-size: 22px; font-weight: 900; color: var(--accent-2); }
     .split-box.due .split-pct { color: var(--gold); }
     .split-lbl { font-size: 12px; color: var(--muted); }
@@ -120,6 +114,17 @@
       padding: 12px 14px; border-radius: 14px; margin-bottom: 12px;
       background: rgba(19, 30, 54, 0.78); border: 1px solid var(--border-strong); font-size: 13px;
     }
+
+    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 680px) { .pkg-grid { grid-template-columns: 1fr; } }
+    .pkg-item {
+      padding: 14px; border-radius: 16px; background: rgba(19, 30, 54, 0.72);
+      border: 1px solid var(--border); cursor: pointer; transition: 0.15s ease;
+    }
+    .pkg-item:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .pkg-title { font-weight: 800; font-size: 14px; }
+    .pkg-price { font-weight: 900; font-size: 15px; color: var(--accent-2); margin-top: 4px; }
+    .pkg-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .receipt, .status-box {
       display: none; margin-top: 14px; padding: 15px; border-radius: 16px;
@@ -174,13 +179,14 @@
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="#packages-card" class="btn btn-sm">Packages</a>
         <a href="#order-card" class="btn btn-sm">70% Order</a>
         <a href="#payout-card" class="btn btn-primary btn-sm">30% URL Claim</a>
       </div>
     </header>
 
     <section class="hero">
-      <div class="eyebrow">● Unique Milestone Flow • 70% Upfront / 30% On Video URL</div>
+      <div class="eyebrow">● Updated Packages • 70% Upfront / 30% On Video URL</div>
       <h1>70% on order lock, 30% triggered when YouTube URL goes live.</h1>
       <p>Clients pay 70% upfront to lock the slot. Once you publish the YouTube video and paste the URL in the 30% Claim card, the payout request is dispatched to Email (Formspree) and WhatsApp.</p>
 
@@ -207,6 +213,53 @@
       </div>
     </section>
 
+    <section id="packages-card" class="card">
+      <div class="title">Updated Packages &amp; Rate Card</div>
+      <div class="desc">Click any package to auto-select it in the 70/30 order form.</div>
+      <div class="pkg-grid">
+        <div class="pkg-item" onclick="pickPackage(650, 'Single Short Video')">
+          <div class="pkg-title">Single Short Video</div>
+          <div class="pkg-price">$650</div>
+          <div class="pkg-sub">70%: $455 • 30%: $195</div>
+        </div>
+        <div class="pkg-item" onclick="pickPackage(1800, '3x Shorts Pack')">
+          <div class="pkg-title">3x Shorts Pack</div>
+          <div class="pkg-price">$1,800</div>
+          <div class="pkg-sub">70%: $1,260 • 30%: $540</div>
+        </div>
+        <div class="pkg-item" onclick="pickPackage(12000, '10x Shorts Pack')">
+          <div class="pkg-title">10x Shorts Pack</div>
+          <div class="pkg-price">$12,000</div>
+          <div class="pkg-sub">70%: $8,400 • 30%: $3,600</div>
+        </div>
+        <div class="pkg-item" onclick="pickPackage(22000, '20x Shorts Pack')">
+          <div class="pkg-title">20x Shorts Pack</div>
+          <div class="pkg-price">$22,000</div>
+          <div class="pkg-sub">70%: $15,400 • 30%: $6,600</div>
+        </div>
+        <div class="pkg-item" onclick="pickPackage(2000, 'Single Long Video (4–8 Min)')">
+          <div class="pkg-title">Single Long Video (4–8 Min)</div>
+          <div class="pkg-price">$2,000</div>
+          <div class="pkg-sub">70%: $1,400 • 30%: $600</div>
+        </div>
+        <div class="pkg-item" onclick="pickPackage(22000, '12x Long Videos (4–8 Min)')">
+          <div class="pkg-title">12x Long Videos (4–8 Min)</div>
+          <div class="pkg-price">$22,000</div>
+          <div class="pkg-sub">70%: $15,400 • 30%: $6,600</div>
+        </div>
+        <div class="pkg-item" onclick="pickPackage(5000, 'Single Long Video (8–20 Min)')">
+          <div class="pkg-title">Single Long Video (8–20 Min)</div>
+          <div class="pkg-price">$5,000</div>
+          <div class="pkg-sub">70%: $3,500 • 30%: $1,500</div>
+        </div>
+        <div class="pkg-item" onclick="pickPackage(42500, '10x Long Videos (8–20 Min) — $40K–$45K')">
+          <div class="pkg-title">10x Long Videos (8–20 Min)</div>
+          <div class="pkg-price">$40,000 – $45,000</div>
+          <div class="pkg-sub">Calc ref: $42,500 mid • 70/30 split</div>
+        </div>
+      </div>
+    </section>
+
     <section id="secretBox" class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
         <div>
@@ -219,7 +272,6 @@
     </section>
 
     <div class="grid-2">
-      <!-- 1. 70% Order Form -->
       <section id="order-card" class="card">
         <div class="title">1. Book Slot (70% Upfront)</div>
         <div class="desc">Generates Order Token, sends Email, and prepares WhatsApp brief.</div>
@@ -231,11 +283,14 @@
           </div>
           <div class="field">
             <select id="packageSelect" onchange="updateSplitCalc()">
-              <option value="650" data-label="Single Short Video">Single Short Video ($650 avg)</option>
-              <option value="1825" data-label="3x Shorts Pack">3x Shorts Pack ($1,825 avg)</option>
-              <option value="5600" data-label="10x Shorts Pack">10x Shorts Pack ($5,600 avg)</option>
-              <option value="1400" data-label="Single Long 4–8m">Single Long 4–8m ($1,400 avg)</option>
-              <option value="2500" data-label="Single Long 8–20m">Single Long 8–20m ($2,500 avg)</option>
+              <option value="650" data-label="Single Short Video">Single Short Video ($650)</option>
+              <option value="1800" data-label="3x Shorts Pack">3x Shorts Pack ($1,800)</option>
+              <option value="12000" data-label="10x Shorts Pack">10x Shorts Pack ($12,000)</option>
+              <option value="22000" data-label="20x Shorts Pack">20x Shorts Pack ($22,000)</option>
+              <option value="2000" data-label="Single Long Video (4–8 Min)">Single Long Video (4–8 Min — $2,000)</option>
+              <option value="22000" data-label="12x Long Videos (4–8 Min)">12x Long Videos (4–8 Min — $22,000)</option>
+              <option value="5000" data-label="Single Long Video (8–20 Min)">Single Long Video (8–20 Min — $5,000)</option>
+              <option value="42500" data-label="10x Long Videos (8–20 Min, $40K–$45K)">10x Long Videos (8–20 Min — $40,000–$45,000)</option>
             </select>
           </div>
           <div id="splitCalc" class="calc-bar">
@@ -256,7 +311,6 @@
         </form>
       </section>
 
-      <!-- 2. Always-Visible 30% YouTube URL Payout Claim -->
       <section id="payout-card" class="card">
         <div class="title">2. Paste YouTube URL (Claim 30%)</div>
         <div class="desc">After publishing the video, paste the link here to trigger the 30% payout claim.</div>
@@ -315,7 +369,7 @@
   <div id="toast" class="toast">Copied!</div>
 
   <script>
-    const STORAGE_KEY = "sr_70_30_portal_v1";
+    const STORAGE_KEY = "sr_70_30_portal_v3";
     const FORMSPREE_URL = "https://formspree.io/f/xljnbbja";
     const WHATSAPP_NUMBER = "601174859137";
     const PIN_LATIN = "159020";
@@ -334,8 +388,15 @@
       const total = Number(packageSelect.value || 0);
       const p70 = Math.round(total * 0.7);
       const p30 = total - p70;
-      splitCalc.innerHTML = `<span>70% Now: <strong>$${p70}</strong></span><span>30% On URL: <strong>$${p30}</strong></span>`;
+      splitCalc.innerHTML = `<span>70% Now: <strong>$${p70.toLocaleString()}</strong></span><span>30% On URL: <strong>$${p30.toLocaleString()}</strong></span>`;
       return { total, p70, p30 };
+    }
+
+    function pickPackage(amount, label) {
+      packageSelect.value = String(amount);
+      updateSplitCalc();
+      showToast(`${label} selected`);
+      document.getElementById("order-card").scrollIntoView({ behavior: "smooth" });
     }
 
     function extractYouTubeId(url) {
@@ -389,7 +450,7 @@
       const d4 = o.status === "100% Settled";
       trackResult.innerHTML = `
         <div style="font-weight:800;">${o.id} — ${o.brand}</div>
-        <div style="font-size:13px;color:var(--muted);">${o.pkgLabel} • 70%: $${o.p70} • 30%: $${o.p30}</div>
+        <div style="font-size:13px;color:var(--muted);">${o.pkgLabel} • 70%: $${o.p70.toLocaleString()} • 30%: $${o.p30.toLocaleString()}</div>
         ${o.videoUrl ? `<div style="font-size:12px;margin-top:4px;">YouTube: <a href="${o.videoUrl}" target="_blank" style="color:var(--sky);">${o.videoUrl}</a></div>` : ""}
         ${badge(o.status)}
         <div class="steps">
@@ -406,7 +467,7 @@
       adminList.innerHTML = list.length ? list.slice().reverse().map(o => `
         <div class="admin-item">
           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${o.id} — ${o.brand}</strong>${badge(o.status)}</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:6px;">70%: $${o.p70} • 30%: $${o.p30} • TXID: ${o.txid}${o.videoUrl ? `<br/>URL: ${o.videoUrl}` : ""}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">70%: $${o.p70.toLocaleString()} • 30%: $${o.p30.toLocaleString()} • TXID: ${o.txid}${o.videoUrl ? `<br/>URL: ${o.videoUrl}` : ""}</div>
           <div class="admin-btns">
             <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${o.id}','100% Settled')">Mark 100% Settled</button>
             <button type="button" class="btn btn-sm" onclick="setStatus('${o.id}','30% Claimed')">30% Claimed</button>
@@ -428,10 +489,10 @@
       list.push(order); saveOrders(list);
       payoutOrderId.value = token;
 
-      const waText = ["🔒 *70/30 Escrow Order*", `Token: *${token}*`, `Brand: ${order.brand}`, `Package: ${pkgLabel} ($${total})`, `70% Paid TXID: ${order.txid}`, `30% Due on URL: $${p30}`].join("\n");
+      const waText = ["🔒 *70/30 Escrow Order*", `Token: *${token}*`, `Brand: ${order.brand}`, `Package: ${pkgLabel} ($${total.toLocaleString()})`, `70% Paid TXID: ${order.txid}`, `30% Due on URL: $${p30.toLocaleString()}`].join("\n");
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
       postFormspree({ Type: "70% Order Lock", Order_ID: token, Brand: order.brand, Email: order.email, Total: total, Paid_70: p70, Due_30: p30, TXID: order.txid, WhatsApp: waUrl });
-      showReceipt(token, `70% ($${p70}) locked • 30% ($${p30}) due on YouTube URL`, waUrl);
+      showReceipt(token, `70% ($${p70.toLocaleString()}) locked • 30% ($${p30.toLocaleString()}) due on YouTube URL`, waUrl);
       window.open(waUrl, "_blank", "noopener,noreferrer");
       orderForm.reset(); updateSplitCalc();
     });
@@ -450,7 +511,7 @@
       item.videoUrl = url; item.payoutWallet = wallet;
       saveOrders(list);
 
-      const waText = ["🎬 *30% Payout Claim (URL Live)*", `Token: *${id}*`, `YouTube: ${url}`, `30% Amount: $${item.p30 || "Due"}`, `Wallet: ${wallet}`].join("\n");
+      const waText = ["🎬 *30% Payout Claim (URL Live)*", `Token: *${id}*`, `YouTube: ${url}`, `30% Amount: $${item.p30 ? item.p30.toLocaleString() : "Due"}`, `Wallet: ${wallet}`].join("\n");
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
       postFormspree({ Type: "30% Payout Claim", Order_ID: id, YouTube_URL: url, Payout_Wallet: wallet, WhatsApp: waUrl });
       showReceipt(id, `30% payout claim sent for ${url}`, waUrl);
