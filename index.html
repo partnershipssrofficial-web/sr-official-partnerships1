@@ -154,7 +154,7 @@
       background: rgba(3, 12, 10, 0.85); border: 1px dashed rgba(52, 211, 153, 0.45);
     }
     .token { font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: var(--mint); }
-    .dispatch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .dispatch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
     .status-box { margin-top: 12px; padding: 15px; border-radius: 16px; background: rgba(4, 7, 15, 0.65); border: 1px solid var(--line); }
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-top: 8px; }
@@ -180,7 +180,7 @@
     }
     .chat-panel {
       display: none; position: fixed; right: 20px; bottom: 78px; z-index: 95;
-      width: min(380px, calc(100vw - 32px)); height: 500px; border-radius: 24px;
+      width: min(390px, calc(100vw - 32px)); height: 520px; border-radius: 24px;
       background: #0a1222; border: 1px solid var(--line-hi);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
       flex-direction: column; overflow: hidden;
@@ -191,9 +191,10 @@
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .chat-body { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .msg { max-width: 86%; padding: 10px 13px; border-radius: 15px; font-size: 13px; line-height: 1.5; white-space: pre-line; }
+    .msg { max-width: 88%; padding: 10px 13px; border-radius: 15px; font-size: 13px; line-height: 1.52; white-space: pre-line; }
     .msg.bot { align-self: flex-start; background: rgba(20, 33, 60, 0.92); border: 1px solid var(--line); }
     .msg.user { align-self: flex-end; background: rgba(16, 185, 129, 0.18); border: 1px solid var(--line-hi); }
+    .msg.typing { color: var(--muted); font-style: italic; }
     .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 14px 10px; }
     .chip {
       padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
@@ -221,7 +222,7 @@
         <div class="mark">SR</div>
         <div>
           <div class="brand-title">SR Official Partnerships</div>
-          <div class="brand-sub">70/30 Milestone Escrow &amp; Support Desk</div>
+          <div class="brand-sub">70/30 Milestone Escrow &amp; Active Support Bot</div>
         </div>
       </div>
       <nav class="nav-actions">
@@ -233,14 +234,14 @@
     </header>
 
     <section class="hero">
-      <div class="badge-live"><span class="dot"></span> Creator Escrow Hub • Live Support Manager Routing</div>
+      <div class="badge-live"><span class="dot"></span> Creator Escrow Hub • Auto-Language Support Bot</div>
       <h1>70% upfront slot lock. 30% triggered on live YouTube URL.</h1>
-      <p>Clients lock 70% before production. Once your video is published, paste the YouTube URL to claim 30%—or open the built-in Support Chatbot to talk directly with our Business Support Manager.</p>
+      <p>Clients lock 70% before production. Once your video is published, paste the YouTube URL to claim 30%—or chat in Bangla/English with our Support Bot for instant package quotes and manager routing.</p>
 
       <div class="metrics">
         <div class="metric"><div class="val">70%</div><div class="lbl">Upfront Deposit at Order Lock</div></div>
         <div class="metric amber"><div class="val">30%</div><div class="lbl">Released on Verified YouTube URL</div></div>
-        <div class="metric sky"><div class="val">24/7</div><div class="lbl">Chatbot + Business Support Manager</div></div>
+        <div class="metric sky"><div class="val">Auto</div><div class="lbl">Bangla / English Replies &amp; Quotes</div></div>
       </div>
 
       <div class="channels">
@@ -388,27 +389,27 @@
     </footer>
   </div>
 
-  <!-- Support Chatbot -->
+  <!-- Active Auto-Language Support Chatbot -->
   <button type="button" class="chat-fab" onclick="toggleChat()">💬 Support Manager</button>
   <aside id="chatPanel" class="chat-panel" aria-label="Business Support Chatbot">
     <div class="chat-head">
       <div>
-        <div style="font-weight:800;font-size:13.5px;">SR Business Support Bot</div>
-        <div style="font-size:11px;color:var(--mint);">● Manager Routing Active</div>
+        <div style="font-weight:800;font-size:13.5px;">SR Support Bot (Auto Lang)</div>
+        <div style="font-size:11px;color:var(--mint);">● Active • Bangla / English + Manager</div>
       </div>
       <button type="button" class="btn btn-sm" onclick="toggleChat(false)">✕</button>
     </div>
     <div id="chatBody" class="chat-body">
-      <div class="msg bot">হ্যালো! আমি SR Business Support Bot। প্যাকেজ, 70/30 পে-আউট, বা সরাসরি **Business Support Manager**-এর সাথে কথা বলতে নিচের অপশন বা প্রশ্ন লিখুন।</div>
+      <div class="msg bot">Hi / হ্যালো! আপনি যে ভাষায় লিখবেন, আমি সেই ভাষায় উত্তর দেব। যেমন: "10 shorts", "5 shorts", "single short", "4-8 min long", "70/30", বা "ORD-1001"।</div>
     </div>
     <div class="quick-chips">
-      <button type="button" class="chip" onclick="sendQuick('70/30 Rules')">70/30 Rules</button>
-      <button type="button" class="chip" onclick="sendQuick('Rates')">Rates</button>
-      <button type="button" class="chip" onclick="sendQuick('30% Claim')">30% Claim</button>
-      <button type="button" class="chip" onclick="escalateManager()">Talk to Manager</button>
+      <button type="button" class="chip" onclick="sendQuick('Single short price?')">Single Short</button>
+      <button type="button" class="chip" onclick="sendQuick('১০টা শর্ট কত?')">10 Shorts</button>
+      <button type="button" class="chip" onclick="sendQuick('5 shorts quote?')">5 Shorts</button>
+      <button type="button" class="chip" onclick="escalateManager()">Manager</button>
     </div>
     <form id="chatForm" class="chat-foot">
-      <input type="text" id="chatInput" placeholder="Write message or order token..." required />
+      <input type="text" id="chatInput" placeholder="Type in Bangla or English..." required />
       <button type="submit" class="btn btn-primary btn-sm">Send</button>
     </form>
   </aside>
@@ -416,7 +417,7 @@
   <div id="toast" class="toast">Copied!</div>
 
   <script>
-    const STORAGE_KEY = "sr_70_30_portal_v5";
+    const STORAGE_KEY = "sr_70_30_portal_v6";
     const FORMSPREE_URL = "https://formspree.io/f/xljnbbja";
     const DESK_WA = "601174859137";
     const MANAGER_EMAIL = "partnerships.srofficial@gmail.com";
@@ -432,6 +433,13 @@
     const copyText = (text, label) => navigator.clipboard?.writeText(text).then(() => showToast(label));
     const cleanPhone = p => String(p || "").replace(/\D+/g, "");
     const normalizePin = v => String(v || "").trim().replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+    const isBangla = text => /[\u0980-\u09FF]/.test(text);
+
+    function parseDigits(text) {
+      const bn = String(text || "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+      const m = bn.match(/\b(\d{1,3})\b/);
+      return m ? Number(m[1]) : null;
+    }
 
     function toggleChat(force) {
       const open = typeof force === "boolean" ? force : !chatPanel.classList.contains("open");
@@ -448,30 +456,104 @@
       return d;
     }
 
-    function escalateManager(userText = "") {
+    function escalateManager(userText = "", bn = true) {
       const waUrl = `https://wa.me/${DESK_WA}?text=${encodeURIComponent(`Business Support Escalation:\n${userText || "Please connect me with the Business Support Manager."}`)}`;
-      const m = addMsg("Business Support Manager-এর সাথে কানেক্ট করা হচ্ছে:");
+      const m = addMsg(bn ? "সরাসরি Business Support Manager-এর সাথে কথা বলুন:" : "Connect directly with our Business Support Manager:");
       const row = document.createElement("div");
       row.className = "dispatch-row";
       row.innerHTML = `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener noreferrer" href="${waUrl}">WhatsApp Manager</a>
-        <a class="btn btn-sm btn-mail" href="mailto:${MANAGER_EMAIL}?subject=${encodeURIComponent("Support Manager Request")}&body=${encodeURIComponent(userText || "Need assistance regarding 70/30 partnership.")}">Email Desk</a>`;
+        <a class="btn btn-sm btn-mail" href="mailto:${MANAGER_EMAIL}?subject=${encodeURIComponent("Support Manager Request")}&body=${encodeURIComponent(userText || "Need assistance.")}">Email Desk</a>`;
       m.appendChild(row);
       chatBody.scrollTop = chatBody.scrollHeight;
     }
 
-    function replyBot(q) {
+    function buildSmartReply(q) {
+      const bn = isBangla(q);
       const s = q.toLowerCase();
-      if (s.includes("70") || s.includes("rule") || s.includes("split")) {
-        addMsg("70/30 Milestone:\n• 70% Upfront স্লট লকের সময়\n• 30% YouTube URL সাবমিট ও ভেরিফিকেশনের পর");
-      } else if (s.includes("rate") || s.includes("price") || s.includes("pack")) {
-        addMsg("Packages:\n• Single Short: $650\n• 3x Shorts: $1,800 | 10x: $12,000 | 20x: $22,000\n• Long 4–8m: $2,000 (12x: $22,000)\n• Long 8–20m: $5,000 (10x: $40K–$45K)");
-      } else if (s.includes("claim") || s.includes("url") || s.includes("30%")) {
-        addMsg("2. Paste YouTube URL (Claim 30%) কার্ডে Order Token, YouTube লিংক এবং Payout Wallet দিয়ে সাবমিট করুন।");
-      } else {
-        postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "Web Chatbot" });
-        addMsg("আপনার মেসেজ Support Desk-এ লগ করা হয়েছে। সরাসরি ম্যানেজারের সাথে কথা বলতে নিচের বাটন ব্যবহার করুন।");
-        escalateManager(q);
+      const qty = parseDigits(q);
+
+      // Token lookup inside chat
+      const tokMatch = s.match(/\bord-\d+\b/i);
+      if (tokMatch) {
+        const found = loadOrders().find(o => o.id.toUpperCase() === tokMatch[0].toUpperCase());
+        if (found) {
+          return bn
+            ? `অর্ডার ${found.id}: ${found.pkgLabel} • স্ট্যাটাস: ${found.status} • 70%: $${found.p70.toLocaleString()} • 30%: $${found.p30.toLocaleString()}`
+            : `Order ${found.id}: ${found.pkgLabel} • Status: ${found.status} • 70%: $${found.p70.toLocaleString()} • 30%: $${found.p30.toLocaleString()}`;
+        }
       }
+
+      // Shorts matching (exact + custom quantity)
+      if (s.includes("short") || s.includes("শর্ট")) {
+        const exact = { 1: 650, 3: 1800, 10: 12000, 20: 22000 };
+        if (qty && exact[qty]) {
+          const total = exact[qty], p70 = Math.round(total * 0.7), p30 = total - p70;
+          return bn
+            ? `${qty}x Shorts Pack: $${total.toLocaleString()} (70% Now: $${p70.toLocaleString()} | 30% On URL: $${p30.toLocaleString()})`
+            : `${qty}x Shorts Pack: $${total.toLocaleString()} (70% Upfront: $${p70.toLocaleString()} | 30% On URL: $${p30.toLocaleString()})`;
+        }
+        if (qty) {
+          const est = qty * 650, p70 = Math.round(est * 0.7), p30 = est - p70;
+          return bn
+            ? `${qty}x Shorts-এর আনুমানিক রেট ~$${est.toLocaleString()} (70%: $${p70.toLocaleString()} | 30%: $${p30.toLocaleString()})। ফাইনাল প্যাকের জন্য ম্যানেজারের সাথে কনফার্ম করুন।`
+            : `Estimated quote for ${qty}x Shorts is ~$${est.toLocaleString()} (70%: $${p70.toLocaleString()} | 30%: $${p30.toLocaleString()}). Confirm custom bundle with our manager.`;
+        }
+        return bn
+          ? "Shorts রেট: Single $650 • 3x $1,800 • 10x $12,000 • 20x $22,000 (70% upfront, 30% URL-এ)।"
+          : "Shorts rates: Single $650 • 3x $1,800 • 10x $12,000 • 20x $22,000 (70% upfront, 30% on URL).";
+      }
+
+      // Long video matching
+      if (s.includes("long") || s.includes("লং") || s.includes("min") || s.includes("মিনিট")) {
+        if (s.includes("8") || s.includes("20")) {
+          return bn
+            ? "Long (8–20 Min): Single $5,000 (70% $3,500 | 30% $1,500) • 10x Pack $40,000–$45,000।"
+            : "Long (8–20 Min): Single $5,000 (70% $3,500 | 30% $1,500) • 10x Pack $40,000–$45,000.";
+        }
+        if (qty === 12) {
+          return bn
+            ? "12x Long (4–8 Min): $22,000 (70% $15,400 | 30% $6,600)।"
+            : "12x Long (4–8 Min): $22,000 (70% $15,400 | 30% $6,600).";
+        }
+        return bn
+          ? "Long (4–8 Min): Single $2,000 (70% $1,400 | 30% $600) • 12x Pack $22,000।"
+          : "Long (4–8 Min): Single $2,000 (70% $1,400 | 30% $600) • 12x Pack $22,000.";
+      }
+
+      // 70/30 or claim or wallet
+      if (s.includes("70") || s.includes("30") || s.includes("claim") || s.includes("url") || s.includes("payout")) {
+        return bn
+          ? "70% অর্ডার লকের সময় এবং 30% লাইভ YouTube URL পেস্ট করে ক্লেইম করতে হয় (2. Paste YouTube URL কার্ডে)।"
+          : "70% is locked at order booking; 30% is claimed in '2. Paste YouTube URL' once your video is live.";
+      }
+      if (s.includes("wallet") || s.includes("usdt") || s.includes("binance") || s.includes("pay")) {
+        return bn
+          ? "TRC20: TDgg7uHWHMfGWTELups891X7HQSDy99VL1 • Binance Pay ID: 1191555183"
+          : "TRC20: TDgg7uHWHMfGWTELups891X7HQSDy99VL1 • Binance Pay ID: 1191555183";
+      }
+
+      return null;
+    }
+
+    function replyBot(q) {
+      const bn = isBangla(q);
+      const typing = addMsg(bn ? "টাইপ করছে..." : "Typing...", "bot typing");
+      setTimeout(() => {
+        typing.remove();
+        const ans = buildSmartReply(q);
+        if (ans) {
+          addMsg(ans, "bot");
+        } else {
+          postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "Active Bot" });
+          addMsg(
+            bn
+              ? "এই কাস্টম প্রশ্নটি Support Desk-এ পাঠানো হয়েছে। দ্রুত সমাধানের জন্য ম্যানেজারের সাথে কথা বলুন।"
+              : "Logged to our Support Desk. Connect with our Business Support Manager below for custom negotiation.",
+            "bot"
+          );
+          escalateManager(q, bn);
+        }
+      }, 320);
     }
 
     function sendQuick(text) {
@@ -514,15 +596,15 @@
     const loadOrders = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
     const saveOrders = list => { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderAdmin(); };
     const nextToken = list => "ORD-" + (list.reduce((m, o) => Math.max(m, parseInt((o.id || "").match(/ORD-(\d+)/i)?.[1] || 0, 10)), 1000) + 1);
-    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v5") === "1";
+    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v6") === "1";
 
     function openAdmin() {
       const p = prompt("PIN:"); if (p === null) return;
       if (normalizePin(p) === PIN_LATIN || p.trim() === PIN_BANGLA) {
-        sessionStorage.setItem("sr_7030_admin_v5", "1"); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
+        sessionStorage.setItem("sr_7030_admin_v6", "1"); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
       }
     }
-    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v5"); renderAdmin(); };
+    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v6"); renderAdmin(); };
 
     function setStatus(id, status) {
       if (!isAdmin()) return;
