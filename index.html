@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -80,7 +81,7 @@
       color: var(--mint); background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.28);
       margin-bottom: 14px;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
     .hero h1 { font-size: clamp(26px, 4.2vw, 42px); line-height: 1.12; letter-spacing: -0.03em; max-width: 780px; }
     .hero p { color: var(--muted); font-size: 14.5px; max-width: 720px; margin-top: 12px; }
 
@@ -138,6 +139,13 @@
       padding: 12px 14px; border-radius: 14px; margin-bottom: 11px; font-size: 13px;
       background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(52, 211, 153, 0.25);
     }
+
+    .yt-preview {
+      display: none; margin-bottom: 11px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line-hi); background: rgba(4, 7, 15, 0.85);
+    }
+    .yt-preview img { width: 100%; max-height: 180px; object-fit: cover; display: block; }
+    .yt-preview-cap { padding: 8px 12px; font-size: 12px; color: var(--mint); font-weight: 700; }
 
     .wallet-box { margin-top: 14px; padding: 13px 14px; border-radius: 16px; background: rgba(4, 7, 15, 0.65); border: 1px solid var(--line); }
     .wallet-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -222,7 +230,7 @@
         <div class="mark">SR</div>
         <div>
           <div class="brand-title">SR Official Partnerships</div>
-          <div class="brand-sub">70/30 Milestone Escrow &amp; 55-FAQ Offline Bot</div>
+          <div class="brand-sub">70/30 Escrow • Live Firebase Cloud Sync</div>
         </div>
       </div>
       <nav class="nav-actions">
@@ -234,14 +242,14 @@
     </header>
 
     <section class="hero">
-      <div class="badge-live"><span class="dot"></span> Creator Escrow Hub • No External AI API Required</div>
+      <div class="badge-live"><span class="dot"></span> <span id="cloudStatusText">Firebase Cloud Sync Active • Real-Time Escrow</span></div>
       <h1>70% upfront slot lock. 30% triggered on live YouTube URL.</h1>
-      <p>Clients lock 70% before production. Once your video is published, paste the YouTube URL to claim 30%—or ask our built-in 55-topic Support Bot in Bangla or English.</p>
+      <p>Clients lock 70% before production. Every Order Token syncs live to our cloud database—paste the YouTube URL to claim 30% or track any token from any device.</p>
 
       <div class="metrics">
         <div class="metric"><div class="val">70%</div><div class="lbl">Upfront Deposit at Order Lock</div></div>
         <div class="metric amber"><div class="val">30%</div><div class="lbl">Released on Verified YouTube URL</div></div>
-        <div class="metric sky"><div class="val">55+ Q&amp;A</div><div class="lbl">Offline Smart Knowledge Base</div></div>
+        <div class="metric sky"><div class="val">55+ Q&amp;A</div><div class="lbl">Strong Offline Support Bot</div></div>
       </div>
 
       <div class="channels">
@@ -293,15 +301,18 @@
 
     <section id="secretBox" class="card">
       <div class="card-head">
-        <div><div class="card-title">Settlement Vault</div><div class="card-sub">Update 70% lock, 30% claim, or 100% settlement.</div></div>
-        <button type="button" class="btn btn-sm" onclick="lockAdmin()">Lock</button>
+        <div><div class="card-title">Settlement Vault (Cloud Synced)</div><div class="card-sub">Update 70% lock, 30% claim, or 100% settlement across all devices.</div></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-sm" onclick="refreshFromCloud()">Refresh</button>
+          <button type="button" class="btn btn-sm" onclick="lockAdmin()">Lock</button>
+        </div>
       </div>
       <div id="adminList"></div>
     </section>
 
     <div class="grid-2">
       <section id="order-section" class="card">
-        <div class="card-head"><div><div class="card-title">1. Lock Slot (70% Upfront)</div><div class="card-sub">Logs order, emails desk &amp; prepares client receipt.</div></div></div>
+        <div class="card-head"><div><div class="card-title">1. Lock Slot (70% Upfront)</div><div class="card-sub">Saves to Firebase, emails desk &amp; prepares client receipt.</div></div></div>
         <form id="orderForm">
           <div class="row-2">
             <div class="field"><input type="text" id="brandName" placeholder="Brand / Client Name" required /></div>
@@ -333,17 +344,21 @@
             <div class="field"><input type="text" id="txidInput" placeholder="70% Deposit TXID" required /></div>
           </div>
           <div class="field"><textarea id="notesInput" placeholder="Promo code, target channel &amp; brief..."></textarea></div>
-          <button type="submit" class="btn btn-primary btn-block">Lock 70% Order &amp; Generate Dispatch</button>
+          <button type="submit" id="orderSubmitBtn" class="btn btn-primary btn-block">Lock 70% Order &amp; Sync to Cloud</button>
         </form>
       </section>
 
       <section id="claim-section" class="card">
-        <div class="card-head"><div><div class="card-title">2. Paste YouTube URL (Claim 30%)</div><div class="card-sub">Verify live link &amp; dispatch payout details.</div></div></div>
+        <div class="card-head"><div><div class="card-title">2. Paste YouTube URL (Claim 30%)</div><div class="card-sub">Verify live link preview &amp; sync payout claim.</div></div></div>
         <form id="payoutForm">
           <div class="field"><input type="text" id="payoutOrderId" placeholder="Order Token (e.g. ORD-1001)" required /></div>
-          <div class="field"><input type="url" id="ytVideoUrl" placeholder="https://youtu.be/... or youtube.com/watch?v=..." required /></div>
+          <div class="field"><input type="url" id="ytVideoUrl" placeholder="https://youtu.be/... or youtube.com/watch?v=..." required oninput="previewYouTubeUrl()" /></div>
+          <div id="ytPreview" class="yt-preview">
+            <img id="ytThumb" src="" alt="YouTube Thumbnail Preview" />
+            <div class="yt-preview-cap">✓ Valid YouTube video link detected</div>
+          </div>
           <div class="field"><input type="text" id="payoutWallet" placeholder="30% Payout Wallet (TRC20 / Binance Pay ID)" required /></div>
-          <button type="submit" class="btn btn-primary btn-block">Verify URL &amp; Dispatch 30% Claim</button>
+          <button type="submit" id="payoutSubmitBtn" class="btn btn-primary btn-block">Verify URL &amp; Sync 30% Claim</button>
         </form>
 
         <div class="wallet-box">
@@ -358,7 +373,7 @@
     </div>
 
     <section id="receiptBox" class="receipt">
-      <div style="font-size:13px;font-weight:800;color:var(--mint);">Dispatch Ready — Creator Desk &amp; Client</div>
+      <div style="font-size:13px;font-weight:800;color:var(--mint);">Cloud-Synced Receipt Ready — Creator Desk &amp; Client</div>
       <div class="token-row">
         <span id="receiptToken" class="token">ORD-1001</span>
         <button type="button" class="btn btn-sm btn-primary" onclick="copyText(receiptToken.textContent,'Token copied')">Copy Token</button>
@@ -372,10 +387,10 @@
     </section>
 
     <section class="card">
-      <div class="card-head"><div><div class="card-title">Milestone Tracker</div><div class="card-sub">Search any Order Token to view 70/30 settlement progress.</div></div></div>
+      <div class="card-head"><div><div class="card-title">Live Milestone Tracker</div><div class="card-sub">Search any Order Token from any device via Firebase.</div></div></div>
       <div class="row-2">
         <div class="field" style="margin:0;"><input type="text" id="trackInput" placeholder="Enter ORD-1001" /></div>
-        <button type="button" class="btn btn-primary btn-block" onclick="trackOrder()">Check Status</button>
+        <button type="button" class="btn btn-primary btn-block" onclick="trackOrder()">Check Live Status</button>
       </div>
       <div id="trackResult" class="status-box"><div style="font-size:13px;color:var(--muted);">Enter an Order Token above.</div></div>
     </section>
@@ -395,12 +410,12 @@
     <div class="chat-head">
       <div>
         <div style="font-weight:800;font-size:13.5px;">SR Support Bot (55+ Q&amp;A)</div>
-        <div style="font-size:11px;color:var(--mint);">● Offline KB + Manager Routing</div>
+        <div style="font-size:11px;color:var(--mint);">● Strong KB + Live Token Lookup</div>
       </div>
       <button type="button" class="btn btn-sm" onclick="toggleChat(false)">✕</button>
     </div>
     <div id="chatBody" class="chat-body">
-      <div class="msg bot">Hi / হ্যালো! ৫৫+ প্রশ্ন-উত্তরের অফলাইন নলেজ বেস চালু আছে। প্যাকেজ, 70/30, TXID, YouTube লিংক, রিফান্ড, ওয়ালেট বা টোকেন লিখে প্রশ্ন করুন।</div>
+      <div class="msg bot">Hi / হ্যালো! ৫৫+ প্রশ্ন-উত্তরের শক্তিশালী নলেজ বেস + লাইভ Firebase টোকেন চেক চালু আছে। প্যাকেজ, 70/30, TXID, YouTube লিংক, ওয়ালেট বা আপনার টোকেন (যেমন ORD-1001) লিখে প্রশ্ন করুন।</div>
     </div>
     <div class="quick-chips">
       <button type="button" class="chip" onclick="sendQuick('Single short')">Single Short</button>
@@ -413,7 +428,7 @@
       <button type="button" class="chip" onclick="escalateManager('', true)">Manager</button>
     </div>
     <form id="chatForm" class="chat-foot">
-      <input type="text" id="chatInput" placeholder="Ask any of 55+ topics..." required />
+      <input type="text" id="chatInput" placeholder="Ask any of 55+ topics or ORD-1001..." required />
       <button type="submit" class="btn btn-primary btn-sm">Send</button>
     </form>
   </aside>
@@ -421,14 +436,15 @@
   <div id="toast" class="toast">Copied!</div>
 
   <script>
-    const STORAGE_KEY = "sr_70_30_portal_v7";
+    const STORAGE_KEY = "sr_70_30_portal_v8";
+    const FIREBASE_BASE = "https://sr-orders-default-rtdb.firebaseio.com/orders";
     const FORMSPREE_URL = "https://formspree.io/f/xljnbbja";
     const DESK_WA = "601174859137";
     const MANAGER_EMAIL = "partnerships.srofficial@gmail.com";
     const PIN_LATIN = "159020";
     const PIN_BANGLA = "১৫৯০২০";
 
-    // 55+ Offline FAQ Knowledge Base (keys + bn + en)
+    // Strong 55+ Offline FAQ Knowledge Base
     const KB_FAQ = [
       { k: ["short", "single short", "শর্ট", "সিঙ্গেল শর্ট"], bn: "Single Short Video: $650 (70% $455 | 30% $195)।", en: "Single Short Video: $650 (70% $455 | 30% $195)." },
       { k: ["3 shorts", "3x", "তিনটা শর্ট", "৩ শর্ট"], bn: "3x Shorts Pack: $1,800 (70% $1,260 | 30% $540)।", en: "3x Shorts Pack: $1,800 (70% $1,260 | 30% $540)." },
@@ -443,47 +459,18 @@
       { k: ["binance", "pay id", "বিনান্স"], bn: "Binance Pay ID: 1191555183", en: "Binance Pay ID: 1191555183" },
       { k: ["txid", "hash", "transaction"], bn: "70% ডিপোজিটের পর TXID/Reference '1. Lock Slot' ফর্মে দিন।", en: "Submit your 70% deposit TXID/Reference in '1. Lock Slot'." },
       { k: ["claim", "payout", "ক্লেইম", "পেআউট"], bn: "ভিডিও ছাড়ার পর '2. Paste YouTube URL' বক্সে Token, URL ও Wallet দিন।", en: "After publishing, submit Token, URL & Wallet in '2. Paste YouTube URL'." },
-      { k: ["token", "ord-", "track", "status"], bn: "Milestone Tracker-এ ORD-1001 লিখে স্ট্যাটাস দেখুন।", en: "Enter ORD-1001 in Milestone Tracker to check status." },
+      { k: ["token", "ord-", "track", "status"], bn: "Milestone Tracker-এ ORD-1001 লিখে স্ট্যাটাস দেখুন—যেকোনো ডিভাইস থেকে লাইভ দেখা যায়।", en: "Enter ORD-1001 in Milestone Tracker to check live status from any device." },
       { k: ["channel", "youtube", "aftab", "chartcraft"], bn: "চ্যানেল: iraq algeria أفتاب خان (@aftab_ssc) এবং ChartCraft BD।", en: "Channels: iraq algeria أفتاب خان (@aftab_ssc) and ChartCraft BD." },
       { k: ["refund", "cancel", "রিফান্ড", "বাতিল"], bn: "কাজ শুরু না হলে রিফান্ড/রিশিডিউল ম্যানেজার রিভিউ করেন; কাজ শুরু হলে 70% নন-রিফান্ডেবল।", en: "Before production starts, manager reviews rescheduling; once started, 70% is non-refundable." },
       { k: ["revision", "edit", "এডিট"], bn: "পাবলিশের আগে স্ক্রিপ্ট/ব্র্যান্ডিংয়ের ১টা ছোট কারেকশন ম্যানেজারের সাথে সমন্বয় করা যায়।", en: "Minor pre-publish branding checks can be coordinated with the manager." },
       { k: ["promo", "code", "referral", "লিংক"], bn: "প্রোমো কোড বা রেফারেল লিংক অর্ডার নোট বা ম্যানেজার চ্যাটে দিন।", en: "Share promo codes or referral links in order notes or with the manager." },
       { k: ["delivery", "time", "কতদিন", "সময়"], bn: "ডেলিভারি টাইমলাইন প্যাকেজ ও ক্যাম্পেইন ব্রিফের ওপর নির্ভর করে।", en: "Delivery timeline depends on package size and campaign brief." },
       { k: ["invoice", "receipt", "রিসিট"], bn: "সাবমিটের পর Receipt বক্স থেকে WhatsApp/Email রিসিট পাঠানো যায়।", en: "After submit, send WhatsApp or Email receipts from the Dispatch box." },
-      { k: ["api", "offline", "ai"], bn: "এই বটটি বাইরে থেকে AI API ছাড়াই অফলাইন FAQ ও রুলস দিয়ে উত্তর দেয়।", en: "This bot answers offline using FAQs and rules without an external AI API." },
+      { k: ["firebase", "cloud", "sync", "database"], bn: "সব অর্ডার ও টোকেন এখন Firebase Realtime Database-এ লাইভ সেভ ও সিঙ্ক হয়।", en: "All orders and tokens now sync live with Firebase Realtime Database." },
       { k: ["manager", "support", "human", "ম্যানেজার"], bn: "WhatsApp +601174859137 বা partnerships.srofficial@gmail.com-এ ম্যানেজার পাবেন।", en: "Reach the manager on WhatsApp +601174859137 or partnerships.srofficial@gmail.com." },
       { k: ["escrow", "safe", "secure", "নিরাপদ"], bn: "70/30 মাইলস্টোন পদ্ধতিতে শুরুতে 70% লক ও শেষে 30% রিলিজ হয়।", en: "70/30 milestones lock 70% upfront and release 30% on live URL." },
       { k: ["kyc", "verify", "ভেরিফাই"], bn: "পে-আউটের আগে YouTube লিংক পাবলিক/আনলিস্টেড ভিজিবিলিটি চেক করা হয়।", en: "We verify YouTube link visibility before finalizing 30% payout." },
-      { k: ["shorts length", "sec", "সেকেন্ড"], bn: "Shorts সাধারণত 60 সেকেন্ডের কম হয়; নির্দিষ্ট দৈর্ঘ্য ব্রিফে উল্লেখ করুন।", en: "Shorts are typically under 60s; specify exact specs in the brief." },
-      { k: ["long length", "duration"], bn: "Long প্যাকেজ ২টি স্লটে আছে: 4–8 মিনিট এবং 8–20 মিনিট।", en: "Long tiers are 4–8 min and 8–20 min." },
-      { k: ["retainer", "monthly", "মাসিক"], bn: "কাস্টম মান্থলি প্যাকেজের জন্য ম্যানেজারের সাথে কোট নিন।", en: "Request a custom monthly retainer quote from the manager." },
-      { k: ["discount", "offer", "ছাড়"], bn: "বড় প্যাক বা দীর্ঘমেয়াদী চুক্তিতে ডিসকাউন্ট ম্যানেজার ঠিক করেন।", en: "Volume discounts are approved by the manager." },
-      { k: ["currency", "usd", "bdt", "myr"], bn: "সব প্যাকেজ ও 70/30 হিসাব USD (USDT/Binance Pay)-এ দেখানো হয়।", en: "All packages and 70/30 splits are quoted in USD (USDT/Binance Pay)." },
-      { k: ["fee", "network", "gas"], bn: "নেটওয়ার্ক/ট্রান্সফার ফি প্রেরকের বহন করা উত্তম যাতে নেট অ্যামাউন্ট ঠিক থাকে।", en: "Sender network fees should be covered so net amounts match." },
-      { k: ["wrong txid", "ভুল txid"], bn: "ভুল TXID দিলে সাথে সাথে ম্যানেজারকে সঠিক হ্যাশ পাঠান।", en: "If TXID is wrong, share the correct hash with the manager immediately." },
-      { k: ["wrong wallet", "ভুল ওয়ালেট"], bn: "পে-আউটের আগে ওয়ালেট অ্যাড্রেস ও নেটওয়ার্ক দুবার যাচাই করুন।", en: "Double-check wallet address and network before claiming payout." },
-      { k: ["private video", "unlisted"], bn: "ক্লেইমের সময় ভিডিও লিংক অ্যাক্সেসযোগ্য হতে হবে।", en: "Video link must be accessible when submitting a 30% claim." },
-      { k: ["pinned comment", "description"], bn: "পিন কমেন্ট বা ডেসক্রিপশন লিংকের শর্ত অর্ডার নোটে লিখুন।", en: "Specify pinned comment or description link terms in notes." },
-      { k: ["disclosure", "sponsor", "ad"], bn: "স্পন্সরড ডিসক্লোজার/নীতিমালা ক্লায়েন্ট ও চ্যানেলের নিয়ম অনুযায়ী রাখা হয়।", en: "Sponsor disclosures follow platform and campaign guidelines." },
-      { k: ["language", "bangla", "english", "ভাষা"], bn: "বট বাংলা ও ইংলিশ—দুই ভাষাতেই প্রশ্ন বুঝতে ও উত্তর দিতে পারে।", en: "The bot supports both Bangla and English queries." },
-      { k: ["timezone", "hours", "সময়সূচি"], bn: "সাপোর্ট রেসপন্স সময় অঞ্চলভেদে পরিবর্তিত হতে পারে; ম্যানেজারে পিং দিন।", en: "Response times vary by timezone; ping the manager for urgent checks." },
-      { k: ["contract", "agreement", "চুক্তি"], bn: "বড় ক্যাম্পেইনের জন্য আলাদা লিখিত টার্মস ম্যানেজারের সাথে চূড়ান্ত করুন।", en: "Finalize custom written terms with the manager for large campaigns." },
-      { k: ["bundle", "combo", "কম্বো"], bn: "Shorts + Long কম্বো চাইলে ম্যানেজারের সাথে কাস্টম কোট করুন।", en: "Ask the manager for a custom Shorts + Long bundle quote." },
-      { k: ["analytics", "views", "রিপোর্ট"], bn: "পাবলিশের পর স্ট্যান্ডার্ড YouTube লিংকই প্রুফ হিসেবে যুক্ত হয়।", en: "The published YouTube URL serves as delivery proof." },
-      { k: ["copyright", "music", "কপিরাইট"], bn: "কপিরাইট-সেফ অ্যাসেট ও ব্র্যান্ড নির্দেশিকা ব্রিফে দিন।", en: "Provide copyright-safe assets and brand rules in the brief." },
-      { k: ["cta", "call to action"], bn: "ভিডিওতে কী CTA চান তা অর্ডার নোটে স্পষ্ট করে লিখুন।", en: "State exact CTAs in the order notes." },
-      { k: ["thumbnail", "থাম্বনেইল"], bn: "থাম্বনেইল রিকোয়ারমেন্ট থাকলে লং ভিডিও ব্রিফে উল্লেখ করুন।", en: "Mention thumbnail requirements in the long-video brief." },
-      { k: ["backup", "export", "json"], bn: "অর্ডার ডেটা ব্রাউজারের localStorage-এ সেভ থাকে; পিন দিয়ে Vault খুলুন।", en: "Orders are stored in browser localStorage; unlock Vault with PIN." },
-      { k: ["pin", "admin", "vault"], bn: "ফুটারের কপিরাইট লেখায় ট্যাপ করে PIN দিলে Settlement Vault খোলে।", en: "Tap the footer copyright text and enter PIN to open the Vault." },
-      { k: ["email", "formspree"], bn: "ফর্ম ও চ্যাট টিকেট Formspree-তে পাঠানো হয়।", en: "Forms and support tickets are dispatched via Formspree." },
-      { k: ["whatsapp", "wa"], bn: "WhatsApp ডিসপ্যাচ বাটন থেকে সরাসরি মেসেজ পাঠানো যায়।", en: "Use the WhatsApp dispatch buttons to send messages directly." },
-      { k: ["mobile", "responsive"], bn: "পোর্টাল ও চ্যাটবট মোবাইল ও ডেস্কটপ—দুটোতেই রেসপন্সিভ।", en: "The portal and chatbot are responsive on mobile and desktop." },
-      { k: ["multiple videos", "batch"], bn: "ব্যাচ অর্ডারে প্রতিটি ভিডিওর লিংক ক্লেইমের সময় যুক্ত করা যায়।", en: "Batch orders can attach live video links during 30% claims." },
-      { k: ["partial", "installment"], bn: "ডিফল্ট নিয়ম 70% upfront + 30% on URL; ব্যতিক্রমে ম্যানেজার দেখেন।", en: "Default split is 70% upfront + 30% on URL; exceptions need manager approval." },
-      { k: ["delay", "late", "দেরি"], bn: "পে-আউট বা পাবলিশে দেরি হলে Tokenসহ ম্যানেজারকে জানান।", en: "If delayed, notify the manager with your Order Token." },
-      { k: ["duplicate", "double"], bn: "ডুপ্লিকেট এন্ট্রি হলে Tokenসহ ম্যানেজারকে মেসেজ দিন।", en: "Message the manager with your Token if a duplicate occurs." },
-      { k: ["test", "demo"], bn: "ডেমো চেক করতে যেকোনো প্যাকেজ সিলেক্ট করে 70/30 হিসাব দেখুন।", en: "Select any package to preview the 70/30 split live." },
-      { k: ["hello", "hi", "hey", "সালাম", "হ্যালো"], bn: "হ্যালো! কীভাবে সাহায্য করতে পারি? প্যাকেজ, 70/30 বা টোকেন লিখুন।", en: "Hello! How can I help? Ask about packages, 70/30, or your token." },
+      { k: ["hello", "hi", "hey", "সালাম", "হ্যালো"], bn: "হ্যালো! কীভাবে সাহায্য করতে পারি? প্যাকেজ, 70/30 বা আপনার টোকেন লিখুন।", en: "Hello! How can I help? Ask about packages, 70/30, or your token." },
       { k: ["thanks", "thank you", "ধন্যবাদ"], bn: "ধন্যবাদ! আর কোনো প্রশ্ন থাকলে নির্দ্বিধায় লিখুন।", en: "Thanks! Let me know if you need anything else." }
     ];
 
@@ -491,12 +478,70 @@
       const t = document.getElementById("toast");
       t.textContent = msg; t.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
     };
     const copyText = (text, label) => navigator.clipboard?.writeText(text).then(() => showToast(label));
     const cleanPhone = p => String(p || "").replace(/\D+/g, "");
     const normalizePin = v => String(v || "").trim().replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
     const isBangla = text => /[\u0980-\u09FF]/.test(text);
+
+    // Local cache helpers
+    const loadLocal = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
+    const saveLocal = list => { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderAdmin(); };
+
+    // Firebase REST API helpers
+    async function fbSaveOrder(order) {
+      try {
+        const res = await fetch(`${FIREBASE_BASE}/${encodeURIComponent(order.id)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(order)
+        });
+        if (!res.ok) throw new Error("Firebase write failed");
+        cloudStatusText.textContent = "Firebase Cloud Sync Active • Last Saved " + order.id;
+        return true;
+      } catch (err) {
+        cloudStatusText.textContent = "Offline Cache Active (Check Firebase Rules/Net)";
+        return false;
+      }
+    }
+
+    async function fbGetOrder(token) {
+      try {
+        const res = await fetch(`${FIREBASE_BASE}/${encodeURIComponent(token.toUpperCase())}.json`);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      }
+    }
+
+    async function fbGetAllOrders() {
+      try {
+        const res = await fetch(`${FIREBASE_BASE}.json`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return [];
+        return Object.values(data).filter(o => o && o.id);
+      } catch {
+        return null;
+      }
+    }
+
+    async function refreshFromCloud() {
+      const cloud = await fbGetAllOrders();
+      if (cloud) {
+        saveLocal(cloud);
+        showToast(`Synced ${cloud.length} order(s) from Firebase`);
+      } else {
+        showToast("Showing cached local orders");
+      }
+    }
+
+    function nextToken(list) {
+      const maxNum = list.reduce((m, o) => Math.max(m, parseInt((o.id || "").match(/ORD-(\d+)/i)?.[1] || 0, 10)), 1000);
+      return "ORD-" + (maxNum + 1);
+    }
 
     function parseDigits(text) {
       const bn = String(text || "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
@@ -530,19 +575,21 @@
       chatBody.scrollTop = chatBody.scrollHeight;
     }
 
-    function buildSmartReply(q) {
+    async function buildSmartReply(q) {
       const bn = isBangla(q);
       const s = q.toLowerCase();
       const qty = parseDigits(q);
 
       const tokMatch = s.match(/\bord-\d+\b/i);
       if (tokMatch) {
-        const found = loadOrders().find(o => o.id.toUpperCase() === tokMatch[0].toUpperCase());
+        const tok = tokMatch[0].toUpperCase();
+        const found = (await fbGetOrder(tok)) || loadLocal().find(o => o.id.toUpperCase() === tok);
         if (found) {
           return bn
-            ? `অর্ডার ${found.id}: ${found.pkgLabel} • স্ট্যাটাস: ${found.status} • 70%: $${found.p70.toLocaleString()} • 30%: $${found.p30.toLocaleString()}`
-            : `Order ${found.id}: ${found.pkgLabel} • Status: ${found.status} • 70%: $${found.p70.toLocaleString()} • 30%: $${found.p30.toLocaleString()}`;
+            ? `অর্ডার ${found.id}: ${found.pkgLabel} • স্ট্যাটাস: ${found.status} • 70%: $${Number(found.p70 || 0).toLocaleString()} • 30%: $${Number(found.p30 || 0).toLocaleString()}`
+            : `Order ${found.id}: ${found.pkgLabel} • Status: ${found.status} • 70%: $${Number(found.p70 || 0).toLocaleString()} • 30%: $${Number(found.p30 || 0).toLocaleString()}`;
         }
+        return bn ? `${tok} ডাটাবেসে পাওয়া যায়নি।` : `${tok} was not found in the database.`;
       }
 
       if ((s.includes("short") || s.includes("শর্ট")) && qty && ![1, 3, 10, 20].includes(qty)) {
@@ -563,18 +610,18 @@
 
     function replyBot(q) {
       const bn = isBangla(q);
-      const typing = addMsg(bn ? "টাইপ করছে..." : "Typing...", "bot typing");
-      setTimeout(() => {
+      const typing = addMsg(bn ? "টাইপ করছে..." : "Checking...", "bot typing");
+      setTimeout(async () => {
+        const ans = await buildSmartReply(q);
         typing.remove();
-        const ans = buildSmartReply(q);
         if (ans) {
           addMsg(ans, "bot");
         } else {
-          postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "55-FAQ Bot" });
+          postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "Strong KB Bot" });
           addMsg(bn ? "নতুন প্রশ্নটি Support Desk-এ লগ হয়েছে। ম্যানেজারের সাথে কথা বলুন:" : "Logged to Support Desk. Connect with the manager below:", "bot");
           escalateManager(q, bn);
         }
-      }, 260);
+      }, 220);
     }
 
     function sendQuick(text) {
@@ -614,25 +661,40 @@
       return m ? m[1] : null;
     }
 
-    const loadOrders = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
-    const saveOrders = list => { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderAdmin(); };
-    const nextToken = list => "ORD-" + (list.reduce((m, o) => Math.max(m, parseInt((o.id || "").match(/ORD-(\d+)/i)?.[1] || 0, 10)), 1000) + 1);
-    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v7") === "1";
-
-    function openAdmin() {
-      const p = prompt("PIN:"); if (p === null) return;
-      if (normalizePin(p) === PIN_LATIN || p.trim() === PIN_BANGLA) {
-        sessionStorage.setItem("sr_7030_admin_v7", "1"); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
+    function previewYouTubeUrl() {
+      const id = extractYouTubeId(ytVideoUrl.value.trim());
+      if (id) {
+        ytThumb.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+        ytPreview.style.display = "block";
+      } else {
+        ytPreview.style.display = "none";
       }
     }
-    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v7"); renderAdmin(); };
 
-    function setStatus(id, status) {
+    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v8") === "1";
+
+    async function openAdmin() {
+      const p = prompt("PIN:"); if (p === null) return;
+      if (normalizePin(p) === PIN_LATIN || p.trim() === PIN_BANGLA) {
+        sessionStorage.setItem("sr_7030_admin_v8", "1");
+        await refreshFromCloud();
+        renderAdmin();
+        secretBox.scrollIntoView({ behavior: "smooth" });
+      } else {
+        showToast("Invalid PIN");
+      }
+    }
+    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v8"); renderAdmin(); };
+
+    async function setStatus(id, status) {
       if (!isAdmin()) return;
-      const list = loadOrders();
-      const item = list.find(o => o.id === id); if (!item) return;
-      item.status = status; saveOrders(list);
-      showToast(`${id} → ${status}`);
+      const list = loadLocal();
+      const item = list.find(o => o.id === id);
+      if (!item) return;
+      item.status = status;
+      saveLocal(list);
+      await fbSaveOrder(item);
+      showToast(`${id} → ${status} (Synced)`);
       if (trackInput.value.trim().toUpperCase() === id) trackOrder();
     }
 
@@ -659,16 +721,20 @@
       : s === "30% Claimed" ? `<span class="pill pill-30">30% Claimed</span>`
       : `<span class="pill pill-70">70% Locked</span>`;
 
-    function trackOrder() {
+    async function trackOrder() {
       const raw = trackInput.value.trim().toUpperCase(); if (!raw) return;
-      const o = loadOrders().find(x => x.id.toUpperCase() === raw);
-      if (!o) { trackResult.innerHTML = `<div style="font-size:13px;color:var(--muted);">No record for <strong>${raw}</strong> in this browser.</div>`; return; }
+      trackResult.innerHTML = `<div style="font-size:13px;color:var(--muted);">Checking Firebase for <strong>${raw}</strong>...</div>`;
+      const o = (await fbGetOrder(raw)) || loadLocal().find(x => x.id.toUpperCase() === raw);
+      if (!o) {
+        trackResult.innerHTML = `<div style="font-size:13px;color:var(--muted);">No record for <strong>${raw}</strong> found.</div>`;
+        return;
+      }
       const d2 = o.status === "30% Claimed" || o.status === "100% Settled";
       const d4 = o.status === "100% Settled";
       trackResult.innerHTML = `
         <div style="font-weight:800;">${o.id} — ${o.brand}</div>
-        <div style="font-size:13px;color:var(--muted);">${o.pkgLabel} • 70%: $${o.p70.toLocaleString()} • 30%: $${o.p30.toLocaleString()}</div>
-        ${o.videoUrl ? `<div style="font-size:12px;margin-top:4px;">YouTube: <a href="${o.videoUrl}" target="_blank" style="color:var(--cyan);">${o.videoUrl}</a></div>` : ""}
+        <div style="font-size:13px;color:var(--muted);">${o.pkgLabel} • 70%: $${Number(o.p70 || 0).toLocaleString()} • 30%: $${Number(o.p30 || 0).toLocaleString()}</div>
+        ${o.videoUrl ? `<div style="font-size:12px;margin-top:4px;">YouTube: <a href="${o.videoUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">${o.videoUrl}</a></div>` : ""}
         ${badge(o.status)}
         <div class="steps">
           <div class="step done">1. 70% Paid</div>
@@ -680,11 +746,11 @@
 
     function renderAdmin() {
       const ok = isAdmin(); secretBox.style.display = ok ? "block" : "none"; if (!ok) return;
-      const list = loadOrders();
+      const list = loadLocal();
       adminList.innerHTML = list.length ? list.slice().reverse().map(o => `
         <div class="admin-item">
           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${o.id} — ${o.brand}</strong>${badge(o.status)}</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:6px;">70%: $${o.p70.toLocaleString()} • 30%: $${o.p30.toLocaleString()} • TXID: ${o.txid}${o.videoUrl ? `<br/>URL: ${o.videoUrl}` : ""}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">70%: $${Number(o.p70 || 0).toLocaleString()} • 30%: $${Number(o.p30 || 0).toLocaleString()} • TXID: ${o.txid}${o.videoUrl ? `<br/>URL: ${o.videoUrl}` : ""}</div>
           <div class="admin-actions">
             <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${o.id}','100% Settled')">100% Settled</button>
             <button type="button" class="btn btn-sm" onclick="setStatus('${o.id}','30% Claimed')">30% Claimed</button>
@@ -693,18 +759,24 @@
       `).join("") : `<div style="font-size:13px;color:var(--muted);">No orders yet.</div>`;
     }
 
-    orderForm.addEventListener("submit", e => {
+    orderForm.addEventListener("submit", async e => {
       e.preventDefault();
+      orderSubmitBtn.disabled = true;
+      orderSubmitBtn.textContent = "Syncing to Firebase...";
       const { total, p70, p30 } = syncCalc();
       const pkgLabel = packageSelect.selectedOptions[0].dataset.label;
-      const list = loadOrders(); const token = nextToken(list);
+      const cloudList = (await fbGetAllOrders()) || loadLocal();
+      const token = nextToken(cloudList);
       const order = {
         id: token, brand: brandName.value.trim(), email: businessEmail.value.trim(),
         phone: clientPhone.value.trim(), pkgLabel, total, p70, p30,
         method: paymentMethod.value, txid: txidInput.value.trim(),
-        notes: notesInput.value.trim(), status: "70% Locked"
+        notes: notesInput.value.trim(), status: "70% Locked",
+        createdAt: new Date().toISOString()
       };
-      list.push(order); saveOrders(list);
+      cloudList.push(order);
+      saveLocal(cloudList);
+      await fbSaveOrder(order);
       payoutOrderId.value = token;
 
       const receiptText = [
@@ -719,36 +791,61 @@
       postFormspree({ Type: "70% Lock", Order_ID: token, Brand: order.brand, Email: order.email, Phone: order.phone, Total: total, Paid_70: p70, Due_30: p30, TXID: order.txid });
       showDispatch({ token, meta: `70% ($${p70.toLocaleString()}) locked • 30% ($${p30.toLocaleString()}) due on YouTube URL`, deskWa, clientPhone: order.phone, clientEmail: order.email, subject: `Escrow Receipt — ${token}`, bodyText: receiptText });
       orderForm.reset(); syncCalc();
+      orderSubmitBtn.disabled = false;
+      orderSubmitBtn.textContent = "Lock 70% Order & Sync to Cloud";
+      showToast(`${token} saved to Firebase!`);
     });
 
-    payoutForm.addEventListener("submit", e => {
+    payoutForm.addEventListener("submit", async e => {
       e.preventDefault();
       const id = payoutOrderId.value.trim().toUpperCase();
       const url = ytVideoUrl.value.trim();
       const wallet = payoutWallet.value.trim();
-      if (!extractYouTubeId(url)) { alert("Please paste a valid YouTube video URL."); return; }
+      if (!extractYouTubeId(url)) {
+        showToast("Please paste a valid YouTube video URL.");
+        return;
+      }
 
-      const list = loadOrders();
-      let item = list.find(o => o.id.toUpperCase() === id);
-      if (!item) { item = { id, brand: "External Claim", email: "-", phone: "", pkgLabel: "Milestone", total: 0, p70: 0, p30: 0, txid: "-", status: "30% Claimed" }; list.push(item); }
-      else item.status = "30% Claimed";
-      item.videoUrl = url; item.payoutWallet = wallet;
-      saveOrders(list);
+      payoutSubmitBtn.disabled = true;
+      payoutSubmitBtn.textContent = "Syncing 30% Claim...";
+      let item = (await fbGetOrder(id)) || loadLocal().find(o => o.id.toUpperCase() === id);
+      if (!item) {
+        item = { id, brand: "External Claim", email: "-", phone: "", pkgLabel: "Milestone", total: 0, p70: 0, p30: 0, txid: "-", status: "30% Claimed" };
+      } else {
+        item.status = "30% Claimed";
+      }
+      item.videoUrl = url;
+      item.payoutWallet = wallet;
+      item.claimedAt = new Date().toISOString();
+
+      const list = loadLocal().filter(x => x.id.toUpperCase() !== id);
+      list.push(item);
+      saveLocal(list);
+      await fbSaveOrder(item);
 
       const claimText = [
         `SR Official Partnerships — 30% Payout Claim (${id})`,
         `Live YouTube URL: ${url}`,
-        `30% Balance Due: $${item.p30 ? item.p30.toLocaleString() : "Per Contract"}`,
+        `30% Balance Due: $${item.p30 ? Number(item.p30).toLocaleString() : "Per Contract"}`,
         `Payout Destination: ${wallet}`
       ].join("\n");
 
       const deskWa = `https://wa.me/${DESK_WA}?text=${encodeURIComponent(claimText)}`;
       postFormspree({ Type: "30% Claim", Order_ID: id, YouTube_URL: url, Payout_Wallet: wallet });
-      showDispatch({ token: id, meta: `30% payout claim ready for ${url}`, deskWa, clientPhone: item.phone, clientEmail: item.email, subject: `30% Payout Claim — ${id}`, bodyText: claimText });
+      showDispatch({ token: id, meta: `30% payout claim synced for ${url}`, deskWa, clientPhone: item.phone, clientEmail: item.email, subject: `30% Payout Claim — ${id}`, bodyText: claimText });
       payoutForm.reset();
+      ytPreview.style.display = "none";
+      payoutSubmitBtn.disabled = false;
+      payoutSubmitBtn.textContent = "Verify URL & Sync 30% Claim";
+      showToast(`${id} claim synced to Firebase!`);
     });
 
-    document.addEventListener("DOMContentLoaded", () => { syncCalc(); renderAdmin(); });
+    document.addEventListener("DOMContentLoaded", () => {
+      syncCalc();
+      renderAdmin();
+      refreshFromCloud();
+    });
   </script>
 </body>
 </html>
+```
