@@ -3,300 +3,325 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR Official Partnerships — 70/30 Milestone & Payout Portal</title>
+  <title>SR Official Partnerships — Creator Escrow & 70/30 Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050811;
-      --surface: rgba(13, 20, 36, 0.84);
-      --surface-2: #131e36;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(52, 211, 153, 0.4);
+      --bg: #04070f;
+      --panel: rgba(11, 18, 34, 0.82);
+      --panel-2: rgba(18, 29, 54, 0.9);
+      --line: rgba(148, 163, 184, 0.14);
+      --line-hi: rgba(52, 211, 153, 0.42);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-2: #34d399;
-      --sky: #38bdf8;
-      --gold: #fbbf24;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --emerald: #10b981;
+      --mint: #34d399;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --radius: 22px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
       background:
-        radial-gradient(900px 500px at 12% -5%, rgba(16, 185, 129, 0.18), transparent 60%),
-        radial-gradient(750px 450px at 90% 5%, rgba(56, 189, 248, 0.14), transparent 55%),
-        var(--bg);
-      color: var(--text); line-height: 1.6; min-height: 100vh;
+        radial-gradient(1100px 560px at 8% -8%, rgba(16, 185, 129, 0.2), transparent 60%),
+        radial-gradient(900px 520px at 95% 2%, rgba(56, 189, 248, 0.16), transparent 58%),
+        linear-gradient(180deg, #050914 0%, #04070f 100%);
+      min-height: 100vh;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .wrap { max-width: 980px; margin: 0 auto; padding: 18px 16px 80px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 18px 18px 110px; }
 
-    .nav {
-      position: sticky; top: 12px; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 12px 16px; border-radius: 18px;
-      background: rgba(10, 16, 30, 0.88); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); box-shadow: var(--shadow);
+    .topbar {
+      position: sticky; top: 14px; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 12px 18px; border-radius: 20px;
+      background: rgba(8, 13, 26, 0.8); backdrop-filter: blur(18px);
+      border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 44px; height: 44px; border-radius: 13px;
-      background: linear-gradient(135deg, #34d399, #10b981 55%, #0ea5e9);
-      display: grid; place-items: center; font-weight: 900; color: #04110c;
+    .mark {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--mint), var(--emerald) 52%, var(--cyan));
+      display: grid; place-items: center; font-weight: 800; color: #03130d; font-size: 15px;
     }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .btn {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
       padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
-      transition: 0.15s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .btn:hover { transform: translateY(-1px); border-color: rgba(148, 163, 184, 0.36); }
-    .btn-primary { background: linear-gradient(135deg, #34d399, #10b981); border-color: transparent; color: #03150e; }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(148, 163, 184, 0.35); }
+    .btn-primary { background: linear-gradient(135deg, var(--mint), var(--emerald)); color: #03130d; border-color: transparent; }
     .btn-wa { background: #16a34a; border-color: #16a34a; color: #fff; }
-    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
-    .full { width: 100%; padding: 13px 16px; justify-content: center; }
+    .btn-mail { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); color: #bae6fd; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+    .btn-block { width: 100%; justify-content: center; padding: 13px 16px; }
 
     .hero {
-      margin-top: 18px; padding: 28px 24px; border-radius: 24px;
-      background: linear-gradient(145deg, rgba(19, 30, 54, 0.92), rgba(10, 16, 30, 0.94));
-      border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+      margin-top: 20px; padding: 34px 28px; border-radius: 28px;
+      background: linear-gradient(155deg, rgba(17, 29, 53, 0.9), rgba(8, 13, 26, 0.94));
+      border: 1px solid var(--line-hi); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
     }
-    .eyebrow {
-      display: inline-flex; gap: 8px; padding: 5px 12px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; color: var(--accent-2);
-      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.25); margin-bottom: 12px;
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      color: var(--mint); background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.28);
+      margin-bottom: 14px;
     }
-    .hero h1 { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; letter-spacing: -0.6px; margin-bottom: 10px; }
-    .hero p { color: var(--muted); font-size: 14px; max-width: 700px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+    .hero h1 { font-size: clamp(26px, 4.2vw, 42px); line-height: 1.12; letter-spacing: -0.03em; max-width: 780px; }
+    .hero p { color: var(--muted); font-size: 14.5px; max-width: 720px; margin-top: 12px; }
 
-    .split-banner { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
-    @media (max-width: 640px) { .split-banner { grid-template-columns: 1fr; } }
-    .split-box { padding: 14px 16px; border-radius: 16px; background: rgba(5, 8, 17, 0.72); border: 1px solid var(--border); }
-    .split-pct { font-size: 22px; font-weight: 900; color: var(--accent-2); }
-    .split-box.due .split-pct { color: var(--gold); }
-    .split-lbl { font-size: 12px; color: var(--muted); }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+    @media (max-width: 700px) { .metrics { grid-template-columns: 1fr; } }
+    .metric { padding: 15px 16px; border-radius: 18px; background: rgba(4, 7, 15, 0.65); border: 1px solid var(--line); }
+    .metric .val { font-size: 22px; font-weight: 800; color: var(--mint); }
+    .metric.amber .val { color: var(--amber); }
+    .metric.sky .val { color: var(--cyan); }
+    .metric .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .yt-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
-    @media (max-width: 640px) { .yt-strip { grid-template-columns: 1fr; } }
-    .yt-card {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 13px 15px; border-radius: 16px; text-decoration: none; color: var(--text);
-      background: rgba(19, 30, 54, 0.7); border: 1px solid var(--border);
+    .channels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    @media (max-width: 660px) { .channels { grid-template-columns: 1fr; } }
+    .channel-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; border-radius: 18px; text-decoration: none; color: var(--text);
+      background: rgba(15, 25, 46, 0.75); border: 1px solid var(--line);
     }
-    .yt-card:hover { border-color: var(--sky); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
-    @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
-    .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (max-width: 580px) { .row-2 { grid-template-columns: 1fr; } }
+    .channel-card:hover { border-color: var(--cyan); }
 
     .card {
-      background: var(--surface); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 22px; padding: 20px; margin-top: 16px; box-shadow: var(--shadow);
+      margin-top: 18px; padding: 22px; border-radius: var(--radius);
+      background: var(--panel); backdrop-filter: blur(16px); border: 1px solid var(--line);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4);
     }
-    .grid-2 .card { margin-top: 0; }
-    .title { font-size: 18px; font-weight: 800; }
-    .desc { font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
-    .field { margin-bottom: 12px; }
+    .card-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .card-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .card-sub { font-size: 13px; color: var(--muted); }
 
+    .pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    @media (max-width: 920px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .pkg-grid { grid-template-columns: 1fr; } }
+    .pkg { padding: 15px; border-radius: 18px; cursor: pointer; background: rgba(15, 25, 46, 0.72); border: 1px solid var(--line); }
+    .pkg:hover, .pkg.active { border-color: var(--line-hi); background: rgba(16, 185, 129, 0.08); }
+    .pkg-name { font-size: 13.5px; font-weight: 700; }
+    .pkg-price { font-size: 17px; font-weight: 800; color: var(--mint); margin-top: 6px; }
+    .pkg-split { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 .card { margin-top: 0; }
+    .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 540px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 11px; }
     input, select, textarea {
-      width: 100%; background: rgba(5, 8, 17, 0.86); border: 1px solid var(--border);
+      width: 100%; background: rgba(4, 7, 15, 0.85); border: 1px solid var(--line);
       color: var(--text); border-radius: 13px; padding: 12px 14px; font-size: 14px; outline: none; font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent-2); }
-    textarea { min-height: 78px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--mint); }
+    textarea { min-height: 76px; resize: vertical; }
 
-    .calc-bar {
+    .split-bar {
       display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      padding: 12px 14px; border-radius: 14px; margin-bottom: 12px;
-      background: rgba(19, 30, 54, 0.78); border: 1px solid var(--border-strong); font-size: 13px;
+      padding: 12px 14px; border-radius: 14px; margin-bottom: 11px; font-size: 13px;
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(52, 211, 153, 0.25);
     }
 
-    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (max-width: 680px) { .pkg-grid { grid-template-columns: 1fr; } }
-    .pkg-item {
-      padding: 14px; border-radius: 16px; background: rgba(19, 30, 54, 0.72);
-      border: 1px solid var(--border); cursor: pointer; transition: 0.15s ease;
-    }
-    .pkg-item:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-    .pkg-title { font-weight: 800; font-size: 14px; }
-    .pkg-price { font-weight: 900; font-size: 15px; color: var(--accent-2); margin-top: 4px; }
-    .pkg-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .wallet-box { margin-top: 14px; padding: 13px 14px; border-radius: 16px; background: rgba(4, 7, 15, 0.65); border: 1px solid var(--line); }
+    .wallet-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: #cbd5e1; word-break: break-all; margin-top: 6px; }
 
-    .receipt, .status-box {
-      display: none; margin-top: 14px; padding: 15px; border-radius: 16px;
-      background: rgba(6, 28, 24, 0.84); border: 1px solid var(--border-strong);
+    .receipt {
+      display: none; margin-top: 18px; padding: 20px; border-radius: 22px;
+      background: linear-gradient(145deg, rgba(6, 36, 30, 0.9), rgba(9, 18, 34, 0.92));
+      border: 1px solid var(--line-hi);
     }
-    .status-box { display: block; background: rgba(19, 30, 54, 0.72); border-color: var(--border); }
-    .token-box {
+    .token-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: rgba(3, 12, 10, 0.8); border: 1px dashed rgba(52, 211, 153, 0.45);
+      margin: 12px 0; padding: 11px 15px; border-radius: 14px;
+      background: rgba(3, 12, 10, 0.85); border: 1px dashed rgba(52, 211, 153, 0.45);
     }
-    .token { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 900; color: var(--accent-2); }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .token { font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: var(--mint); }
+    .dispatch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 
-    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-top: 8px; }
-    .pill-70 { background: rgba(251, 191, 36, 0.16); color: var(--gold); }
-    .pill-30 { background: rgba(56, 189, 248, 0.16); color: var(--sky); }
-    .pill-done { background: rgba(16, 185, 129, 0.16); color: var(--accent-2); }
+    .status-box { margin-top: 12px; padding: 15px; border-radius: 16px; background: rgba(4, 7, 15, 0.65); border: 1px solid var(--line); }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-top: 8px; }
+    .pill-70 { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+    .pill-30 { background: rgba(56, 189, 248, 0.16); color: var(--cyan); }
+    .pill-done { background: rgba(16, 185, 129, 0.16); color: var(--mint); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 12px; }
+    .step { padding: 8px 6px; border-radius: 11px; text-align: center; font-size: 11.5px; background: #070d1b; border: 1px solid var(--line); color: var(--muted); }
+    .step.done { border-color: var(--line-hi); color: var(--mint); background: rgba(16, 185, 129, 0.12); font-weight: 700; }
 
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
-    .step { font-size: 11px; text-align: center; padding: 8px 6px; border-radius: 10px; background: #070c18; border: 1px solid var(--border); color: var(--muted); }
-    .step.done { border-color: var(--border-strong); color: var(--accent-2); background: rgba(16, 185, 129, 0.1); font-weight: 800; }
+    #secretBox { display: none; border-color: var(--line-hi); }
+    .admin-item { padding: 14px; border-radius: 16px; background: rgba(4, 7, 15, 0.68); border: 1px solid var(--line); margin-bottom: 10px; }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-    .pay-card { background: rgba(19, 30, 54, 0.72); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .pay-card:last-child { margin-bottom: 0; }
-    .pay-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .addr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+    /* Chatbot Widget */
+    .chat-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 90;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 13px 18px; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--mint), var(--emerald));
+      color: #03130d; font-weight: 800; font-size: 13.5px;
+      box-shadow: 0 18px 40px rgba(16, 185, 129, 0.35);
+    }
+    .chat-panel {
+      display: none; position: fixed; right: 20px; bottom: 78px; z-index: 95;
+      width: min(380px, calc(100vw - 32px)); height: 500px; border-radius: 24px;
+      background: #0a1222; border: 1px solid var(--line-hi);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      flex-direction: column; overflow: hidden;
+    }
+    .chat-panel.open { display: flex; }
+    .chat-head {
+      padding: 14px 16px; background: rgba(16, 28, 52, 0.95); border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .chat-body { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 86%; padding: 10px 13px; border-radius: 15px; font-size: 13px; line-height: 1.5; white-space: pre-line; }
+    .msg.bot { align-self: flex-start; background: rgba(20, 33, 60, 0.92); border: 1px solid var(--line); }
+    .msg.user { align-self: flex-end; background: rgba(16, 185, 129, 0.18); border: 1px solid var(--line-hi); }
+    .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 14px 10px; }
+    .chip {
+      padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: rgba(15, 25, 46, 0.9); border: 1px solid var(--line); color: var(--mint); cursor: pointer;
+    }
+    .chat-foot { padding: 10px 12px; border-top: 1px solid var(--line); display: flex; gap: 8px; background: #070d1b; }
+    .chat-foot input { padding: 10px 12px; font-size: 13px; }
 
-    #secretBox { display: none; border-color: var(--border-strong); }
-    .admin-item { background: rgba(19, 30, 54, 0.72); border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 10px; }
-    .admin-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
-
-    .footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 24px; }
-    .secret-tap { cursor: pointer; user-select: none; }
-    .footer-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+    .vault-trigger { cursor: pointer; user-select: none; }
+    .footer-cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
 
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--accent-2); color: #03150e; font-weight: 800; font-size: 13px;
-      padding: 10px 18px; border-radius: 999px; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: var(--mint); color: #03130d; font-weight: 800; font-size: 13px;
+      padding: 10px 18px; border-radius: 999px; z-index: 120; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav">
+  <div class="container">
+    <header class="topbar">
       <div class="brand">
-        <div class="logo">SR</div>
+        <div class="mark">SR</div>
         <div>
-          <div style="font-weight:800;font-size:15px;">SR Official Partnerships</div>
-          <div style="font-size:12px;color:var(--muted);">70/30 Milestone Split • Creator Hub</div>
+          <div class="brand-title">SR Official Partnerships</div>
+          <div class="brand-sub">70/30 Milestone Escrow &amp; Support Desk</div>
         </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="#packages-card" class="btn btn-sm">Packages</a>
-        <a href="#order-card" class="btn btn-sm">70% Order</a>
-        <a href="#payout-card" class="btn btn-primary btn-sm">30% URL Claim</a>
-      </div>
+      <nav class="nav-actions">
+        <a href="#packages" class="btn btn-sm">Packages</a>
+        <a href="#order-section" class="btn btn-sm">70% Lock</a>
+        <a href="#claim-section" class="btn btn-primary btn-sm">30% URL Claim</a>
+        <button type="button" class="btn btn-sm" onclick="toggleChat(true)">Support Chat</button>
+      </nav>
     </header>
 
     <section class="hero">
-      <div class="eyebrow">● Updated Packages • 70% Upfront / 30% On Video URL</div>
-      <h1>70% on order lock, 30% triggered when YouTube URL goes live.</h1>
-      <p>Clients pay 70% upfront to lock the slot. Once you publish the YouTube video and paste the URL in the 30% Claim card, the payout request is dispatched to Email (Formspree) and WhatsApp.</p>
+      <div class="badge-live"><span class="dot"></span> Creator Escrow Hub • Live Support Manager Routing</div>
+      <h1>70% upfront slot lock. 30% triggered on live YouTube URL.</h1>
+      <p>Clients lock 70% before production. Once your video is published, paste the YouTube URL to claim 30%—or open the built-in Support Chatbot to talk directly with our Business Support Manager.</p>
 
-      <div class="split-banner">
-        <div class="split-box">
-          <div class="split-pct">70% Upfront</div>
-          <div class="split-lbl">Sent at order booking to lock production slot</div>
-        </div>
-        <div class="split-box due">
-          <div class="split-pct">30% On URL</div>
-          <div class="split-lbl">Claimed immediately after pasting live YouTube link</div>
-        </div>
+      <div class="metrics">
+        <div class="metric"><div class="val">70%</div><div class="lbl">Upfront Deposit at Order Lock</div></div>
+        <div class="metric amber"><div class="val">30%</div><div class="lbl">Released on Verified YouTube URL</div></div>
+        <div class="metric sky"><div class="val">24/7</div><div class="lbl">Chatbot + Business Support Manager</div></div>
       </div>
 
-      <div class="yt-strip">
-        <a class="yt-card" href="https://youtube.com/@aftab_ssc?si=MK5Qijb45CM8yOrt" target="_blank" rel="noopener noreferrer">
-          <div><div style="font-weight:800;font-size:14px;">iraq algeria أفتاب خان</div><div style="font-size:12px;color:var(--muted);">@aftab_ssc • Primary Hub</div></div>
+      <div class="channels">
+        <a class="channel-card" href="https://youtube.com/@aftab_ssc?si=MK5Qijb45CM8yOrt" target="_blank" rel="noopener noreferrer">
+          <div><div style="font-weight:700;font-size:14px;">iraq algeria أفتاب خان</div><div style="font-size:12px;color:var(--muted);">@aftab_ssc • Primary Channel</div></div>
           <span class="btn btn-sm">Open ↗</span>
         </a>
-        <a class="yt-card" href="https://www.youtube.com/results?search_query=ChartCraft+BD" target="_blank" rel="noopener noreferrer">
-          <div><div style="font-weight:800;font-size:14px;">ChartCraft BD</div><div style="font-size:12px;color:var(--muted);">Community Channel</div></div>
+        <a class="channel-card" href="https://www.youtube.com/results?search_query=ChartCraft+BD" target="_blank" rel="noopener noreferrer">
+          <div><div style="font-weight:700;font-size:14px;">ChartCraft BD</div><div style="font-size:12px;color:var(--muted);">Community Channel</div></div>
           <span class="btn btn-sm">Open ↗</span>
         </a>
       </div>
     </section>
 
-    <section id="packages-card" class="card">
-      <div class="title">Updated Packages &amp; Rate Card</div>
-      <div class="desc">Click any package to auto-select it in the 70/30 order form.</div>
-      <div class="pkg-grid">
-        <div class="pkg-item" onclick="pickPackage(650, 'Single Short Video')">
-          <div class="pkg-title">Single Short Video</div>
-          <div class="pkg-price">$650</div>
-          <div class="pkg-sub">70%: $455 • 30%: $195</div>
+    <section id="packages" class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Partnership Packages</div>
+          <div class="card-sub">Select a tier to auto-calculate 70% upfront and 30% URL release.</div>
         </div>
-        <div class="pkg-item" onclick="pickPackage(1800, '3x Shorts Pack')">
-          <div class="pkg-title">3x Shorts Pack</div>
-          <div class="pkg-price">$1,800</div>
-          <div class="pkg-sub">70%: $1,260 • 30%: $540</div>
+      </div>
+      <div class="pkg-grid" id="pkgGrid">
+        <div class="pkg active" data-amt="650" data-label="Single Short Video" onclick="selectPkg(this)">
+          <div class="pkg-name">Single Short Video</div><div class="pkg-price">$650</div><div class="pkg-split">70% $455 • 30% $195</div>
         </div>
-        <div class="pkg-item" onclick="pickPackage(12000, '10x Shorts Pack')">
-          <div class="pkg-title">10x Shorts Pack</div>
-          <div class="pkg-price">$12,000</div>
-          <div class="pkg-sub">70%: $8,400 • 30%: $3,600</div>
+        <div class="pkg" data-amt="1800" data-label="3x Shorts Pack" onclick="selectPkg(this)">
+          <div class="pkg-name">3x Shorts Pack</div><div class="pkg-price">$1,800</div><div class="pkg-split">70% $1,260 • 30% $540</div>
         </div>
-        <div class="pkg-item" onclick="pickPackage(22000, '20x Shorts Pack')">
-          <div class="pkg-title">20x Shorts Pack</div>
-          <div class="pkg-price">$22,000</div>
-          <div class="pkg-sub">70%: $15,400 • 30%: $6,600</div>
+        <div class="pkg" data-amt="12000" data-label="10x Shorts Pack" onclick="selectPkg(this)">
+          <div class="pkg-name">10x Shorts Pack</div><div class="pkg-price">$12,000</div><div class="pkg-split">70% $8,400 • 30% $3,600</div>
         </div>
-        <div class="pkg-item" onclick="pickPackage(2000, 'Single Long Video (4–8 Min)')">
-          <div class="pkg-title">Single Long Video (4–8 Min)</div>
-          <div class="pkg-price">$2,000</div>
-          <div class="pkg-sub">70%: $1,400 • 30%: $600</div>
+        <div class="pkg" data-amt="22000" data-label="20x Shorts Pack" onclick="selectPkg(this)">
+          <div class="pkg-name">20x Shorts Pack</div><div class="pkg-price">$22,000</div><div class="pkg-split">70% $15,400 • 30% $6,600</div>
         </div>
-        <div class="pkg-item" onclick="pickPackage(22000, '12x Long Videos (4–8 Min)')">
-          <div class="pkg-title">12x Long Videos (4–8 Min)</div>
-          <div class="pkg-price">$22,000</div>
-          <div class="pkg-sub">70%: $15,400 • 30%: $6,600</div>
+        <div class="pkg" data-amt="2000" data-label="Single Long (4–8 Min)" onclick="selectPkg(this)">
+          <div class="pkg-name">Single Long (4–8 Min)</div><div class="pkg-price">$2,000</div><div class="pkg-split">70% $1,400 • 30% $600</div>
         </div>
-        <div class="pkg-item" onclick="pickPackage(5000, 'Single Long Video (8–20 Min)')">
-          <div class="pkg-title">Single Long Video (8–20 Min)</div>
-          <div class="pkg-price">$5,000</div>
-          <div class="pkg-sub">70%: $3,500 • 30%: $1,500</div>
+        <div class="pkg" data-amt="22000" data-label="12x Long (4–8 Min)" onclick="selectPkg(this)">
+          <div class="pkg-name">12x Long (4–8 Min)</div><div class="pkg-price">$22,000</div><div class="pkg-split">70% $15,400 • 30% $6,600</div>
         </div>
-        <div class="pkg-item" onclick="pickPackage(42500, '10x Long Videos (8–20 Min) — $40K–$45K')">
-          <div class="pkg-title">10x Long Videos (8–20 Min)</div>
-          <div class="pkg-price">$40,000 – $45,000</div>
-          <div class="pkg-sub">Calc ref: $42,500 mid • 70/30 split</div>
+        <div class="pkg" data-amt="5000" data-label="Single Long (8–20 Min)" onclick="selectPkg(this)">
+          <div class="pkg-name">Single Long (8–20 Min)</div><div class="pkg-price">$5,000</div><div class="pkg-split">70% $3,500 • 30% $1,500</div>
+        </div>
+        <div class="pkg" data-amt="42500" data-label="10x Long (8–20 Min, $40K–$45K)" onclick="selectPkg(this)">
+          <div class="pkg-name">10x Long (8–20 Min)</div><div class="pkg-price">$40K – $45K</div><div class="pkg-split">Ref $42.5K • 70/30 split</div>
         </div>
       </div>
     </section>
 
     <section id="secretBox" class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-        <div>
-          <div class="title">Admin Settlement Vault</div>
-          <div class="desc" style="margin:0;">Verify URLs and mark 70% / 100% settled.</div>
-        </div>
+      <div class="card-head">
+        <div><div class="card-title">Settlement Vault</div><div class="card-sub">Update 70% lock, 30% claim, or 100% settlement.</div></div>
         <button type="button" class="btn btn-sm" onclick="lockAdmin()">Lock</button>
       </div>
       <div id="adminList"></div>
     </section>
 
     <div class="grid-2">
-      <section id="order-card" class="card">
-        <div class="title">1. Book Slot (70% Upfront)</div>
-        <div class="desc">Generates Order Token, sends Email, and prepares WhatsApp brief.</div>
-
+      <section id="order-section" class="card">
+        <div class="card-head"><div><div class="card-title">1. Lock Slot (70% Upfront)</div><div class="card-sub">Logs order, emails desk &amp; prepares client receipt.</div></div></div>
         <form id="orderForm">
           <div class="row-2">
             <div class="field"><input type="text" id="brandName" placeholder="Brand / Client Name" required /></div>
-            <div class="field"><input type="email" id="businessEmail" placeholder="Business Email" required /></div>
+            <div class="field"><input type="email" id="businessEmail" placeholder="Client Business Email" required /></div>
           </div>
-          <div class="field">
-            <select id="packageSelect" onchange="updateSplitCalc()">
-              <option value="650" data-label="Single Short Video">Single Short Video ($650)</option>
-              <option value="1800" data-label="3x Shorts Pack">3x Shorts Pack ($1,800)</option>
-              <option value="12000" data-label="10x Shorts Pack">10x Shorts Pack ($12,000)</option>
-              <option value="22000" data-label="20x Shorts Pack">20x Shorts Pack ($22,000)</option>
-              <option value="2000" data-label="Single Long Video (4–8 Min)">Single Long Video (4–8 Min — $2,000)</option>
-              <option value="22000" data-label="12x Long Videos (4–8 Min)">12x Long Videos (4–8 Min — $22,000)</option>
-              <option value="5000" data-label="Single Long Video (8–20 Min)">Single Long Video (8–20 Min — $5,000)</option>
-              <option value="42500" data-label="10x Long Videos (8–20 Min, $40K–$45K)">10x Long Videos (8–20 Min — $40,000–$45,000)</option>
-            </select>
+          <div class="row-2">
+            <div class="field"><input type="tel" id="clientPhone" placeholder="Client WhatsApp (e.g. 60123456789)" /></div>
+            <div class="field">
+              <select id="packageSelect" onchange="syncCalc()">
+                <option value="650" data-label="Single Short Video">Single Short Video ($650)</option>
+                <option value="1800" data-label="3x Shorts Pack">3x Shorts Pack ($1,800)</option>
+                <option value="12000" data-label="10x Shorts Pack">10x Shorts Pack ($12,000)</option>
+                <option value="22000" data-label="20x Shorts Pack">20x Shorts Pack ($22,000)</option>
+                <option value="2000" data-label="Single Long (4–8 Min)">Single Long (4–8 Min — $2,000)</option>
+                <option value="22000" data-label="12x Long (4–8 Min)">12x Long (4–8 Min — $22,000)</option>
+                <option value="5000" data-label="Single Long (8–20 Min)">Single Long (8–20 Min — $5,000)</option>
+                <option value="42500" data-label="10x Long (8–20 Min, $40K–$45K)">10x Long (8–20 Min — $40K–$45K)</option>
+              </select>
+            </div>
           </div>
-          <div id="splitCalc" class="calc-bar">
-            <span>70% Now: <strong>$455</strong></span>
-            <span>30% On URL: <strong>$195</strong></span>
-          </div>
+          <div id="splitCalc" class="split-bar"><span>70% Upfront: <strong>$455</strong></span><span>30% On URL: <strong>$195</strong></span></div>
           <div class="row-2">
             <div class="field">
               <select id="paymentMethod">
@@ -306,72 +331,95 @@
             </div>
             <div class="field"><input type="text" id="txidInput" placeholder="70% Deposit TXID" required /></div>
           </div>
-          <div class="field"><textarea id="notesInput" placeholder="Campaign URL, promo code & launch notes..."></textarea></div>
-          <button type="submit" class="btn btn-primary full">Lock 70% Order (Email + WhatsApp)</button>
+          <div class="field"><textarea id="notesInput" placeholder="Promo code, target channel &amp; brief..."></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block">Lock 70% Order &amp; Generate Dispatch</button>
         </form>
       </section>
 
-      <section id="payout-card" class="card">
-        <div class="title">2. Paste YouTube URL (Claim 30%)</div>
-        <div class="desc">After publishing the video, paste the link here to trigger the 30% payout claim.</div>
-
+      <section id="claim-section" class="card">
+        <div class="card-head"><div><div class="card-title">2. Paste YouTube URL (Claim 30%)</div><div class="card-sub">Verify live link &amp; dispatch payout details.</div></div></div>
         <form id="payoutForm">
           <div class="field"><input type="text" id="payoutOrderId" placeholder="Order Token (e.g. ORD-1001)" required /></div>
-          <div class="field"><input type="url" id="ytVideoUrl" placeholder="Paste YouTube Video URL (https://youtu.be/...)" required /></div>
-          <div class="field"><input type="text" id="payoutWallet" placeholder="30% Payout Wallet (TRC20 or Binance Pay ID)" required /></div>
-          <button type="submit" class="btn btn-primary full">Verify URL &amp; Claim 30% Payout</button>
+          <div class="field"><input type="url" id="ytVideoUrl" placeholder="https://youtu.be/... or youtube.com/watch?v=..." required /></div>
+          <div class="field"><input type="text" id="payoutWallet" placeholder="30% Payout Wallet (TRC20 / Binance Pay ID)" required /></div>
+          <button type="submit" class="btn btn-primary btn-block">Verify URL &amp; Dispatch 30% Claim</button>
         </form>
 
-        <div style="margin-top:14px;">
-          <div class="pay-card">
-            <div class="pay-head"><span style="font-weight:800;color:var(--gold);font-size:13px;">USDT • TRC20</span><button type="button" class="btn btn-sm" onclick="copyText('TDgg7uHWHMfGWTELups891X7HQSDy99VL1','TRC20 copied')">Copy</button></div>
-            <div class="addr">TDgg7uHWHMfGWTELups891X7HQSDy99VL1</div>
-          </div>
-          <div class="pay-card">
-            <div class="pay-head"><span style="font-weight:800;color:var(--gold);font-size:13px;">Binance Pay ID</span><button type="button" class="btn btn-sm" onclick="copyText('1191555183','Binance ID copied')">Copy</button></div>
-            <div class="addr"><strong>1191555183</strong></div>
-          </div>
+        <div class="wallet-box">
+          <div class="wallet-top"><strong style="font-size:12.5px;color:var(--amber);">USDT • TRC20</strong><button type="button" class="btn btn-sm" onclick="copyText('TDgg7uHWHMfGWTELups891X7HQSDy99VL1','TRC20 copied')">Copy</button></div>
+          <div class="mono">TDgg7uHWHMfGWTELups891X7HQSDy99VL1</div>
+        </div>
+        <div class="wallet-box" style="margin-top:9px;">
+          <div class="wallet-top"><strong style="font-size:12.5px;color:var(--amber);">Binance Pay ID</strong><button type="button" class="btn btn-sm" onclick="copyText('1191555183','Binance ID copied')">Copy</button></div>
+          <div class="mono">1191555183</div>
         </div>
       </section>
     </div>
 
-    <div id="receiptBox" class="receipt">
-      <div style="font-size:13px;color:var(--accent-2);font-weight:800;">Dispatched to Email &amp; Ready for WhatsApp</div>
-      <div class="token-box">
+    <section id="receiptBox" class="receipt">
+      <div style="font-size:13px;font-weight:800;color:var(--mint);">Dispatch Ready — Creator Desk &amp; Client</div>
+      <div class="token-row">
         <span id="receiptToken" class="token">ORD-1001</span>
-        <button type="button" class="btn btn-sm btn-primary" onclick="copyText(receiptToken.textContent,'Token copied')">Copy</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="copyText(receiptToken.textContent,'Token copied')">Copy Token</button>
       </div>
-      <div id="receiptMeta" style="font-size:13px;color:var(--muted);"></div>
-      <div class="actions">
-        <a id="waActionBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">Send on WhatsApp</a>
+      <div id="receiptMeta" style="font-size:13px;color:#cbd5e1;"></div>
+      <div class="dispatch-row">
+        <a id="deskWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">Send to Creator WhatsApp</a>
+        <a id="clientWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa" style="display:none;">Send Receipt to Client WhatsApp</a>
+        <a id="clientMailBtn" href="#" class="btn btn-sm btn-mail" style="display:none;">Email Client Receipt</a>
       </div>
-    </div>
-
-    <section class="card">
-      <div class="title">Live 70/30 Milestone Tracker</div>
-      <div class="desc">Enter an Order Token to inspect upfront lock, video link, and 30% payout progress.</div>
-      <div class="row-2">
-        <div class="field" style="margin:0;"><input type="text" id="trackInput" placeholder="Enter ORD-1001" /></div>
-        <button type="button" class="btn btn-primary full" onclick="trackOrder()">Check Milestone</button>
-      </div>
-      <div id="trackResult" class="status-box"><div style="font-size:13px;color:var(--muted);">Search an Order Token above.</div></div>
     </section>
 
-    <footer class="footer">
-      <div class="secret-tap" onclick="openAdmin()">© 2026 SR Official Partnerships • 70/30 Milestone Portal</div>
-      <div class="footer-links">
+    <section class="card">
+      <div class="card-head"><div><div class="card-title">Milestone Tracker</div><div class="card-sub">Search any Order Token to view 70/30 settlement progress.</div></div></div>
+      <div class="row-2">
+        <div class="field" style="margin:0;"><input type="text" id="trackInput" placeholder="Enter ORD-1001" /></div>
+        <button type="button" class="btn btn-primary btn-block" onclick="trackOrder()">Check Status</button>
+      </div>
+      <div id="trackResult" class="status-box"><div style="font-size:13px;color:var(--muted);">Enter an Order Token above.</div></div>
+    </section>
+
+    <footer>
+      <div class="vault-trigger" onclick="openAdmin()">© 2026 SR Official Partnerships • Escrow &amp; Milestone Hub</div>
+      <div class="footer-cta">
         <a href="https://wa.me/601174859137" target="_blank" rel="noopener noreferrer" class="btn btn-sm">WhatsApp: +601174859137</a>
         <a href="mailto:partnerships.srofficial@gmail.com" class="btn btn-sm">partnerships.srofficial@gmail.com</a>
       </div>
     </footer>
   </div>
 
+  <!-- Support Chatbot -->
+  <button type="button" class="chat-fab" onclick="toggleChat()">💬 Support Manager</button>
+  <aside id="chatPanel" class="chat-panel" aria-label="Business Support Chatbot">
+    <div class="chat-head">
+      <div>
+        <div style="font-weight:800;font-size:13.5px;">SR Business Support Bot</div>
+        <div style="font-size:11px;color:var(--mint);">● Manager Routing Active</div>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="toggleChat(false)">✕</button>
+    </div>
+    <div id="chatBody" class="chat-body">
+      <div class="msg bot">হ্যালো! আমি SR Business Support Bot। প্যাকেজ, 70/30 পে-আউট, বা সরাসরি **Business Support Manager**-এর সাথে কথা বলতে নিচের অপশন বা প্রশ্ন লিখুন।</div>
+    </div>
+    <div class="quick-chips">
+      <button type="button" class="chip" onclick="sendQuick('70/30 Rules')">70/30 Rules</button>
+      <button type="button" class="chip" onclick="sendQuick('Rates')">Rates</button>
+      <button type="button" class="chip" onclick="sendQuick('30% Claim')">30% Claim</button>
+      <button type="button" class="chip" onclick="escalateManager()">Talk to Manager</button>
+    </div>
+    <form id="chatForm" class="chat-foot">
+      <input type="text" id="chatInput" placeholder="Write message or order token..." required />
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </aside>
+
   <div id="toast" class="toast">Copied!</div>
 
   <script>
-    const STORAGE_KEY = "sr_70_30_portal_v3";
+    const STORAGE_KEY = "sr_70_30_portal_v5";
     const FORMSPREE_URL = "https://formspree.io/f/xljnbbja";
-    const WHATSAPP_NUMBER = "601174859137";
+    const DESK_WA = "601174859137";
+    const MANAGER_EMAIL = "partnerships.srofficial@gmail.com";
     const PIN_LATIN = "159020";
     const PIN_BANGLA = "১৫৯০২০";
 
@@ -379,24 +427,83 @@
       const t = document.getElementById("toast");
       t.textContent = msg; t.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
     };
     const copyText = (text, label) => navigator.clipboard?.writeText(text).then(() => showToast(label));
+    const cleanPhone = p => String(p || "").replace(/\D+/g, "");
     const normalizePin = v => String(v || "").trim().replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
 
-    function updateSplitCalc() {
+    function toggleChat(force) {
+      const open = typeof force === "boolean" ? force : !chatPanel.classList.contains("open");
+      chatPanel.classList.toggle("open", open);
+      if (open) chatInput.focus();
+    }
+
+    function addMsg(text, who = "bot") {
+      const d = document.createElement("div");
+      d.className = `msg ${who}`;
+      d.textContent = text;
+      chatBody.appendChild(d);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      return d;
+    }
+
+    function escalateManager(userText = "") {
+      const waUrl = `https://wa.me/${DESK_WA}?text=${encodeURIComponent(`Business Support Escalation:\n${userText || "Please connect me with the Business Support Manager."}`)}`;
+      const m = addMsg("Business Support Manager-এর সাথে কানেক্ট করা হচ্ছে:");
+      const row = document.createElement("div");
+      row.className = "dispatch-row";
+      row.innerHTML = `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener noreferrer" href="${waUrl}">WhatsApp Manager</a>
+        <a class="btn btn-sm btn-mail" href="mailto:${MANAGER_EMAIL}?subject=${encodeURIComponent("Support Manager Request")}&body=${encodeURIComponent(userText || "Need assistance regarding 70/30 partnership.")}">Email Desk</a>`;
+      m.appendChild(row);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function replyBot(q) {
+      const s = q.toLowerCase();
+      if (s.includes("70") || s.includes("rule") || s.includes("split")) {
+        addMsg("70/30 Milestone:\n• 70% Upfront স্লট লকের সময়\n• 30% YouTube URL সাবমিট ও ভেরিফিকেশনের পর");
+      } else if (s.includes("rate") || s.includes("price") || s.includes("pack")) {
+        addMsg("Packages:\n• Single Short: $650\n• 3x Shorts: $1,800 | 10x: $12,000 | 20x: $22,000\n• Long 4–8m: $2,000 (12x: $22,000)\n• Long 8–20m: $5,000 (10x: $40K–$45K)");
+      } else if (s.includes("claim") || s.includes("url") || s.includes("30%")) {
+        addMsg("2. Paste YouTube URL (Claim 30%) কার্ডে Order Token, YouTube লিংক এবং Payout Wallet দিয়ে সাবমিট করুন।");
+      } else {
+        postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "Web Chatbot" });
+        addMsg("আপনার মেসেজ Support Desk-এ লগ করা হয়েছে। সরাসরি ম্যানেজারের সাথে কথা বলতে নিচের বাটন ব্যবহার করুন।");
+        escalateManager(q);
+      }
+    }
+
+    function sendQuick(text) {
+      toggleChat(true);
+      addMsg(text, "user");
+      replyBot(text);
+    }
+
+    chatForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const q = chatInput.value.trim();
+      if (!q) return;
+      addMsg(q, "user");
+      chatInput.value = "";
+      replyBot(q);
+    });
+
+    function selectPkg(el) {
+      document.querySelectorAll(".pkg").forEach(x => x.classList.remove("active"));
+      el.classList.add("active");
+      packageSelect.value = el.dataset.amt;
+      syncCalc();
+      showToast(`${el.dataset.label} selected`);
+    }
+
+    function syncCalc() {
       const total = Number(packageSelect.value || 0);
       const p70 = Math.round(total * 0.7);
       const p30 = total - p70;
-      splitCalc.innerHTML = `<span>70% Now: <strong>$${p70.toLocaleString()}</strong></span><span>30% On URL: <strong>$${p30.toLocaleString()}</strong></span>`;
+      splitCalc.innerHTML = `<span>70% Upfront: <strong>$${p70.toLocaleString()}</strong></span><span>30% On URL: <strong>$${p30.toLocaleString()}</strong></span>`;
+      document.querySelectorAll(".pkg").forEach(x => x.classList.toggle("active", x.dataset.amt === packageSelect.value));
       return { total, p70, p30 };
-    }
-
-    function pickPackage(amount, label) {
-      packageSelect.value = String(amount);
-      updateSplitCalc();
-      showToast(`${label} selected`);
-      document.getElementById("order-card").scrollIntoView({ behavior: "smooth" });
     }
 
     function extractYouTubeId(url) {
@@ -407,15 +514,15 @@
     const loadOrders = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
     const saveOrders = list => { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderAdmin(); };
     const nextToken = list => "ORD-" + (list.reduce((m, o) => Math.max(m, parseInt((o.id || "").match(/ORD-(\d+)/i)?.[1] || 0, 10)), 1000) + 1);
-    const isAdmin = () => sessionStorage.getItem("sr_7030_admin") === "1";
+    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v5") === "1";
 
     function openAdmin() {
       const p = prompt("PIN:"); if (p === null) return;
       if (normalizePin(p) === PIN_LATIN || p.trim() === PIN_BANGLA) {
-        sessionStorage.setItem("sr_7030_admin", "1"); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
+        sessionStorage.setItem("sr_7030_admin_v5", "1"); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
       }
     }
-    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin"); renderAdmin(); };
+    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v5"); renderAdmin(); };
 
     function setStatus(id, status) {
       if (!isAdmin()) return;
@@ -432,14 +539,21 @@
       return fetch(FORMSPREE_URL, { method: "POST", body: fd, headers: { Accept: "application/json" } }).catch(() => null);
     }
 
-    function showReceipt(token, meta, waUrl) {
-      receiptToken.textContent = token; receiptMeta.textContent = meta;
-      waActionBtn.href = waUrl; receiptBox.style.display = "block";
+    function showDispatch({ token, meta, deskWa, clientPhone, clientEmail, subject, bodyText }) {
+      receiptToken.textContent = token;
+      receiptMeta.textContent = meta;
+      deskWaBtn.href = deskWa;
+      const phone = cleanPhone(clientPhone);
+      clientWaBtn.style.display = phone ? "inline-flex" : "none";
+      if (phone) clientWaBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(bodyText)}`;
+      clientMailBtn.style.display = clientEmail && clientEmail !== "-" ? "inline-flex" : "none";
+      if (clientEmail && clientEmail !== "-") clientMailBtn.href = `mailto:${encodeURIComponent(clientEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      receiptBox.style.display = "block";
       trackInput.value = token; trackOrder();
     }
 
     const badge = s => s === "100% Settled" ? `<span class="pill pill-done">100% Settled</span>`
-      : s === "30% Claimed" ? `<span class="pill pill-30">30% Claimed (URL Live)</span>`
+      : s === "30% Claimed" ? `<span class="pill pill-30">30% Claimed</span>`
       : `<span class="pill pill-70">70% Locked</span>`;
 
     function trackOrder() {
@@ -451,11 +565,11 @@
       trackResult.innerHTML = `
         <div style="font-weight:800;">${o.id} — ${o.brand}</div>
         <div style="font-size:13px;color:var(--muted);">${o.pkgLabel} • 70%: $${o.p70.toLocaleString()} • 30%: $${o.p30.toLocaleString()}</div>
-        ${o.videoUrl ? `<div style="font-size:12px;margin-top:4px;">YouTube: <a href="${o.videoUrl}" target="_blank" style="color:var(--sky);">${o.videoUrl}</a></div>` : ""}
+        ${o.videoUrl ? `<div style="font-size:12px;margin-top:4px;">YouTube: <a href="${o.videoUrl}" target="_blank" style="color:var(--cyan);">${o.videoUrl}</a></div>` : ""}
         ${badge(o.status)}
         <div class="steps">
           <div class="step done">1. 70% Paid</div>
-          <div class="step ${d2?"done":""}">2. URL Added</div>
+          <div class="step ${d2?"done":""}">2. URL Live</div>
           <div class="step ${d2?"done":""}">3. 30% Claimed</div>
           <div class="step ${d4?"done":""}">4. Settled</div>
         </div>`;
@@ -468,8 +582,8 @@
         <div class="admin-item">
           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${o.id} — ${o.brand}</strong>${badge(o.status)}</div>
           <div style="font-size:12px;color:var(--muted);margin-top:6px;">70%: $${o.p70.toLocaleString()} • 30%: $${o.p30.toLocaleString()} • TXID: ${o.txid}${o.videoUrl ? `<br/>URL: ${o.videoUrl}` : ""}</div>
-          <div class="admin-btns">
-            <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${o.id}','100% Settled')">Mark 100% Settled</button>
+          <div class="admin-actions">
+            <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${o.id}','100% Settled')">100% Settled</button>
             <button type="button" class="btn btn-sm" onclick="setStatus('${o.id}','30% Claimed')">30% Claimed</button>
           </div>
         </div>
@@ -478,23 +592,30 @@
 
     orderForm.addEventListener("submit", e => {
       e.preventDefault();
-      const { total, p70, p30 } = updateSplitCalc();
+      const { total, p70, p30 } = syncCalc();
       const pkgLabel = packageSelect.selectedOptions[0].dataset.label;
       const list = loadOrders(); const token = nextToken(list);
       const order = {
         id: token, brand: brandName.value.trim(), email: businessEmail.value.trim(),
-        pkgLabel, total, p70, p30, method: paymentMethod.value,
-        txid: txidInput.value.trim(), notes: notesInput.value.trim(), status: "70% Locked"
+        phone: clientPhone.value.trim(), pkgLabel, total, p70, p30,
+        method: paymentMethod.value, txid: txidInput.value.trim(),
+        notes: notesInput.value.trim(), status: "70% Locked"
       };
       list.push(order); saveOrders(list);
       payoutOrderId.value = token;
 
-      const waText = ["🔒 *70/30 Escrow Order*", `Token: *${token}*`, `Brand: ${order.brand}`, `Package: ${pkgLabel} ($${total.toLocaleString()})`, `70% Paid TXID: ${order.txid}`, `30% Due on URL: $${p30.toLocaleString()}`].join("\n");
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-      postFormspree({ Type: "70% Order Lock", Order_ID: token, Brand: order.brand, Email: order.email, Total: total, Paid_70: p70, Due_30: p30, TXID: order.txid, WhatsApp: waUrl });
-      showReceipt(token, `70% ($${p70.toLocaleString()}) locked • 30% ($${p30.toLocaleString()}) due on YouTube URL`, waUrl);
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-      orderForm.reset(); updateSplitCalc();
+      const receiptText = [
+        `SR Official Partnerships — Escrow Receipt (${token})`,
+        `Brand: ${order.brand}`,
+        `Package: ${pkgLabel} ($${total.toLocaleString()})`,
+        `70% Locked: $${p70.toLocaleString()} (TXID: ${order.txid})`,
+        `30% Due on YouTube URL: $${p30.toLocaleString()}`
+      ].join("\n");
+
+      const deskWa = `https://wa.me/${DESK_WA}?text=${encodeURIComponent(receiptText)}`;
+      postFormspree({ Type: "70% Lock", Order_ID: token, Brand: order.brand, Email: order.email, Phone: order.phone, Total: total, Paid_70: p70, Due_30: p30, TXID: order.txid });
+      showDispatch({ token, meta: `70% ($${p70.toLocaleString()}) locked • 30% ($${p30.toLocaleString()}) due on YouTube URL`, deskWa, clientPhone: order.phone, clientEmail: order.email, subject: `Escrow Receipt — ${token}`, bodyText: receiptText });
+      orderForm.reset(); syncCalc();
     });
 
     payoutForm.addEventListener("submit", e => {
@@ -506,20 +627,25 @@
 
       const list = loadOrders();
       let item = list.find(o => o.id.toUpperCase() === id);
-      if (!item) { item = { id, brand: "External Claim", pkgLabel: "Milestone", total: 0, p70: 0, p30: 0, txid: "-", status: "30% Claimed" }; list.push(item); }
+      if (!item) { item = { id, brand: "External Claim", email: "-", phone: "", pkgLabel: "Milestone", total: 0, p70: 0, p30: 0, txid: "-", status: "30% Claimed" }; list.push(item); }
       else item.status = "30% Claimed";
       item.videoUrl = url; item.payoutWallet = wallet;
       saveOrders(list);
 
-      const waText = ["🎬 *30% Payout Claim (URL Live)*", `Token: *${id}*`, `YouTube: ${url}`, `30% Amount: $${item.p30 ? item.p30.toLocaleString() : "Due"}`, `Wallet: ${wallet}`].join("\n");
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-      postFormspree({ Type: "30% Payout Claim", Order_ID: id, YouTube_URL: url, Payout_Wallet: wallet, WhatsApp: waUrl });
-      showReceipt(id, `30% payout claim sent for ${url}`, waUrl);
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      const claimText = [
+        `SR Official Partnerships — 30% Payout Claim (${id})`,
+        `Live YouTube URL: ${url}`,
+        `30% Balance Due: $${item.p30 ? item.p30.toLocaleString() : "Per Contract"}`,
+        `Payout Destination: ${wallet}`
+      ].join("\n");
+
+      const deskWa = `https://wa.me/${DESK_WA}?text=${encodeURIComponent(claimText)}`;
+      postFormspree({ Type: "30% Claim", Order_ID: id, YouTube_URL: url, Payout_Wallet: wallet });
+      showDispatch({ token: id, meta: `30% payout claim ready for ${url}`, deskWa, clientPhone: item.phone, clientEmail: item.email, subject: `30% Payout Claim — ${id}`, bodyText: claimText });
       payoutForm.reset();
     });
 
-    document.addEventListener("DOMContentLoaded", () => { updateSplitCalc(); renderAdmin(); });
+    document.addEventListener("DOMContentLoaded", () => { syncCalc(); renderAdmin(); });
   </script>
 </body>
 </html>
