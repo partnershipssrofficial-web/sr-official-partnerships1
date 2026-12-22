@@ -180,7 +180,7 @@
     }
     .chat-panel {
       display: none; position: fixed; right: 20px; bottom: 78px; z-index: 95;
-      width: min(390px, calc(100vw - 32px)); height: 520px; border-radius: 24px;
+      width: min(400px, calc(100vw - 32px)); height: 540px; border-radius: 24px;
       background: #0a1222; border: 1px solid var(--line-hi);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
       flex-direction: column; overflow: hidden;
@@ -197,7 +197,7 @@
     .msg.typing { color: var(--muted); font-style: italic; }
     .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 14px 10px; }
     .chip {
-      padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
       background: rgba(15, 25, 46, 0.9); border: 1px solid var(--line); color: var(--mint); cursor: pointer;
     }
     .chat-foot { padding: 10px 12px; border-top: 1px solid var(--line); display: flex; gap: 8px; background: #070d1b; }
@@ -222,7 +222,7 @@
         <div class="mark">SR</div>
         <div>
           <div class="brand-title">SR Official Partnerships</div>
-          <div class="brand-sub">70/30 Milestone Escrow &amp; Active Support Bot</div>
+          <div class="brand-sub">70/30 Milestone Escrow &amp; 55-FAQ Offline Bot</div>
         </div>
       </div>
       <nav class="nav-actions">
@@ -234,14 +234,14 @@
     </header>
 
     <section class="hero">
-      <div class="badge-live"><span class="dot"></span> Creator Escrow Hub • Auto-Language Support Bot</div>
+      <div class="badge-live"><span class="dot"></span> Creator Escrow Hub • No External AI API Required</div>
       <h1>70% upfront slot lock. 30% triggered on live YouTube URL.</h1>
-      <p>Clients lock 70% before production. Once your video is published, paste the YouTube URL to claim 30%—or chat in Bangla/English with our Support Bot for instant package quotes and manager routing.</p>
+      <p>Clients lock 70% before production. Once your video is published, paste the YouTube URL to claim 30%—or ask our built-in 55-topic Support Bot in Bangla or English.</p>
 
       <div class="metrics">
         <div class="metric"><div class="val">70%</div><div class="lbl">Upfront Deposit at Order Lock</div></div>
         <div class="metric amber"><div class="val">30%</div><div class="lbl">Released on Verified YouTube URL</div></div>
-        <div class="metric sky"><div class="val">Auto</div><div class="lbl">Bangla / English Replies &amp; Quotes</div></div>
+        <div class="metric sky"><div class="val">55+ Q&amp;A</div><div class="lbl">Offline Smart Knowledge Base</div></div>
       </div>
 
       <div class="channels">
@@ -389,27 +389,31 @@
     </footer>
   </div>
 
-  <!-- Active Auto-Language Support Chatbot -->
-  <button type="button" class="chat-fab" onclick="toggleChat()">💬 Support Manager</button>
+  <!-- 55-FAQ Offline Support Chatbot -->
+  <button type="button" class="chat-fab" onclick="toggleChat()">💬 Support Bot</button>
   <aside id="chatPanel" class="chat-panel" aria-label="Business Support Chatbot">
     <div class="chat-head">
       <div>
-        <div style="font-weight:800;font-size:13.5px;">SR Support Bot (Auto Lang)</div>
-        <div style="font-size:11px;color:var(--mint);">● Active • Bangla / English + Manager</div>
+        <div style="font-weight:800;font-size:13.5px;">SR Support Bot (55+ Q&amp;A)</div>
+        <div style="font-size:11px;color:var(--mint);">● Offline KB + Manager Routing</div>
       </div>
       <button type="button" class="btn btn-sm" onclick="toggleChat(false)">✕</button>
     </div>
     <div id="chatBody" class="chat-body">
-      <div class="msg bot">Hi / হ্যালো! আপনি যে ভাষায় লিখবেন, আমি সেই ভাষায় উত্তর দেব। যেমন: "10 shorts", "5 shorts", "single short", "4-8 min long", "70/30", বা "ORD-1001"।</div>
+      <div class="msg bot">Hi / হ্যালো! ৫৫+ প্রশ্ন-উত্তরের অফলাইন নলেজ বেস চালু আছে। প্যাকেজ, 70/30, TXID, YouTube লিংক, রিফান্ড, ওয়ালেট বা টোকেন লিখে প্রশ্ন করুন।</div>
     </div>
     <div class="quick-chips">
-      <button type="button" class="chip" onclick="sendQuick('Single short price?')">Single Short</button>
-      <button type="button" class="chip" onclick="sendQuick('১০টা শর্ট কত?')">10 Shorts</button>
-      <button type="button" class="chip" onclick="sendQuick('5 shorts quote?')">5 Shorts</button>
-      <button type="button" class="chip" onclick="escalateManager()">Manager</button>
+      <button type="button" class="chip" onclick="sendQuick('Single short')">Single Short</button>
+      <button type="button" class="chip" onclick="sendQuick('10 shorts')">10 Shorts</button>
+      <button type="button" class="chip" onclick="sendQuick('20 shorts')">20 Shorts</button>
+      <button type="button" class="chip" onclick="sendQuick('Long 4-8 min')">Long 4–8m</button>
+      <button type="button" class="chip" onclick="sendQuick('Long 8-20 min')">Long 8–20m</button>
+      <button type="button" class="chip" onclick="sendQuick('70/30 rule')">70/30</button>
+      <button type="button" class="chip" onclick="sendQuick('Wallet TRC20')">Wallet</button>
+      <button type="button" class="chip" onclick="escalateManager('', true)">Manager</button>
     </div>
     <form id="chatForm" class="chat-foot">
-      <input type="text" id="chatInput" placeholder="Type in Bangla or English..." required />
+      <input type="text" id="chatInput" placeholder="Ask any of 55+ topics..." required />
       <button type="submit" class="btn btn-primary btn-sm">Send</button>
     </form>
   </aside>
@@ -417,12 +421,71 @@
   <div id="toast" class="toast">Copied!</div>
 
   <script>
-    const STORAGE_KEY = "sr_70_30_portal_v6";
+    const STORAGE_KEY = "sr_70_30_portal_v7";
     const FORMSPREE_URL = "https://formspree.io/f/xljnbbja";
     const DESK_WA = "601174859137";
     const MANAGER_EMAIL = "partnerships.srofficial@gmail.com";
     const PIN_LATIN = "159020";
     const PIN_BANGLA = "১৫৯০২০";
+
+    // 55+ Offline FAQ Knowledge Base (keys + bn + en)
+    const KB_FAQ = [
+      { k: ["short", "single short", "শর্ট", "সিঙ্গেল শর্ট"], bn: "Single Short Video: $650 (70% $455 | 30% $195)।", en: "Single Short Video: $650 (70% $455 | 30% $195)." },
+      { k: ["3 shorts", "3x", "তিনটা শর্ট", "৩ শর্ট"], bn: "3x Shorts Pack: $1,800 (70% $1,260 | 30% $540)।", en: "3x Shorts Pack: $1,800 (70% $1,260 | 30% $540)." },
+      { k: ["10 shorts", "10x", "দশটা শর্ট", "১০ শর্ট"], bn: "10x Shorts Pack: $12,000 (70% $8,400 | 30% $3,600)।", en: "10x Shorts Pack: $12,000 (70% $8,400 | 30% $3,600)." },
+      { k: ["20 shorts", "20x", "বিশটা শর্ট", "২০ শর্ট"], bn: "20x Shorts Pack: $22,000 (70% $15,400 | 30% $6,600)।", en: "20x Shorts Pack: $22,000 (70% $15,400 | 30% $6,600)." },
+      { k: ["long 4-8", "4-8 min", "৪-৮ মিনিট", "সিঙ্গেল লং"], bn: "Single Long (4–8 Min): $2,000 (70% $1,400 | 30% $600)।", en: "Single Long (4–8 Min): $2,000 (70% $1,400 | 30% $600)." },
+      { k: ["12 long", "12x long", "১২টা লং", "১২ লং"], bn: "12x Long (4–8 Min): $22,000 (70% $15,400 | 30% $6,600)।", en: "12x Long (4–8 Min): $22,000 (70% $15,400 | 30% $6,600)." },
+      { k: ["long 8-20", "8-20 min", "৮-২০ মিনিট"], bn: "Single Long (8–20 Min): $5,000 (70% $3,500 | 30% $1,500)।", en: "Single Long (8–20 Min): $5,000 (70% $3,500 | 30% $1,500)." },
+      { k: ["10 long", "10x long", "40k", "45k", "১০টা লং"], bn: "10x Long (8–20 Min): $40,000–$45,000 (70/30 milestone split)।", en: "10x Long (8–20 Min): $40,000–$45,000 (70/30 milestone split)." },
+      { k: ["70", "30", "split", "milestone", "rule"], bn: "70% অর্ডার লকের সময় এবং 30% লাইভ YouTube URL পেস্ট করার পর ক্লেইম হয়।", en: "70% is paid upfront to lock the slot; 30% is claimed once the YouTube URL is live." },
+      { k: ["trc20", "usdt", "wallet", "address"], bn: "TRC20 Wallet: TDgg7uHWHMfGWTELups891X7HQSDy99VL1", en: "TRC20 Wallet: TDgg7uHWHMfGWTELups891X7HQSDy99VL1" },
+      { k: ["binance", "pay id", "বিনান্স"], bn: "Binance Pay ID: 1191555183", en: "Binance Pay ID: 1191555183" },
+      { k: ["txid", "hash", "transaction"], bn: "70% ডিপোজিটের পর TXID/Reference '1. Lock Slot' ফর্মে দিন।", en: "Submit your 70% deposit TXID/Reference in '1. Lock Slot'." },
+      { k: ["claim", "payout", "ক্লেইম", "পেআউট"], bn: "ভিডিও ছাড়ার পর '2. Paste YouTube URL' বক্সে Token, URL ও Wallet দিন।", en: "After publishing, submit Token, URL & Wallet in '2. Paste YouTube URL'." },
+      { k: ["token", "ord-", "track", "status"], bn: "Milestone Tracker-এ ORD-1001 লিখে স্ট্যাটাস দেখুন।", en: "Enter ORD-1001 in Milestone Tracker to check status." },
+      { k: ["channel", "youtube", "aftab", "chartcraft"], bn: "চ্যানেল: iraq algeria أفتاب خان (@aftab_ssc) এবং ChartCraft BD।", en: "Channels: iraq algeria أفتاب خان (@aftab_ssc) and ChartCraft BD." },
+      { k: ["refund", "cancel", "রিফান্ড", "বাতিল"], bn: "কাজ শুরু না হলে রিফান্ড/রিশিডিউল ম্যানেজার রিভিউ করেন; কাজ শুরু হলে 70% নন-রিফান্ডেবল।", en: "Before production starts, manager reviews rescheduling; once started, 70% is non-refundable." },
+      { k: ["revision", "edit", "এডিট"], bn: "পাবলিশের আগে স্ক্রিপ্ট/ব্র্যান্ডিংয়ের ১টা ছোট কারেকশন ম্যানেজারের সাথে সমন্বয় করা যায়।", en: "Minor pre-publish branding checks can be coordinated with the manager." },
+      { k: ["promo", "code", "referral", "লিংক"], bn: "প্রোমো কোড বা রেফারেল লিংক অর্ডার নোট বা ম্যানেজার চ্যাটে দিন।", en: "Share promo codes or referral links in order notes or with the manager." },
+      { k: ["delivery", "time", "কতদিন", "সময়"], bn: "ডেলিভারি টাইমলাইন প্যাকেজ ও ক্যাম্পেইন ব্রিফের ওপর নির্ভর করে।", en: "Delivery timeline depends on package size and campaign brief." },
+      { k: ["invoice", "receipt", "রিসিট"], bn: "সাবমিটের পর Receipt বক্স থেকে WhatsApp/Email রিসিট পাঠানো যায়।", en: "After submit, send WhatsApp or Email receipts from the Dispatch box." },
+      { k: ["api", "offline", "ai"], bn: "এই বটটি বাইরে থেকে AI API ছাড়াই অফলাইন FAQ ও রুলস দিয়ে উত্তর দেয়।", en: "This bot answers offline using FAQs and rules without an external AI API." },
+      { k: ["manager", "support", "human", "ম্যানেজার"], bn: "WhatsApp +601174859137 বা partnerships.srofficial@gmail.com-এ ম্যানেজার পাবেন।", en: "Reach the manager on WhatsApp +601174859137 or partnerships.srofficial@gmail.com." },
+      { k: ["escrow", "safe", "secure", "নিরাপদ"], bn: "70/30 মাইলস্টোন পদ্ধতিতে শুরুতে 70% লক ও শেষে 30% রিলিজ হয়।", en: "70/30 milestones lock 70% upfront and release 30% on live URL." },
+      { k: ["kyc", "verify", "ভেরিফাই"], bn: "পে-আউটের আগে YouTube লিংক পাবলিক/আনলিস্টেড ভিজিবিলিটি চেক করা হয়।", en: "We verify YouTube link visibility before finalizing 30% payout." },
+      { k: ["shorts length", "sec", "সেকেন্ড"], bn: "Shorts সাধারণত 60 সেকেন্ডের কম হয়; নির্দিষ্ট দৈর্ঘ্য ব্রিফে উল্লেখ করুন।", en: "Shorts are typically under 60s; specify exact specs in the brief." },
+      { k: ["long length", "duration"], bn: "Long প্যাকেজ ২টি স্লটে আছে: 4–8 মিনিট এবং 8–20 মিনিট।", en: "Long tiers are 4–8 min and 8–20 min." },
+      { k: ["retainer", "monthly", "মাসিক"], bn: "কাস্টম মান্থলি প্যাকেজের জন্য ম্যানেজারের সাথে কোট নিন।", en: "Request a custom monthly retainer quote from the manager." },
+      { k: ["discount", "offer", "ছাড়"], bn: "বড় প্যাক বা দীর্ঘমেয়াদী চুক্তিতে ডিসকাউন্ট ম্যানেজার ঠিক করেন।", en: "Volume discounts are approved by the manager." },
+      { k: ["currency", "usd", "bdt", "myr"], bn: "সব প্যাকেজ ও 70/30 হিসাব USD (USDT/Binance Pay)-এ দেখানো হয়।", en: "All packages and 70/30 splits are quoted in USD (USDT/Binance Pay)." },
+      { k: ["fee", "network", "gas"], bn: "নেটওয়ার্ক/ট্রান্সফার ফি প্রেরকের বহন করা উত্তম যাতে নেট অ্যামাউন্ট ঠিক থাকে।", en: "Sender network fees should be covered so net amounts match." },
+      { k: ["wrong txid", "ভুল txid"], bn: "ভুল TXID দিলে সাথে সাথে ম্যানেজারকে সঠিক হ্যাশ পাঠান।", en: "If TXID is wrong, share the correct hash with the manager immediately." },
+      { k: ["wrong wallet", "ভুল ওয়ালেট"], bn: "পে-আউটের আগে ওয়ালেট অ্যাড্রেস ও নেটওয়ার্ক দুবার যাচাই করুন।", en: "Double-check wallet address and network before claiming payout." },
+      { k: ["private video", "unlisted"], bn: "ক্লেইমের সময় ভিডিও লিংক অ্যাক্সেসযোগ্য হতে হবে।", en: "Video link must be accessible when submitting a 30% claim." },
+      { k: ["pinned comment", "description"], bn: "পিন কমেন্ট বা ডেসক্রিপশন লিংকের শর্ত অর্ডার নোটে লিখুন।", en: "Specify pinned comment or description link terms in notes." },
+      { k: ["disclosure", "sponsor", "ad"], bn: "স্পন্সরড ডিসক্লোজার/নীতিমালা ক্লায়েন্ট ও চ্যানেলের নিয়ম অনুযায়ী রাখা হয়।", en: "Sponsor disclosures follow platform and campaign guidelines." },
+      { k: ["language", "bangla", "english", "ভাষা"], bn: "বট বাংলা ও ইংলিশ—দুই ভাষাতেই প্রশ্ন বুঝতে ও উত্তর দিতে পারে।", en: "The bot supports both Bangla and English queries." },
+      { k: ["timezone", "hours", "সময়সূচি"], bn: "সাপোর্ট রেসপন্স সময় অঞ্চলভেদে পরিবর্তিত হতে পারে; ম্যানেজারে পিং দিন।", en: "Response times vary by timezone; ping the manager for urgent checks." },
+      { k: ["contract", "agreement", "চুক্তি"], bn: "বড় ক্যাম্পেইনের জন্য আলাদা লিখিত টার্মস ম্যানেজারের সাথে চূড়ান্ত করুন।", en: "Finalize custom written terms with the manager for large campaigns." },
+      { k: ["bundle", "combo", "কম্বো"], bn: "Shorts + Long কম্বো চাইলে ম্যানেজারের সাথে কাস্টম কোট করুন।", en: "Ask the manager for a custom Shorts + Long bundle quote." },
+      { k: ["analytics", "views", "রিপোর্ট"], bn: "পাবলিশের পর স্ট্যান্ডার্ড YouTube লিংকই প্রুফ হিসেবে যুক্ত হয়।", en: "The published YouTube URL serves as delivery proof." },
+      { k: ["copyright", "music", "কপিরাইট"], bn: "কপিরাইট-সেফ অ্যাসেট ও ব্র্যান্ড নির্দেশিকা ব্রিফে দিন।", en: "Provide copyright-safe assets and brand rules in the brief." },
+      { k: ["cta", "call to action"], bn: "ভিডিওতে কী CTA চান তা অর্ডার নোটে স্পষ্ট করে লিখুন।", en: "State exact CTAs in the order notes." },
+      { k: ["thumbnail", "থাম্বনেইল"], bn: "থাম্বনেইল রিকোয়ারমেন্ট থাকলে লং ভিডিও ব্রিফে উল্লেখ করুন।", en: "Mention thumbnail requirements in the long-video brief." },
+      { k: ["backup", "export", "json"], bn: "অর্ডার ডেটা ব্রাউজারের localStorage-এ সেভ থাকে; পিন দিয়ে Vault খুলুন।", en: "Orders are stored in browser localStorage; unlock Vault with PIN." },
+      { k: ["pin", "admin", "vault"], bn: "ফুটারের কপিরাইট লেখায় ট্যাপ করে PIN দিলে Settlement Vault খোলে।", en: "Tap the footer copyright text and enter PIN to open the Vault." },
+      { k: ["email", "formspree"], bn: "ফর্ম ও চ্যাট টিকেট Formspree-তে পাঠানো হয়।", en: "Forms and support tickets are dispatched via Formspree." },
+      { k: ["whatsapp", "wa"], bn: "WhatsApp ডিসপ্যাচ বাটন থেকে সরাসরি মেসেজ পাঠানো যায়।", en: "Use the WhatsApp dispatch buttons to send messages directly." },
+      { k: ["mobile", "responsive"], bn: "পোর্টাল ও চ্যাটবট মোবাইল ও ডেস্কটপ—দুটোতেই রেসপন্সিভ।", en: "The portal and chatbot are responsive on mobile and desktop." },
+      { k: ["multiple videos", "batch"], bn: "ব্যাচ অর্ডারে প্রতিটি ভিডিওর লিংক ক্লেইমের সময় যুক্ত করা যায়।", en: "Batch orders can attach live video links during 30% claims." },
+      { k: ["partial", "installment"], bn: "ডিফল্ট নিয়ম 70% upfront + 30% on URL; ব্যতিক্রমে ম্যানেজার দেখেন।", en: "Default split is 70% upfront + 30% on URL; exceptions need manager approval." },
+      { k: ["delay", "late", "দেরি"], bn: "পে-আউট বা পাবলিশে দেরি হলে Tokenসহ ম্যানেজারকে জানান।", en: "If delayed, notify the manager with your Order Token." },
+      { k: ["duplicate", "double"], bn: "ডুপ্লিকেট এন্ট্রি হলে Tokenসহ ম্যানেজারকে মেসেজ দিন।", en: "Message the manager with your Token if a duplicate occurs." },
+      { k: ["test", "demo"], bn: "ডেমো চেক করতে যেকোনো প্যাকেজ সিলেক্ট করে 70/30 হিসাব দেখুন।", en: "Select any package to preview the 70/30 split live." },
+      { k: ["hello", "hi", "hey", "সালাম", "হ্যালো"], bn: "হ্যালো! কীভাবে সাহায্য করতে পারি? প্যাকেজ, 70/30 বা টোকেন লিখুন।", en: "Hello! How can I help? Ask about packages, 70/30, or your token." },
+      { k: ["thanks", "thank you", "ধন্যবাদ"], bn: "ধন্যবাদ! আর কোনো প্রশ্ন থাকলে নির্দ্বিধায় লিখুন।", en: "Thanks! Let me know if you need anything else." }
+    ];
 
     const showToast = msg => {
       const t = document.getElementById("toast");
@@ -472,7 +535,6 @@
       const s = q.toLowerCase();
       const qty = parseDigits(q);
 
-      // Token lookup inside chat
       const tokMatch = s.match(/\bord-\d+\b/i);
       if (tokMatch) {
         const found = loadOrders().find(o => o.id.toUpperCase() === tokMatch[0].toUpperCase());
@@ -483,56 +545,20 @@
         }
       }
 
-      // Shorts matching (exact + custom quantity)
-      if (s.includes("short") || s.includes("শর্ট")) {
-        const exact = { 1: 650, 3: 1800, 10: 12000, 20: 22000 };
-        if (qty && exact[qty]) {
-          const total = exact[qty], p70 = Math.round(total * 0.7), p30 = total - p70;
-          return bn
-            ? `${qty}x Shorts Pack: $${total.toLocaleString()} (70% Now: $${p70.toLocaleString()} | 30% On URL: $${p30.toLocaleString()})`
-            : `${qty}x Shorts Pack: $${total.toLocaleString()} (70% Upfront: $${p70.toLocaleString()} | 30% On URL: $${p30.toLocaleString()})`;
-        }
-        if (qty) {
-          const est = qty * 650, p70 = Math.round(est * 0.7), p30 = est - p70;
-          return bn
-            ? `${qty}x Shorts-এর আনুমানিক রেট ~$${est.toLocaleString()} (70%: $${p70.toLocaleString()} | 30%: $${p30.toLocaleString()})। ফাইনাল প্যাকের জন্য ম্যানেজারের সাথে কনফার্ম করুন।`
-            : `Estimated quote for ${qty}x Shorts is ~$${est.toLocaleString()} (70%: $${p70.toLocaleString()} | 30%: $${p30.toLocaleString()}). Confirm custom bundle with our manager.`;
-        }
+      if ((s.includes("short") || s.includes("শর্ট")) && qty && ![1, 3, 10, 20].includes(qty)) {
+        const est = qty * 650, p70 = Math.round(est * 0.7), p30 = est - p70;
         return bn
-          ? "Shorts রেট: Single $650 • 3x $1,800 • 10x $12,000 • 20x $22,000 (70% upfront, 30% URL-এ)।"
-          : "Shorts rates: Single $650 • 3x $1,800 • 10x $12,000 • 20x $22,000 (70% upfront, 30% on URL).";
+          ? `${qty}x Shorts আনুমানিক ~$${est.toLocaleString()} (70%: $${p70.toLocaleString()} | 30%: $${p30.toLocaleString()})। কাস্টম প্যাক ম্যানেজারে কনফার্ম করুন।`
+          : `Estimated ${qty}x Shorts: ~$${est.toLocaleString()} (70%: $${p70.toLocaleString()} | 30%: $${p30.toLocaleString()}). Confirm custom bundle with manager.`;
       }
 
-      // Long video matching
-      if (s.includes("long") || s.includes("লং") || s.includes("min") || s.includes("মিনিট")) {
-        if (s.includes("8") || s.includes("20")) {
-          return bn
-            ? "Long (8–20 Min): Single $5,000 (70% $3,500 | 30% $1,500) • 10x Pack $40,000–$45,000।"
-            : "Long (8–20 Min): Single $5,000 (70% $3,500 | 30% $1,500) • 10x Pack $40,000–$45,000.";
-        }
-        if (qty === 12) {
-          return bn
-            ? "12x Long (4–8 Min): $22,000 (70% $15,400 | 30% $6,600)।"
-            : "12x Long (4–8 Min): $22,000 (70% $15,400 | 30% $6,600).";
-        }
-        return bn
-          ? "Long (4–8 Min): Single $2,000 (70% $1,400 | 30% $600) • 12x Pack $22,000।"
-          : "Long (4–8 Min): Single $2,000 (70% $1,400 | 30% $600) • 12x Pack $22,000.";
+      let best = null, bestScore = 0;
+      for (const item of KB_FAQ) {
+        let score = 0;
+        for (const kw of item.k) if (s.includes(kw.toLowerCase())) score += kw.length;
+        if (score > bestScore) { bestScore = score; best = item; }
       }
-
-      // 70/30 or claim or wallet
-      if (s.includes("70") || s.includes("30") || s.includes("claim") || s.includes("url") || s.includes("payout")) {
-        return bn
-          ? "70% অর্ডার লকের সময় এবং 30% লাইভ YouTube URL পেস্ট করে ক্লেইম করতে হয় (2. Paste YouTube URL কার্ডে)।"
-          : "70% is locked at order booking; 30% is claimed in '2. Paste YouTube URL' once your video is live.";
-      }
-      if (s.includes("wallet") || s.includes("usdt") || s.includes("binance") || s.includes("pay")) {
-        return bn
-          ? "TRC20: TDgg7uHWHMfGWTELups891X7HQSDy99VL1 • Binance Pay ID: 1191555183"
-          : "TRC20: TDgg7uHWHMfGWTELups891X7HQSDy99VL1 • Binance Pay ID: 1191555183";
-      }
-
-      return null;
+      return best ? (bn ? best.bn : best.en) : null;
     }
 
     function replyBot(q) {
@@ -544,16 +570,11 @@
         if (ans) {
           addMsg(ans, "bot");
         } else {
-          postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "Active Bot" });
-          addMsg(
-            bn
-              ? "এই কাস্টম প্রশ্নটি Support Desk-এ পাঠানো হয়েছে। দ্রুত সমাধানের জন্য ম্যানেজারের সাথে কথা বলুন।"
-              : "Logged to our Support Desk. Connect with our Business Support Manager below for custom negotiation.",
-            "bot"
-          );
+          postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "55-FAQ Bot" });
+          addMsg(bn ? "নতুন প্রশ্নটি Support Desk-এ লগ হয়েছে। ম্যানেজারের সাথে কথা বলুন:" : "Logged to Support Desk. Connect with the manager below:", "bot");
           escalateManager(q, bn);
         }
-      }, 320);
+      }, 260);
     }
 
     function sendQuick(text) {
@@ -596,15 +617,15 @@
     const loadOrders = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
     const saveOrders = list => { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderAdmin(); };
     const nextToken = list => "ORD-" + (list.reduce((m, o) => Math.max(m, parseInt((o.id || "").match(/ORD-(\d+)/i)?.[1] || 0, 10)), 1000) + 1);
-    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v6") === "1";
+    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v7") === "1";
 
     function openAdmin() {
       const p = prompt("PIN:"); if (p === null) return;
       if (normalizePin(p) === PIN_LATIN || p.trim() === PIN_BANGLA) {
-        sessionStorage.setItem("sr_7030_admin_v6", "1"); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
+        sessionStorage.setItem("sr_7030_admin_v7", "1"); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
       }
     }
-    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v6"); renderAdmin(); };
+    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v7"); renderAdmin(); };
 
     function setStatus(id, status) {
       if (!isAdmin()) return;
