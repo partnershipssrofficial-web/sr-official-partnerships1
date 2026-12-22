@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR Official Partnerships — Creator Hub & Escrow Payout Portal</title>
+  <title>SR Official Partnerships — 70/30 Milestone & Payout Portal</title>
   <style>
     :root {
       --bg: #050811;
-      --surface: rgba(13, 20, 36, 0.82);
+      --surface: rgba(13, 20, 36, 0.84);
       --surface-2: #131e36;
       --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(52, 211, 153, 0.38);
+      --border-strong: rgba(52, 211, 153, 0.4);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #10b981;
@@ -32,13 +32,13 @@
       color: var(--text); line-height: 1.6; min-height: 100vh;
     }
 
-    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 16px 76px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 18px 16px 80px; }
 
     .nav {
       position: sticky; top: 12px; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding: 12px 16px; border-radius: 18px;
-      background: rgba(10, 16, 30, 0.86); backdrop-filter: blur(16px);
+      background: rgba(10, 16, 30, 0.88); backdrop-filter: blur(16px);
       border: 1px solid var(--border); box-shadow: var(--shadow);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
@@ -47,7 +47,6 @@
       background: linear-gradient(135deg, #34d399, #10b981 55%, #0ea5e9);
       display: grid; place-items: center; font-weight: 900; color: #04110c;
     }
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .btn {
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
@@ -72,29 +71,39 @@
       background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.25); margin-bottom: 12px;
     }
     .hero h1 { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; letter-spacing: -0.6px; margin-bottom: 10px; }
-    .hero p { color: var(--muted); font-size: 14px; max-width: 680px; }
+    .hero p { color: var(--muted); font-size: 14px; max-width: 700px; }
 
-    .yt-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
-    @media (max-width: 720px) { .yt-strip { grid-template-columns: 1fr; } }
+    .split-banner {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .split-banner { grid-template-columns: 1fr; } }
+    .split-box {
+      padding: 14px 16px; border-radius: 16px;
+      background: rgba(5, 8, 17, 0.72); border: 1px solid var(--border);
+    }
+    .split-pct { font-size: 22px; font-weight: 900; color: var(--accent-2); }
+    .split-box.due .split-pct { color: var(--gold); }
+    .split-lbl { font-size: 12px; color: var(--muted); }
+
+    .yt-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 640px) { .yt-strip { grid-template-columns: 1fr; } }
     .yt-card {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 13px 15px; border-radius: 16px; text-decoration: none; color: var(--text);
-      background: rgba(5, 8, 17, 0.72); border: 1px solid var(--border); transition: 0.15s ease;
+      background: rgba(19, 30, 54, 0.7); border: 1px solid var(--border);
     }
-    .yt-card:hover { border-color: var(--sky); transform: translateY(-2px); }
-    .yt-name { font-weight: 800; font-size: 14px; }
-    .yt-meta { font-size: 12px; color: var(--muted); }
+    .yt-card:hover { border-color: var(--sky); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+    @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
+    .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 580px) { .row-2 { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--surface); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: 22px; padding: 20px; margin-top: 16px; box-shadow: var(--shadow);
     }
-    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; margin-top: 16px; }
-    @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
     .grid-2 .card { margin-top: 0; }
-    .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (max-width: 580px) { .row-2 { grid-template-columns: 1fr; } }
-
     .title { font-size: 18px; font-weight: 800; }
     .desc { font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
     .field { margin-bottom: 12px; }
@@ -104,18 +113,17 @@
       color: var(--text); border-radius: 13px; padding: 12px 14px; font-size: 14px; outline: none; font-family: inherit;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent-2); }
-    textarea { min-height: 84px; resize: vertical; }
+    textarea { min-height: 78px; resize: vertical; }
 
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tab {
-      padding: 8px 13px; border-radius: 11px; border: 1px solid var(--border);
-      background: rgba(5, 8, 17, 0.65); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+    .calc-bar {
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 14px; margin-bottom: 12px;
+      background: rgba(19, 30, 54, 0.78); border: 1px solid var(--border-strong); font-size: 13px;
     }
-    .tab.active { background: rgba(16, 185, 129, 0.16); border-color: var(--border-strong); color: var(--accent-2); }
 
     .receipt, .status-box {
       display: none; margin-top: 14px; padding: 15px; border-radius: 16px;
-      background: rgba(6, 28, 24, 0.82); border: 1px solid var(--border-strong);
+      background: rgba(6, 28, 24, 0.84); border: 1px solid var(--border-strong);
     }
     .status-box { display: block; background: rgba(19, 30, 54, 0.72); border-color: var(--border); }
     .token-box {
@@ -126,10 +134,9 @@
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-top: 8px; }
-    .pill-pending { background: rgba(251, 191, 36, 0.16); color: var(--gold); }
-    .pill-claim { background: rgba(56, 189, 248, 0.16); color: var(--sky); }
-    .pill-success { background: rgba(16, 185, 129, 0.16); color: var(--accent-2); }
-    .pill-declined { background: rgba(248, 113, 113, 0.16); color: var(--danger); }
+    .pill-70 { background: rgba(251, 191, 36, 0.16); color: var(--gold); }
+    .pill-30 { background: rgba(56, 189, 248, 0.16); color: var(--sky); }
+    .pill-done { background: rgba(16, 185, 129, 0.16); color: var(--accent-2); }
 
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
     .step { font-size: 11px; text-align: center; padding: 8px 6px; border-radius: 10px; background: #070c18; border: 1px solid var(--border); color: var(--muted); }
@@ -137,10 +144,8 @@
 
     .pay-card { background: rgba(19, 30, 54, 0.72); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
     .pay-card:last-child { margin-bottom: 0; }
-    .pay-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .pay-body { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .qr { width: 80px; height: 80px; background: #fff; border-radius: 12px; padding: 5px; }
-    .addr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; flex: 1; }
+    .pay-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .addr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
 
     #secretBox { display: none; border-color: var(--border-strong); }
     .admin-item { background: rgba(19, 30, 54, 0.72); border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 10px; }
@@ -165,30 +170,38 @@
         <div class="logo">SR</div>
         <div>
           <div style="font-weight:800;font-size:15px;">SR Official Partnerships</div>
-          <div style="font-size:12px;color:var(--muted);">Creator Hub • Escrow &amp; Payout Desk</div>
+          <div style="font-size:12px;color:var(--muted);">70/30 Milestone Split • Creator Hub</div>
         </div>
       </div>
-      <div class="nav-links">
-        <a href="#channels" class="btn btn-sm">YouTube Links</a>
-        <a href="#portal" class="btn btn-primary btn-sm">Order &amp; Payout</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="#order-card" class="btn btn-sm">70% Order</a>
+        <a href="#payout-card" class="btn btn-primary btn-sm">30% URL Claim</a>
       </div>
     </header>
 
-    <section id="channels" class="hero">
-      <div class="eyebrow">● Verified YouTube Channels • Milestone Escrow Ready</div>
-      <h1>Direct sponsorships, YouTube links &amp; payout verification.</h1>
-      <p>Clients lock funds in escrow or submit TXID; once the YouTube video goes live, attach the video URL to dispatch a payout claim to Email (Formspree) and WhatsApp.</p>
+    <section class="hero">
+      <div class="eyebrow">● Unique Milestone Flow • 70% Upfront / 30% On Video URL</div>
+      <h1>70% on order lock, 30% triggered when YouTube URL goes live.</h1>
+      <p>Clients pay 70% upfront to lock the slot. Once you publish the YouTube video and paste the URL in the 30% Claim card, the payout request is dispatched to Email (Formspree) and WhatsApp.</p>
+
+      <div class="split-banner">
+        <div class="split-box">
+          <div class="split-pct">70% Upfront</div>
+          <div class="split-lbl">Sent at order booking to lock production slot</div>
+        </div>
+        <div class="split-box due">
+          <div class="split-pct">30% On URL</div>
+          <div class="split-lbl">Claimed immediately after pasting live YouTube link</div>
+        </div>
+      </div>
+
       <div class="yt-strip">
         <a class="yt-card" href="https://youtube.com/@aftab_ssc?si=MK5Qijb45CM8yOrt" target="_blank" rel="noopener noreferrer">
-          <div><div class="yt-name">iraq algeria أفتاب خان</div><div class="yt-meta">@aftab_ssc • Primary Hub</div></div>
-          <span class="btn btn-sm">Open ↗</span>
-        </a>
-        <a class="yt-card" href="https://www.youtube.com/results?search_query=Trading+Chart" target="_blank" rel="noopener noreferrer">
-          <div><div class="yt-name">Trading Chart</div><div class="yt-meta">Market &amp; Analysis</div></div>
+          <div><div style="font-weight:800;font-size:14px;">iraq algeria أفتاب خان</div><div style="font-size:12px;color:var(--muted);">@aftab_ssc • Primary Hub</div></div>
           <span class="btn btn-sm">Open ↗</span>
         </a>
         <a class="yt-card" href="https://www.youtube.com/results?search_query=ChartCraft+BD" target="_blank" rel="noopener noreferrer">
-          <div><div class="yt-name">ChartCraft BD</div><div class="yt-meta">Community Channel</div></div>
+          <div><div style="font-weight:800;font-size:14px;">ChartCraft BD</div><div style="font-size:12px;color:var(--muted);">Community Channel</div></div>
           <span class="btn btn-sm">Open ↗</span>
         </a>
       </div>
@@ -197,98 +210,101 @@
     <section id="secretBox" class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
         <div>
-          <div class="title">Admin Payout &amp; Order Vault</div>
-          <div class="desc" style="margin:0;">Verify YouTube links and update release status.</div>
+          <div class="title">Admin Settlement Vault</div>
+          <div class="desc" style="margin:0;">Verify URLs and mark 70% / 100% settled.</div>
         </div>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="btn btn-sm" onclick="exportJson()">Export JSON</button>
-          <button type="button" class="btn btn-sm" onclick="lockAdmin()">Lock</button>
-        </div>
+        <button type="button" class="btn btn-sm" onclick="lockAdmin()">Lock</button>
       </div>
       <div id="adminList"></div>
     </section>
 
-    <div id="portal" class="grid-2">
-      <section class="card">
-        <div class="tabs">
-          <button type="button" class="tab active" id="tabOrder" onclick="switchTab('order')">1. New Escrow Order</button>
-          <button type="button" class="tab" id="tabPayout" onclick="switchTab('payout')">2. YouTube Link &amp; Payout Claim</button>
-        </div>
+    <div class="grid-2">
+      <!-- 1. 70% Order Form -->
+      <section id="order-card" class="card">
+        <div class="title">1. Book Slot (70% Upfront)</div>
+        <div class="desc">Generates Order Token, sends Email, and prepares WhatsApp brief.</div>
 
         <form id="orderForm">
           <div class="row-2">
             <div class="field"><input type="text" id="brandName" placeholder="Brand / Client Name" required /></div>
             <div class="field"><input type="email" id="businessEmail" placeholder="Business Email" required /></div>
           </div>
+          <div class="field">
+            <select id="packageSelect" onchange="updateSplitCalc()">
+              <option value="650" data-label="Single Short Video">Single Short Video ($650 avg)</option>
+              <option value="1825" data-label="3x Shorts Pack">3x Shorts Pack ($1,825 avg)</option>
+              <option value="5600" data-label="10x Shorts Pack">10x Shorts Pack ($5,600 avg)</option>
+              <option value="1400" data-label="Single Long 4–8m">Single Long 4–8m ($1,400 avg)</option>
+              <option value="2500" data-label="Single Long 8–20m">Single Long 8–20m ($2,500 avg)</option>
+            </select>
+          </div>
+          <div id="splitCalc" class="calc-bar">
+            <span>70% Now: <strong>$455</strong></span>
+            <span>30% On URL: <strong>$195</strong></span>
+          </div>
           <div class="row-2">
             <div class="field">
-              <select id="packageSelect">
-                <option value="Single Short Video ($600 – $700)">Single Short Video ($600 – $700)</option>
-                <option value="3x Shorts Pack ($1,700 – $1,950)">3x Shorts Pack ($1,700 – $1,950)</option>
-                <option value="10x Shorts Pack ($5,200 – $6,000)">10x Shorts Pack ($5,200 – $6,000)</option>
-                <option value="Single Long Video 4–8 Min ($1,200 – $1,600)">Single Long Video 4–8 Min ($1,200 – $1,600)</option>
-                <option value="Single Long Video 8–20 Min ($2,000 – $3,000)">Single Long Video 8–20 Min ($2,000 – $3,000)</option>
-                <option value="Monthly Retainer Contract (Custom)">Monthly Retainer Contract (Custom)</option>
-              </select>
-            </div>
-            <div class="field">
               <select id="paymentMethod">
-                <option value="Escrow — USDT (TRC20)">Escrow — USDT (TRC20)</option>
-                <option value="Escrow — Binance Pay ID">Escrow — Binance Pay ID</option>
+                <option value="USDT — TRC20">USDT — TRC20</option>
+                <option value="Binance Pay ID">Binance Pay ID</option>
               </select>
             </div>
+            <div class="field"><input type="text" id="txidInput" placeholder="70% Deposit TXID" required /></div>
           </div>
-          <div class="field"><input type="text" id="txidInput" placeholder="Escrow Deposit TXID / Reference" required /></div>
-          <div class="field"><textarea id="notesInput" placeholder="Campaign brief, target publish date & payout wallet note..."></textarea></div>
-          <button type="submit" class="btn btn-primary full">Lock Escrow Order (Email + WhatsApp)</button>
+          <div class="field"><textarea id="notesInput" placeholder="Campaign URL, promo code & launch notes..."></textarea></div>
+          <button type="submit" class="btn btn-primary full">Lock 70% Order (Email + WhatsApp)</button>
         </form>
+      </section>
 
-        <form id="payoutForm" style="display:none;">
+      <!-- 2. Always-Visible 30% YouTube URL Payout Claim -->
+      <section id="payout-card" class="card">
+        <div class="title">2. Paste YouTube URL (Claim 30%)</div>
+        <div class="desc">After publishing the video, paste the link here to trigger the 30% payout claim.</div>
+
+        <form id="payoutForm">
           <div class="field"><input type="text" id="payoutOrderId" placeholder="Order Token (e.g. ORD-1001)" required /></div>
-          <div class="field"><input type="url" id="ytVideoUrl" placeholder="Published YouTube Video URL (https://youtu.be/... or youtube.com/watch?v=...)" required /></div>
-          <div class="field"><input type="text" id="payoutWallet" placeholder="Payout Destination (TRC20 Address or Binance Pay ID)" required /></div>
-          <button type="submit" class="btn btn-primary full">Verify YouTube URL &amp; Request Payout</button>
+          <div class="field"><input type="url" id="ytVideoUrl" placeholder="Paste YouTube Video URL (https://youtu.be/...)" required /></div>
+          <div class="field"><input type="text" id="payoutWallet" placeholder="30% Payout Wallet (TRC20 or Binance Pay ID)" required /></div>
+          <button type="submit" class="btn btn-primary full">Verify URL &amp; Claim 30% Payout</button>
         </form>
 
-        <div id="receiptBox" class="receipt">
-          <div style="font-size:13px;color:var(--accent-2);font-weight:800;">Dispatched to Email &amp; Ready for WhatsApp</div>
-          <div class="token-box">
-            <span id="receiptToken" class="token">ORD-1001</span>
-            <button type="button" class="btn btn-sm btn-primary" onclick="copyText(receiptToken.textContent, 'Token copied')">Copy</button>
+        <div style="margin-top:14px;">
+          <div class="pay-card">
+            <div class="pay-head"><span style="font-weight:800;color:var(--gold);font-size:13px;">USDT • TRC20</span><button type="button" class="btn btn-sm" onclick="copyText('TDgg7uHWHMfGWTELups891X7HQSDy99VL1','TRC20 copied')">Copy</button></div>
+            <div class="addr">TDgg7uHWHMfGWTELups891X7HQSDy99VL1</div>
           </div>
-          <div id="receiptMeta" style="font-size:13px;color:var(--muted);"></div>
-          <div class="actions">
-            <a id="waActionBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">Send on WhatsApp</a>
+          <div class="pay-card">
+            <div class="pay-head"><span style="font-weight:800;color:var(--gold);font-size:13px;">Binance Pay ID</span><button type="button" class="btn btn-sm" onclick="copyText('1191555183','Binance ID copied')">Copy</button></div>
+            <div class="addr"><strong>1191555183</strong></div>
           </div>
         </div>
       </section>
+    </div>
 
-      <aside class="card">
-        <div class="title">Escrow Deposit Channels</div>
-        <div class="desc">Copy details before submitting deposit TXID.</div>
-        <div class="pay-card">
-          <div class="pay-head"><span style="font-weight:800;color:var(--gold);font-size:13px;">USDT • TRC20</span><button type="button" class="btn btn-sm" onclick="copyText('TDgg7uHWHMfGWTELups891X7HQSDy99VL1', 'TRC20 copied')">Copy</button></div>
-          <div class="pay-body"><canvas id="qrTrc20" class="qr" width="80" height="80"></canvas><div class="addr">TDgg7uHWHMfGWTELups891X7HQSDy99VL1</div></div>
-        </div>
-        <div class="pay-card">
-          <div class="pay-head"><span style="font-weight:800;color:var(--gold);font-size:13px;">Binance Pay ID</span><button type="button" class="btn btn-sm" onclick="copyText('1191555183', 'Binance ID copied')">Copy</button></div>
-          <div class="pay-body"><canvas id="qrBinance" class="qr" width="80" height="80"></canvas><div class="addr"><strong style="font-size:15px;">1191555183</strong></div></div>
-        </div>
-      </aside>
+    <div id="receiptBox" class="receipt">
+      <div style="font-size:13px;color:var(--accent-2);font-weight:800;">Dispatched to Email &amp; Ready for WhatsApp</div>
+      <div class="token-box">
+        <span id="receiptToken" class="token">ORD-1001</span>
+        <button type="button" class="btn btn-sm btn-primary" onclick="copyText(receiptToken.textContent,'Token copied')">Copy</button>
+      </div>
+      <div id="receiptMeta" style="font-size:13px;color:var(--muted);"></div>
+      <div class="actions">
+        <a id="waActionBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">Send on WhatsApp</a>
+      </div>
     </div>
 
     <section class="card">
-      <div class="title">Live Order &amp; Payout Tracker</div>
-      <div class="desc">Track escrow lock, YouTube video submission, and payout release status.</div>
+      <div class="title">Live 70/30 Milestone Tracker</div>
+      <div class="desc">Enter an Order Token to inspect upfront lock, video link, and 30% payout progress.</div>
       <div class="row-2">
         <div class="field" style="margin:0;"><input type="text" id="trackInput" placeholder="Enter ORD-1001" /></div>
-        <button type="button" class="btn btn-primary full" onclick="trackOrder()">Check Status</button>
+        <button type="button" class="btn btn-primary full" onclick="trackOrder()">Check Milestone</button>
       </div>
       <div id="trackResult" class="status-box"><div style="font-size:13px;color:var(--muted);">Search an Order Token above.</div></div>
     </section>
 
     <footer class="footer">
-      <div class="secret-tap" onclick="openAdmin()">© 2026 SR Official Partnerships • Escrow &amp; Creator Hub</div>
+      <div class="secret-tap" onclick="openAdmin()">© 2026 SR Official Partnerships • 70/30 Milestone Portal</div>
       <div class="footer-links">
         <a href="https://wa.me/601174859137" target="_blank" rel="noopener noreferrer" class="btn btn-sm">WhatsApp: +601174859137</a>
         <a href="mailto:partnerships.srofficial@gmail.com" class="btn btn-sm">partnerships.srofficial@gmail.com</a>
@@ -299,7 +315,7 @@
   <div id="toast" class="toast">Copied!</div>
 
   <script>
-    const STORAGE_KEY = "sr_escrow_portal_v1";
+    const STORAGE_KEY = "sr_70_30_portal_v1";
     const FORMSPREE_URL = "https://formspree.io/f/xljnbbja";
     const WHATSAPP_NUMBER = "601174859137";
     const PIN_LATIN = "159020";
@@ -311,18 +327,15 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
     };
-    const copyText = (text, label) => {
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showToast(label));
-      else showToast(text);
-    };
+    const copyText = (text, label) => navigator.clipboard?.writeText(text).then(() => showToast(label));
     const normalizePin = v => String(v || "").trim().replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
 
-    function switchTab(mode) {
-      const isOrder = mode === "order";
-      tabOrder.classList.toggle("active", isOrder);
-      tabPayout.classList.toggle("active", !isOrder);
-      orderForm.style.display = isOrder ? "block" : "none";
-      payoutForm.style.display = isOrder ? "none" : "block";
+    function updateSplitCalc() {
+      const total = Number(packageSelect.value || 0);
+      const p70 = Math.round(total * 0.7);
+      const p30 = total - p70;
+      splitCalc.innerHTML = `<span>70% Now: <strong>$${p70}</strong></span><span>30% On URL: <strong>$${p30}</strong></span>`;
+      return { total, p70, p30 };
     }
 
     function extractYouTubeId(url) {
@@ -333,30 +346,23 @@
     const loadOrders = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
     const saveOrders = list => { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderAdmin(); };
     const nextToken = list => "ORD-" + (list.reduce((m, o) => Math.max(m, parseInt((o.id || "").match(/ORD-(\d+)/i)?.[1] || 0, 10)), 1000) + 1);
-    const isAdmin = () => sessionStorage.getItem("sr_admin_ok") === "1";
+    const isAdmin = () => sessionStorage.getItem("sr_7030_admin") === "1";
 
     function openAdmin() {
       const p = prompt("PIN:"); if (p === null) return;
       if (normalizePin(p) === PIN_LATIN || p.trim() === PIN_BANGLA) {
-        sessionStorage.setItem("sr_admin_ok", "1"); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
+        sessionStorage.setItem("sr_7030_admin", "1"); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
       }
     }
-    const lockAdmin = () => { sessionStorage.removeItem("sr_admin_ok"); renderAdmin(); };
+    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin"); renderAdmin(); };
 
     function setStatus(id, status) {
       if (!isAdmin()) return;
       const list = loadOrders();
-      const item = list.find(o => o.id === id);
-      if (!item) return;
-      item.status = status;
-      saveOrders(list);
+      const item = list.find(o => o.id === id); if (!item) return;
+      item.status = status; saveOrders(list);
       showToast(`${id} → ${status}`);
       if (trackInput.value.trim().toUpperCase() === id) trackOrder();
-    }
-
-    function exportJson() {
-      const url = URL.createObjectURL(new Blob([JSON.stringify(loadOrders(), null, 2)], { type: "application/json" }));
-      const a = document.createElement("a"); a.href = url; a.download = "sr-escrow-orders.json"; a.click(); URL.revokeObjectURL(url);
     }
 
     function postFormspree(payload) {
@@ -366,56 +372,44 @@
     }
 
     function showReceipt(token, meta, waUrl) {
-      receiptToken.textContent = token;
-      receiptMeta.textContent = meta;
-      waActionBtn.href = waUrl;
-      receiptBox.style.display = "block";
-      trackInput.value = token;
-      trackOrder();
+      receiptToken.textContent = token; receiptMeta.textContent = meta;
+      waActionBtn.href = waUrl; receiptBox.style.display = "block";
+      trackInput.value = token; trackOrder();
     }
 
-    const badge = s => s === "Paid / Successful" ? `<span class="pill pill-success">Paid / Successful</span>`
-      : s === "Payout Requested" ? `<span class="pill pill-claim">Payout Requested</span>`
-      : s === "Declined" ? `<span class="pill pill-declined">Declined</span>`
-      : `<span class="pill pill-pending">Escrow Locked</span>`;
-
-    const steps = s => {
-      const d2 = s === "Payout Requested" || s === "Paid / Successful";
-      const d3 = d2;
-      const d4 = s === "Paid / Successful";
-      return `<div class="steps">
-        <div class="step done">1. Escrow Locked</div>
-        <div class="step ${d2?"done":""}">2. Video Linked</div>
-        <div class="step ${d3?"done":""}">3. Payout Claim</div>
-        <div class="step ${d4?"done":""}">4. Paid</div>
-      </div>`;
-    };
+    const badge = s => s === "100% Settled" ? `<span class="pill pill-done">100% Settled</span>`
+      : s === "30% Claimed" ? `<span class="pill pill-30">30% Claimed (URL Live)</span>`
+      : `<span class="pill pill-70">70% Locked</span>`;
 
     function trackOrder() {
-      const raw = trackInput.value.trim().toUpperCase();
-      if (!raw) return;
-      const item = loadOrders().find(o => o.id.toUpperCase() === raw);
-      trackResult.innerHTML = item
-        ? `<div style="font-weight:800;">${item.id} — ${item.brand}</div>
-           <div style="font-size:13px;color:var(--muted);">${item.pkg} • TXID: ${item.txid}</div>
-           ${item.videoUrl ? `<div style="font-size:12px;margin-top:4px;">YouTube: <a href="${item.videoUrl}" target="_blank" style="color:var(--sky);">${item.videoUrl}</a></div>` : ""}
-           ${badge(item.status)}${steps(item.status)}`
-        : `<div style="font-size:13px;color:var(--muted);">No record for <strong>${raw}</strong> in this browser.</div>`;
+      const raw = trackInput.value.trim().toUpperCase(); if (!raw) return;
+      const o = loadOrders().find(x => x.id.toUpperCase() === raw);
+      if (!o) { trackResult.innerHTML = `<div style="font-size:13px;color:var(--muted);">No record for <strong>${raw}</strong> in this browser.</div>`; return; }
+      const d2 = o.status === "30% Claimed" || o.status === "100% Settled";
+      const d4 = o.status === "100% Settled";
+      trackResult.innerHTML = `
+        <div style="font-weight:800;">${o.id} — ${o.brand}</div>
+        <div style="font-size:13px;color:var(--muted);">${o.pkgLabel} • 70%: $${o.p70} • 30%: $${o.p30}</div>
+        ${o.videoUrl ? `<div style="font-size:12px;margin-top:4px;">YouTube: <a href="${o.videoUrl}" target="_blank" style="color:var(--sky);">${o.videoUrl}</a></div>` : ""}
+        ${badge(o.status)}
+        <div class="steps">
+          <div class="step done">1. 70% Paid</div>
+          <div class="step ${d2?"done":""}">2. URL Added</div>
+          <div class="step ${d2?"done":""}">3. 30% Claimed</div>
+          <div class="step ${d4?"done":""}">4. Settled</div>
+        </div>`;
     }
 
     function renderAdmin() {
-      const ok = isAdmin();
-      secretBox.style.display = ok ? "block" : "none";
-      if (!ok) return;
+      const ok = isAdmin(); secretBox.style.display = ok ? "block" : "none"; if (!ok) return;
       const list = loadOrders();
       adminList.innerHTML = list.length ? list.slice().reverse().map(o => `
         <div class="admin-item">
           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${o.id} — ${o.brand}</strong>${badge(o.status)}</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:6px;">${o.pkg} • TXID: ${o.txid}${o.videoUrl ? `<br/>Video: ${o.videoUrl}` : ""}${o.payoutWallet ? `<br/>Payout: ${o.payoutWallet}` : ""}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">70%: $${o.p70} • 30%: $${o.p30} • TXID: ${o.txid}${o.videoUrl ? `<br/>URL: ${o.videoUrl}` : ""}</div>
           <div class="admin-btns">
-            <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${o.id}','Paid / Successful')">Mark Paid</button>
-            <button type="button" class="btn btn-sm" onclick="setStatus('${o.id}','Payout Requested')">Reviewing</button>
-            <button type="button" class="btn btn-sm" onclick="setStatus('${o.id}','Declined')">Decline</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${o.id}','100% Settled')">Mark 100% Settled</button>
+            <button type="button" class="btn btn-sm" onclick="setStatus('${o.id}','30% Claimed')">30% Claimed</button>
           </div>
         </div>
       `).join("") : `<div style="font-size:13px;color:var(--muted);">No orders yet.</div>`;
@@ -423,26 +417,23 @@
 
     orderForm.addEventListener("submit", e => {
       e.preventDefault();
-      const list = loadOrders();
-      const token = nextToken(list);
+      const { total, p70, p30 } = updateSplitCalc();
+      const pkgLabel = packageSelect.selectedOptions[0].dataset.label;
+      const list = loadOrders(); const token = nextToken(list);
       const order = {
-        id: token,
-        brand: brandName.value.trim(),
-        email: businessEmail.value.trim(),
-        pkg: packageSelect.value,
-        method: paymentMethod.value,
-        txid: txidInput.value.trim(),
-        notes: notesInput.value.trim(),
-        status: "Escrow Locked"
+        id: token, brand: brandName.value.trim(), email: businessEmail.value.trim(),
+        pkgLabel, total, p70, p30, method: paymentMethod.value,
+        txid: txidInput.value.trim(), notes: notesInput.value.trim(), status: "70% Locked"
       };
       list.push(order); saveOrders(list);
+      payoutOrderId.value = token;
 
-      const waText = ["🔒 *New Escrow Order*", `Token: *${token}*`, `Brand: ${order.brand}`, `Package: ${order.pkg}`, `TXID: ${order.txid}`, order.notes ? `Notes: ${order.notes}` : ""].filter(Boolean).join("\n");
+      const waText = ["🔒 *70/30 Escrow Order*", `Token: *${token}*`, `Brand: ${order.brand}`, `Package: ${pkgLabel} ($${total})`, `70% Paid TXID: ${order.txid}`, `30% Due on URL: $${p30}`].join("\n");
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-      postFormspree({ Type: "Escrow Order", Order_ID: token, Brand: order.brand, Email: order.email, Package: order.pkg, TXID: order.txid, Notes: order.notes, WhatsApp: waUrl });
-      showReceipt(token, `Status: Escrow Locked • ${order.pkg}`, waUrl);
+      postFormspree({ Type: "70% Order Lock", Order_ID: token, Brand: order.brand, Email: order.email, Total: total, Paid_70: p70, Due_30: p30, TXID: order.txid, WhatsApp: waUrl });
+      showReceipt(token, `70% ($${p70}) locked • 30% ($${p30}) due on YouTube URL`, waUrl);
       window.open(waUrl, "_blank", "noopener,noreferrer");
-      orderForm.reset();
+      orderForm.reset(); updateSplitCalc();
     });
 
     payoutForm.addEventListener("submit", e => {
@@ -450,50 +441,24 @@
       const id = payoutOrderId.value.trim().toUpperCase();
       const url = ytVideoUrl.value.trim();
       const wallet = payoutWallet.value.trim();
-      if (!extractYouTubeId(url)) { alert("Please enter a valid YouTube video URL."); return; }
+      if (!extractYouTubeId(url)) { alert("Please paste a valid YouTube video URL."); return; }
 
       const list = loadOrders();
       let item = list.find(o => o.id.toUpperCase() === id);
-      if (!item) {
-        item = { id, brand: "External Claim", email: "-", pkg: "Escrow Release", method: "Payout Claim", txid: "-", status: "Payout Requested" };
-        list.push(item);
-      } else {
-        item.status = "Payout Requested";
-      }
+      if (!item) { item = { id, brand: "External Claim", pkgLabel: "Milestone", total: 0, p70: 0, p30: 0, txid: "-", status: "30% Claimed" }; list.push(item); }
+      else item.status = "30% Claimed";
       item.videoUrl = url; item.payoutWallet = wallet;
       saveOrders(list);
 
-      const waText = ["💸 *YouTube Payout Claim*", `Token: *${id}*`, `YouTube: ${url}`, `Payout To: ${wallet}`].join("\n");
+      const waText = ["🎬 *30% Payout Claim (URL Live)*", `Token: *${id}*`, `YouTube: ${url}`, `30% Amount: $${item.p30 || "Due"}`, `Wallet: ${wallet}`].join("\n");
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-      postFormspree({ Type: "Payout Claim", Order_ID: id, YouTube_URL: url, Payout_Wallet: wallet, WhatsApp: waUrl });
-      showReceipt(id, `Payout claim sent for ${url}`, waUrl);
+      postFormspree({ Type: "30% Payout Claim", Order_ID: id, YouTube_URL: url, Payout_Wallet: wallet, WhatsApp: waUrl });
+      showReceipt(id, `30% payout claim sent for ${url}`, waUrl);
       window.open(waUrl, "_blank", "noopener,noreferrer");
       payoutForm.reset();
     });
 
-    function drawQr(id, seed) {
-      const c = document.getElementById(id); if (!c) return;
-      const ctx = c.getContext("2d"), cells = 21, cell = Math.floor(c.width / cells), off = Math.floor((c.width - cells * cell) / 2);
-      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = "#0b1220";
-      let h = 2166136261;
-      for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
-      const finder = (r, col) => (r < 7 && col < 7) || (r < 7 && col >= cells - 7) || (r >= cells - 7 && col < 7);
-      [[0,0],[0,cells-7],[cells-7,0]].forEach(([sr,sc]) => {
-        for (let r=0;r<7;r++) for (let col=0;col<7;col++)
-          if (r===0||r===6||col===0||col===6||(r>=2&&r<=4&&col>=2&&col<=4)) ctx.fillRect(off+(sc+col)*cell, off+(sr+r)*cell, cell, cell);
-      });
-      for (let r=0;r<cells;r++) for (let col=0;col<cells;col++) {
-        if (finder(r,col)) continue;
-        h ^= r*131 + col*17 + (h>>>13); h = Math.imul(h, 1597334677);
-        if ((h>>>0)%2===0) ctx.fillRect(off+col*cell, off+r*cell, cell, cell);
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      drawQr("qrTrc20", "TDgg7uHWHMfGWTELups891X7HQSDy99VL1");
-      drawQr("qrBinance", "1191555183");
-      renderAdmin();
-    });
+    document.addEventListener("DOMContentLoaded", () => { updateSplitCalc(); renderAdmin(); });
   </script>
 </body>
 </html>
