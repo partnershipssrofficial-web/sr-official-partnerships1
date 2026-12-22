@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR Official Partnerships — Creator Media Kit & Order Portal</title>
+  <title>SR Official Partnerships — Creator Hub & Escrow Payout Portal</title>
   <style>
     :root {
       --bg: #050811;
-      --surface: rgba(13, 20, 36, 0.78);
-      --surface-solid: #0d1424;
+      --surface: rgba(13, 20, 36, 0.82);
       --surface-2: #131e36;
       --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(52, 211, 153, 0.35);
+      --border-strong: rgba(52, 211, 153, 0.38);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #10b981;
       --accent-2: #34d399;
+      --sky: #38bdf8;
       --gold: #fbbf24;
       --danger: #f87171;
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
@@ -23,142 +23,111 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(900px 500px at 15% -5%, rgba(16, 185, 129, 0.18), transparent 60%),
-        radial-gradient(750px 450px at 90% 5%, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(900px 500px at 12% -5%, rgba(16, 185, 129, 0.18), transparent 60%),
+        radial-gradient(750px 450px at 90% 5%, rgba(56, 189, 248, 0.14), transparent 55%),
         var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      color: var(--text); line-height: 1.6; min-height: 100vh;
     }
 
-    .wrap { max-width: 920px; margin: 0 auto; padding: 18px 16px 72px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 16px 76px; }
 
-    /* Navbar */
     .nav {
       position: sticky; top: 12px; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding: 12px 16px; border-radius: 18px;
-      background: rgba(10, 16, 30, 0.82); backdrop-filter: blur(16px);
+      background: rgba(10, 16, 30, 0.86); backdrop-filter: blur(16px);
       border: 1px solid var(--border); box-shadow: var(--shadow);
     }
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
-      background: linear-gradient(135deg, #10b981, #059669 55%, #0ea5e9);
-      display: grid; place-items: center; font-weight: 900; font-size: 16px; color: #04110c;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+      width: 44px; height: 44px; border-radius: 13px;
+      background: linear-gradient(135deg, #34d399, #10b981 55%, #0ea5e9);
+      display: grid; place-items: center; font-weight: 900; color: #04110c;
     }
-    .brand-name { font-weight: 800; font-size: 15px; letter-spacing: -0.2px; }
-    .brand-tag { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .btn {
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
       padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+      transition: 0.15s ease;
     }
-    .btn:hover { transform: translateY(-1px); border-color: rgba(148, 163, 184, 0.35); }
-    .btn-primary {
-      background: linear-gradient(135deg, #34d399, #10b981);
-      border-color: transparent; color: #03150e;
-    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(148, 163, 184, 0.36); }
+    .btn-primary { background: linear-gradient(135deg, #34d399, #10b981); border-color: transparent; color: #03150e; }
     .btn-wa { background: #16a34a; border-color: #16a34a; color: #fff; }
     .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
-    .full { width: 100%; padding: 13px 16px; font-size: 14px; }
+    .full { width: 100%; padding: 13px 16px; justify-content: center; }
 
-    /* Hero */
     .hero {
       margin-top: 18px; padding: 28px 24px; border-radius: 24px;
-      background: linear-gradient(145deg, rgba(19, 30, 54, 0.9), rgba(10, 16, 30, 0.92));
+      background: linear-gradient(145deg, rgba(19, 30, 54, 0.92), rgba(10, 16, 30, 0.94));
       border: 1px solid var(--border-strong); box-shadow: var(--shadow);
     }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      color: var(--accent-2); background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.25);
-      margin-bottom: 12px;
+      display: inline-flex; gap: 8px; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; color: var(--accent-2);
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.25); margin-bottom: 12px;
     }
     .hero h1 { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; letter-spacing: -0.6px; margin-bottom: 10px; }
-    .hero p { color: var(--muted); font-size: 14px; max-width: 640px; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
-    @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-    .stat {
-      background: rgba(5, 8, 17, 0.65); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px;
-    }
-    .stat-v { font-size: 20px; font-weight: 900; color: var(--text); }
-    .stat-k { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .hero p { color: var(--muted); font-size: 14px; max-width: 680px; }
 
-    /* Cards & Layout */
-    .grid-main { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin-top: 18px; }
-    @media (max-width: 820px) { .grid-main { grid-template-columns: 1fr; } }
+    .yt-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+    @media (max-width: 720px) { .yt-strip { grid-template-columns: 1fr; } }
+    .yt-card {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 13px 15px; border-radius: 16px; text-decoration: none; color: var(--text);
+      background: rgba(5, 8, 17, 0.72); border: 1px solid var(--border); transition: 0.15s ease;
+    }
+    .yt-card:hover { border-color: var(--sky); transform: translateY(-2px); }
+    .yt-name { font-weight: 800; font-size: 14px; }
+    .yt-meta { font-size: 12px; color: var(--muted); }
 
     .card {
       background: var(--surface); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 22px;
-      padding: 20px; margin-top: 16px; box-shadow: var(--shadow);
+      border: 1px solid var(--border); border-radius: 22px; padding: 20px; margin-top: 16px; box-shadow: var(--shadow);
     }
-    .grid-main .card { margin-top: 0; }
-    .title { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
-    .desc { font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
-
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; margin-top: 16px; }
+    @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 .card { margin-top: 0; }
     .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (max-width: 580px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .title { font-size: 18px; font-weight: 800; }
+    .desc { font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
     .field { margin-bottom: 12px; }
 
     input, select, textarea {
-      width: 100%; background: rgba(5, 8, 17, 0.85); border: 1px solid var(--border);
+      width: 100%; background: rgba(5, 8, 17, 0.86); border: 1px solid var(--border);
       color: var(--text); border-radius: 13px; padding: 12px 14px; font-size: 14px; outline: none; font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14); }
-    textarea { min-height: 92px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent-2); }
+    textarea { min-height: 84px; resize: vertical; }
 
-    .check { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .check input { width: auto; }
-
-    /* Rate Cards */
-    .rate-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (max-width: 640px) { .rate-grid { grid-template-columns: 1fr; } }
-    .rate-item {
-      background: rgba(19, 30, 54, 0.72); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; cursor: pointer; transition: 0.16s ease;
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab {
+      padding: 8px 13px; border-radius: 11px; border: 1px solid var(--border);
+      background: rgba(5, 8, 17, 0.65); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .rate-item:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-    .rate-item.active { border-color: var(--accent-2); background: rgba(16, 185, 129, 0.1); }
-    .rate-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .badge { font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(251, 191, 36, 0.14); color: var(--gold); }
-    .rate-name { font-weight: 700; font-size: 14px; margin-top: 6px; }
-    .rate-price { font-weight: 900; font-size: 15px; color: var(--accent-2); margin-top: 4px; }
+    .tab.active { background: rgba(16, 185, 129, 0.16); border-color: var(--border-strong); color: var(--accent-2); }
 
-    /* Payment Box */
-    .pay-card { background: rgba(19, 30, 54, 0.72); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .pay-card:last-child { margin-bottom: 0; }
-    .pay-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .pay-title { font-size: 13px; font-weight: 800; color: var(--gold); }
-    .pay-body { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .qr { width: 84px; height: 84px; background: #fff; border-radius: 12px; padding: 5px; flex-shrink: 0; }
-    .addr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; flex: 1; min-width: 150px; }
-
-    /* Result & Tracker */
-    .receipt {
-      display: none; margin-top: 14px; padding: 16px; border-radius: 16px;
-      background: rgba(6, 28, 24, 0.85); border: 1px solid var(--border-strong);
+    .receipt, .status-box {
+      display: none; margin-top: 14px; padding: 15px; border-radius: 16px;
+      background: rgba(6, 28, 24, 0.82); border: 1px solid var(--border-strong);
     }
+    .status-box { display: block; background: rgba(19, 30, 54, 0.72); border-color: var(--border); }
     .token-box {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      margin: 10px 0; padding: 11px 14px; border-radius: 12px;
-      background: rgba(3, 12, 10, 0.8); border: 1px dashed rgba(52, 211, 153, 0.45);
+      margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: rgba(3, 12, 10, 0.8); border: 1px dashed rgba(52, 211, 153, 0.45);
     }
     .token { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 900; color: var(--accent-2); }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-    .status-box { margin-top: 14px; padding: 15px; border-radius: 16px; background: rgba(19, 30, 54, 0.72); border: 1px solid var(--border); }
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-top: 8px; }
     .pill-pending { background: rgba(251, 191, 36, 0.16); color: var(--gold); }
+    .pill-claim { background: rgba(56, 189, 248, 0.16); color: var(--sky); }
     .pill-success { background: rgba(16, 185, 129, 0.16); color: var(--accent-2); }
     .pill-declined { background: rgba(248, 113, 113, 0.16); color: var(--danger); }
 
@@ -166,12 +135,13 @@
     .step { font-size: 11px; text-align: center; padding: 8px 6px; border-radius: 10px; background: #070c18; border: 1px solid var(--border); color: var(--muted); }
     .step.done { border-color: var(--border-strong); color: var(--accent-2); background: rgba(16, 185, 129, 0.1); font-weight: 800; }
 
-    .counters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .counter { background: rgba(19, 30, 54, 0.72); border: 1px solid var(--border); border-radius: 16px; padding: 14px; text-align: center; }
-    .counter-n { font-size: 22px; font-weight: 900; }
-    .counter-l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .pay-card { background: rgba(19, 30, 54, 0.72); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .pay-card:last-child { margin-bottom: 0; }
+    .pay-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .pay-body { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .qr { width: 80px; height: 80px; background: #fff; border-radius: 12px; padding: 5px; }
+    .addr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; flex: 1; }
 
-    /* Admin */
     #secretBox { display: none; border-color: var(--border-strong); }
     .admin-item { background: rgba(19, 30, 54, 0.72); border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 10px; }
     .admin-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
@@ -186,12 +156,6 @@
       padding: 10px 18px; border-radius: 999px; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
     .toast.show { opacity: 1; }
-
-    @media print {
-      .nav, .hero, #order-form, #secretBox, .footer, .toast, .actions { display: none !important; }
-      body { background: #fff; color: #000; }
-      .card, .receipt, .status-box { background: #fff; color: #000; border: 1px solid #cbd5e1; box-shadow: none; }
-    }
   </style>
 </head>
 <body>
@@ -200,193 +164,131 @@
       <div class="brand">
         <div class="logo">SR</div>
         <div>
-          <div class="brand-name">SR Official Partnerships</div>
-          <div class="brand-tag">@aftab_ssc • Verified Creator Sponsorship Desk</div>
+          <div style="font-weight:800;font-size:15px;">SR Official Partnerships</div>
+          <div style="font-size:12px;color:var(--muted);">Creator Hub • Escrow &amp; Payout Desk</div>
         </div>
       </div>
-      <a href="#order-form" class="btn btn-primary btn-sm">Book Integration</a>
+      <div class="nav-links">
+        <a href="#channels" class="btn btn-sm">YouTube Links</a>
+        <a href="#portal" class="btn btn-primary btn-sm">Order &amp; Payout</a>
+      </div>
     </header>
 
-    <section class="hero">
-      <div class="eyebrow">● Direct Booking • 100% Upfront Escrow-Free</div>
-      <h1>Sponsor high-retention Shorts &amp; Long-form integrations.</h1>
-      <p>Select a package, pay via TRC20 or Binance Pay, and submit your TXID. Every order dispatches to Email (Formspree) and prepares an instant WhatsApp brief with Token tracking.</p>
-      <div class="stats">
-        <div class="stat"><div class="stat-v">527K+</div><div class="stat-k">Subscribers</div></div>
-        <div class="stat"><div class="stat-v">9M+</div><div class="stat-k">Monthly Views</div></div>
-        <div class="stat"><div class="stat-v">24–72h</div><div class="stat-k">Turnaround</div></div>
-        <div class="stat"><div class="stat-v">100%</div><div class="stat-k">Upfront Lock</div></div>
+    <section id="channels" class="hero">
+      <div class="eyebrow">● Verified YouTube Channels • Milestone Escrow Ready</div>
+      <h1>Direct sponsorships, YouTube links &amp; payout verification.</h1>
+      <p>Clients lock funds in escrow or submit TXID; once the YouTube video goes live, attach the video URL to dispatch a payout claim to Email (Formspree) and WhatsApp.</p>
+      <div class="yt-strip">
+        <a class="yt-card" href="https://youtube.com/@aftab_ssc?si=MK5Qijb45CM8yOrt" target="_blank" rel="noopener noreferrer">
+          <div><div class="yt-name">iraq algeria أفتاب خان</div><div class="yt-meta">@aftab_ssc • Primary Hub</div></div>
+          <span class="btn btn-sm">Open ↗</span>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/results?search_query=Trading+Chart" target="_blank" rel="noopener noreferrer">
+          <div><div class="yt-name">Trading Chart</div><div class="yt-meta">Market &amp; Analysis</div></div>
+          <span class="btn btn-sm">Open ↗</span>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/results?search_query=ChartCraft+BD" target="_blank" rel="noopener noreferrer">
+          <div><div class="yt-name">ChartCraft BD</div><div class="yt-meta">Community Channel</div></div>
+          <span class="btn btn-sm">Open ↗</span>
+        </a>
       </div>
     </section>
 
     <section id="secretBox" class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
         <div>
-          <div class="title">Admin Order Vault</div>
-          <div class="desc" style="margin:0;">Manage live statuses &amp; export records.</div>
+          <div class="title">Admin Payout &amp; Order Vault</div>
+          <div class="desc" style="margin:0;">Verify YouTube links and update release status.</div>
         </div>
         <div style="display:flex;gap:8px;">
-          <button type="button" class="btn btn-sm" onclick="exportOrdersJson()">Export JSON</button>
-          <button type="button" class="btn btn-sm" onclick="lockSecretBox()">Lock</button>
+          <button type="button" class="btn btn-sm" onclick="exportJson()">Export JSON</button>
+          <button type="button" class="btn btn-sm" onclick="lockAdmin()">Lock</button>
         </div>
       </div>
-      <div class="field"><input type="text" id="adminSearch" placeholder="Search ORD token, brand, email, TXID..." oninput="renderAll()" /></div>
-      <div id="secretOrdersList"></div>
+      <div id="adminList"></div>
     </section>
 
-    <div class="grid-main">
-      <section id="order-form" class="card">
-        <div class="title">Submit Sponsorship Order</div>
-        <div class="desc">Instant Token + Formspree Email + WhatsApp handoff.</div>
+    <div id="portal" class="grid-2">
+      <section class="card">
+        <div class="tabs">
+          <button type="button" class="tab active" id="tabOrder" onclick="switchTab('order')">1. New Escrow Order</button>
+          <button type="button" class="tab" id="tabPayout" onclick="switchTab('payout')">2. YouTube Link &amp; Payout Claim</button>
+        </div>
 
-        <form id="sponsorshipForm">
+        <form id="orderForm">
           <div class="row-2">
-            <div class="field"><input type="text" id="brandName" placeholder="Brand / Company Name" required /></div>
+            <div class="field"><input type="text" id="brandName" placeholder="Brand / Client Name" required /></div>
             <div class="field"><input type="email" id="businessEmail" placeholder="Business Email" required /></div>
           </div>
-
           <div class="row-2">
             <div class="field">
               <select id="packageSelect">
                 <option value="Single Short Video ($600 – $700)">Single Short Video ($600 – $700)</option>
                 <option value="3x Shorts Pack ($1,700 – $1,950)">3x Shorts Pack ($1,700 – $1,950)</option>
                 <option value="10x Shorts Pack ($5,200 – $6,000)">10x Shorts Pack ($5,200 – $6,000)</option>
-                <option value="20x Shorts Pack ($9,600 – $11,200)">20x Shorts Pack ($9,600 – $11,200)</option>
                 <option value="Single Long Video 4–8 Min ($1,200 – $1,600)">Single Long Video 4–8 Min ($1,200 – $1,600)</option>
-                <option value="3x Long Videos 4–8 Min ($3,300 – $4,300)">3x Long Videos 4–8 Min ($3,300 – $4,300)</option>
                 <option value="Single Long Video 8–20 Min ($2,000 – $3,000)">Single Long Video 8–20 Min ($2,000 – $3,000)</option>
-                <option value="3x Long Videos 8–20 Min ($5,500 – $8,100)">3x Long Videos 8–20 Min ($5,500 – $8,100)</option>
                 <option value="Monthly Retainer Contract (Custom)">Monthly Retainer Contract (Custom)</option>
               </select>
             </div>
             <div class="field">
               <select id="paymentMethod">
-                <option value="USDT — Tron (TRC20)">USDT — Tron (TRC20)</option>
-                <option value="Binance Pay ID">Binance Pay ID</option>
+                <option value="Escrow — USDT (TRC20)">Escrow — USDT (TRC20)</option>
+                <option value="Escrow — Binance Pay ID">Escrow — Binance Pay ID</option>
               </select>
             </div>
           </div>
-
-          <div class="field"><input type="text" id="txidInput" placeholder="Payment TXID / Reference Hash" required /></div>
-          <div class="field"><textarea id="notesInput" placeholder="Campaign URL, promo code, launch window & talking points..."></textarea></div>
-
-          <label class="check">
-            <input type="checkbox" id="autoOpenWa" checked />
-            <span>Open WhatsApp automatically after submitting (also keeps manual button below)</span>
-          </label>
-
-          <button type="submit" class="btn btn-primary full">Submit Order (Email + WhatsApp)</button>
+          <div class="field"><input type="text" id="txidInput" placeholder="Escrow Deposit TXID / Reference" required /></div>
+          <div class="field"><textarea id="notesInput" placeholder="Campaign brief, target publish date & payout wallet note..."></textarea></div>
+          <button type="submit" class="btn btn-primary full">Lock Escrow Order (Email + WhatsApp)</button>
         </form>
 
-        <div id="tokenResultBox" class="receipt">
-          <div style="font-size:13px;color:var(--accent-2);font-weight:700;">Order Logged &amp; Token Ready</div>
+        <form id="payoutForm" style="display:none;">
+          <div class="field"><input type="text" id="payoutOrderId" placeholder="Order Token (e.g. ORD-1001)" required /></div>
+          <div class="field"><input type="url" id="ytVideoUrl" placeholder="Published YouTube Video URL (https://youtu.be/... or youtube.com/watch?v=...)" required /></div>
+          <div class="field"><input type="text" id="payoutWallet" placeholder="Payout Destination (TRC20 Address or Binance Pay ID)" required /></div>
+          <button type="submit" class="btn btn-primary full">Verify YouTube URL &amp; Request Payout</button>
+        </form>
+
+        <div id="receiptBox" class="receipt">
+          <div style="font-size:13px;color:var(--accent-2);font-weight:800;">Dispatched to Email &amp; Ready for WhatsApp</div>
           <div class="token-box">
-            <span id="generatedTokenText" class="token">ORD-1001</span>
-            <button type="button" class="btn btn-sm btn-primary" onclick="copyGeneratedToken()">Copy Token</button>
+            <span id="receiptToken" class="token">ORD-1001</span>
+            <button type="button" class="btn btn-sm btn-primary" onclick="copyText(receiptToken.textContent, 'Token copied')">Copy</button>
           </div>
-          <div style="font-size:13px;">Status: <span id="generatedStatusText" style="color:var(--gold);font-weight:700;">Pending (Processing)</span></div>
+          <div id="receiptMeta" style="font-size:13px;color:var(--muted);"></div>
           <div class="actions">
-            <a id="waDirectBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">Send on WhatsApp</a>
-            <button type="button" class="btn btn-sm" onclick="copyShareLink()">Copy Track Link</button>
-            <button type="button" class="btn btn-sm" onclick="window.print()">Print Receipt</button>
+            <a id="waActionBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">Send on WhatsApp</a>
           </div>
         </div>
       </section>
 
       <aside class="card">
-        <div class="title">Payment Channels</div>
-        <div class="desc">Copy address or scan before submitting TXID.</div>
-
+        <div class="title">Escrow Deposit Channels</div>
+        <div class="desc">Copy details before submitting deposit TXID.</div>
         <div class="pay-card">
-          <div class="pay-head">
-            <span class="pay-title">USDT • TRC20</span>
-            <button type="button" class="btn btn-sm" onclick="copyText('TDgg7uHWHMfGWTELups891X7HQSDy99VL1', 'TRC20 copied')">Copy</button>
-          </div>
-          <div class="pay-body">
-            <canvas id="qrTrc20" class="qr" width="84" height="84"></canvas>
-            <div class="addr">TDgg7uHWHMfGWTELups891X7HQSDy99VL1</div>
-          </div>
+          <div class="pay-head"><span style="font-weight:800;color:var(--gold);font-size:13px;">USDT • TRC20</span><button type="button" class="btn btn-sm" onclick="copyText('TDgg7uHWHMfGWTELups891X7HQSDy99VL1', 'TRC20 copied')">Copy</button></div>
+          <div class="pay-body"><canvas id="qrTrc20" class="qr" width="80" height="80"></canvas><div class="addr">TDgg7uHWHMfGWTELups891X7HQSDy99VL1</div></div>
         </div>
-
         <div class="pay-card">
-          <div class="pay-head">
-            <span class="pay-title">Binance Pay ID</span>
-            <button type="button" class="btn btn-sm" onclick="copyText('1191555183', 'Binance Pay ID copied')">Copy</button>
-          </div>
-          <div class="pay-body">
-            <canvas id="qrBinance" class="qr" width="84" height="84"></canvas>
-            <div class="addr"><strong style="font-size:15px;">1191555183</strong><br /><span style="font-family:sans-serif;color:var(--muted);">Instant internal settlement</span></div>
-          </div>
+          <div class="pay-head"><span style="font-weight:800;color:var(--gold);font-size:13px;">Binance Pay ID</span><button type="button" class="btn btn-sm" onclick="copyText('1191555183', 'Binance ID copied')">Copy</button></div>
+          <div class="pay-body"><canvas id="qrBinance" class="qr" width="80" height="80"></canvas><div class="addr"><strong style="font-size:15px;">1191555183</strong></div></div>
         </div>
       </aside>
     </div>
 
     <section class="card">
-      <div class="title">Interactive Rate Card</div>
-      <div class="desc">Click any tier to pre-fill the order form.</div>
-      <div class="rate-grid">
-        <div class="rate-item" data-pkg="Single Short Video ($600 – $700)" onclick="selectPackage(this)">
-          <div class="rate-top"><span class="badge">Shorts</span><span style="font-size:12px;color:var(--muted);">1x</span></div>
-          <div class="rate-name">Single Short Video</div>
-          <div class="rate-price">$600 – $700</div>
-        </div>
-        <div class="rate-item" data-pkg="3x Shorts Pack ($1,700 – $1,950)" onclick="selectPackage(this)">
-          <div class="rate-top"><span class="badge">Popular</span><span style="font-size:12px;color:var(--muted);">3x</span></div>
-          <div class="rate-name">3x Shorts Pack</div>
-          <div class="rate-price">$1,700 – $1,950</div>
-        </div>
-        <div class="rate-item" data-pkg="10x Shorts Pack ($5,200 – $6,000)" onclick="selectPackage(this)">
-          <div class="rate-top"><span class="badge">Scale</span><span style="font-size:12px;color:var(--muted);">10x</span></div>
-          <div class="rate-name">10x Shorts Pack</div>
-          <div class="rate-price">$5,200 – $6,000</div>
-        </div>
-        <div class="rate-item" data-pkg="20x Shorts Pack ($9,600 – $11,200)" onclick="selectPackage(this)">
-          <div class="rate-top"><span class="badge">Max Value</span><span style="font-size:12px;color:var(--muted);">20x</span></div>
-          <div class="rate-name">20x Shorts Pack</div>
-          <div class="rate-price">$9,600 – $11,200</div>
-        </div>
-        <div class="rate-item" data-pkg="Single Long Video 4–8 Min ($1,200 – $1,600)" onclick="selectPackage(this)">
-          <div class="rate-top"><span class="badge">Long-Form</span><span style="font-size:12px;color:var(--muted);">4–8m</span></div>
-          <div class="rate-name">Single Long Video</div>
-          <div class="rate-price">$1,200 – $1,600</div>
-        </div>
-        <div class="rate-item" data-pkg="3x Long Videos 4–8 Min ($3,300 – $4,300)" onclick="selectPackage(this)">
-          <div class="rate-top"><span class="badge">Bundle</span><span style="font-size:12px;color:var(--muted);">3x 4–8m</span></div>
-          <div class="rate-name">3x Long Pack</div>
-          <div class="rate-price">$3,300 – $4,300</div>
-        </div>
-        <div class="rate-item" data-pkg="Single Long Video 8–20 Min ($2,000 – $3,000)" onclick="selectPackage(this)">
-          <div class="rate-top"><span class="badge">Deep Dive</span><span style="font-size:12px;color:var(--muted);">8–20m</span></div>
-          <div class="rate-name">Dedicated Integration</div>
-          <div class="rate-price">$2,000 – $3,000</div>
-        </div>
-        <div class="rate-item" data-pkg="3x Long Videos 8–20 Min ($5,500 – $8,100)" onclick="selectPackage(this)">
-          <div class="rate-top"><span class="badge">Enterprise</span><span style="font-size:12px;color:var(--muted);">3x 8–20m</span></div>
-          <div class="rate-name">3x Dedicated Pack</div>
-          <div class="rate-price">$5,500 – $8,100</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="title">Live Order Tracker</div>
-      <div class="desc">Check status using your generated token (e.g. <strong>ORD-1001</strong>).</div>
+      <div class="title">Live Order &amp; Payout Tracker</div>
+      <div class="desc">Track escrow lock, YouTube video submission, and payout release status.</div>
       <div class="row-2">
         <div class="field" style="margin:0;"><input type="text" id="trackInput" placeholder="Enter ORD-1001" /></div>
         <button type="button" class="btn btn-primary full" onclick="trackOrder()">Check Status</button>
       </div>
-      <div id="trackResult" class="status-box">
-        <div style="font-size:13px;color:var(--muted);">Enter an Order ID to inspect progress steps.</div>
-      </div>
-      <div class="counters">
-        <div class="counter"><div id="countTotal" class="counter-n">0</div><div class="counter-l">Total Orders</div></div>
-        <div class="counter"><div id="countProcessing" class="counter-n" style="color:var(--gold);">0</div><div class="counter-l">Processing</div></div>
-        <div class="counter"><div id="countSuccessful" class="counter-n" style="color:var(--accent-2);">0</div><div class="counter-l">Successful</div></div>
-      </div>
+      <div id="trackResult" class="status-box"><div style="font-size:13px;color:var(--muted);">Search an Order Token above.</div></div>
     </section>
 
     <footer class="footer">
-      <div class="secret-tap" onclick="openSecretAccess()">© 2026 SR Official Partnerships • Creator Media Portal</div>
+      <div class="secret-tap" onclick="openAdmin()">© 2026 SR Official Partnerships • Escrow &amp; Creator Hub</div>
       <div class="footer-links">
         <a href="https://wa.me/601174859137" target="_blank" rel="noopener noreferrer" class="btn btn-sm">WhatsApp: +601174859137</a>
         <a href="mailto:partnerships.srofficial@gmail.com" class="btn btn-sm">partnerships.srofficial@gmail.com</a>
@@ -397,187 +299,200 @@
   <div id="toast" class="toast">Copied!</div>
 
   <script>
-    const STORAGE_KEY = "sr_orders_tracker_v3";
+    const STORAGE_KEY = "sr_escrow_portal_v1";
     const FORMSPREE_URL = "https://formspree.io/f/xljnbbja";
     const WHATSAPP_NUMBER = "601174859137";
-    const SECRET_PIN_LATIN = "159020";
-    const SECRET_PIN_BANGLA = "১৫৯০২০";
-    let lastGeneratedToken = "";
+    const PIN_LATIN = "159020";
+    const PIN_BANGLA = "১৫৯০২০";
 
-    const normalizePin = v => String(v || "").trim().replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
     const showToast = msg => {
       const t = document.getElementById("toast");
       t.textContent = msg; t.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
     };
-    const copyText = (text, label = "Copied") => {
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
-      else fallbackCopy(text, label);
+    const copyText = (text, label) => {
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showToast(label));
+      else showToast(text);
     };
-    const fallbackCopy = (text, label) => {
-      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); document.body.removeChild(ta); showToast(label);
-    };
+    const normalizePin = v => String(v || "").trim().replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
 
-    function selectPackage(el) {
-      const pkg = el.dataset.pkg;
-      document.getElementById("packageSelect").value = pkg;
-      document.querySelectorAll(".rate-item").forEach(i => i.classList.toggle("active", i === el));
-      showToast("Selected: " + pkg.split(" (")[0]);
-      document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
+    function switchTab(mode) {
+      const isOrder = mode === "order";
+      tabOrder.classList.toggle("active", isOrder);
+      tabPayout.classList.toggle("active", !isOrder);
+      orderForm.style.display = isOrder ? "block" : "none";
+      payoutForm.style.display = isOrder ? "none" : "block";
     }
 
-    function drawQrPattern(canvasId, seedText) {
-      const c = document.getElementById(canvasId); if (!c) return;
-      const ctx = c.getContext("2d"), size = c.width, cells = 21, cell = Math.floor(size / cells), off = Math.floor((size - cells * cell) / 2);
-      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size); ctx.fillStyle = "#0b1220";
+    function extractYouTubeId(url) {
+      const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : null;
+    }
+
+    const loadOrders = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
+    const saveOrders = list => { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderAdmin(); };
+    const nextToken = list => "ORD-" + (list.reduce((m, o) => Math.max(m, parseInt((o.id || "").match(/ORD-(\d+)/i)?.[1] || 0, 10)), 1000) + 1);
+    const isAdmin = () => sessionStorage.getItem("sr_admin_ok") === "1";
+
+    function openAdmin() {
+      const p = prompt("PIN:"); if (p === null) return;
+      if (normalizePin(p) === PIN_LATIN || p.trim() === PIN_BANGLA) {
+        sessionStorage.setItem("sr_admin_ok", "1"); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+    const lockAdmin = () => { sessionStorage.removeItem("sr_admin_ok"); renderAdmin(); };
+
+    function setStatus(id, status) {
+      if (!isAdmin()) return;
+      const list = loadOrders();
+      const item = list.find(o => o.id === id);
+      if (!item) return;
+      item.status = status;
+      saveOrders(list);
+      showToast(`${id} → ${status}`);
+      if (trackInput.value.trim().toUpperCase() === id) trackOrder();
+    }
+
+    function exportJson() {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(loadOrders(), null, 2)], { type: "application/json" }));
+      const a = document.createElement("a"); a.href = url; a.download = "sr-escrow-orders.json"; a.click(); URL.revokeObjectURL(url);
+    }
+
+    function postFormspree(payload) {
+      const fd = new FormData();
+      Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
+      return fetch(FORMSPREE_URL, { method: "POST", body: fd, headers: { Accept: "application/json" } }).catch(() => null);
+    }
+
+    function showReceipt(token, meta, waUrl) {
+      receiptToken.textContent = token;
+      receiptMeta.textContent = meta;
+      waActionBtn.href = waUrl;
+      receiptBox.style.display = "block";
+      trackInput.value = token;
+      trackOrder();
+    }
+
+    const badge = s => s === "Paid / Successful" ? `<span class="pill pill-success">Paid / Successful</span>`
+      : s === "Payout Requested" ? `<span class="pill pill-claim">Payout Requested</span>`
+      : s === "Declined" ? `<span class="pill pill-declined">Declined</span>`
+      : `<span class="pill pill-pending">Escrow Locked</span>`;
+
+    const steps = s => {
+      const d2 = s === "Payout Requested" || s === "Paid / Successful";
+      const d3 = d2;
+      const d4 = s === "Paid / Successful";
+      return `<div class="steps">
+        <div class="step done">1. Escrow Locked</div>
+        <div class="step ${d2?"done":""}">2. Video Linked</div>
+        <div class="step ${d3?"done":""}">3. Payout Claim</div>
+        <div class="step ${d4?"done":""}">4. Paid</div>
+      </div>`;
+    };
+
+    function trackOrder() {
+      const raw = trackInput.value.trim().toUpperCase();
+      if (!raw) return;
+      const item = loadOrders().find(o => o.id.toUpperCase() === raw);
+      trackResult.innerHTML = item
+        ? `<div style="font-weight:800;">${item.id} — ${item.brand}</div>
+           <div style="font-size:13px;color:var(--muted);">${item.pkg} • TXID: ${item.txid}</div>
+           ${item.videoUrl ? `<div style="font-size:12px;margin-top:4px;">YouTube: <a href="${item.videoUrl}" target="_blank" style="color:var(--sky);">${item.videoUrl}</a></div>` : ""}
+           ${badge(item.status)}${steps(item.status)}`
+        : `<div style="font-size:13px;color:var(--muted);">No record for <strong>${raw}</strong> in this browser.</div>`;
+    }
+
+    function renderAdmin() {
+      const ok = isAdmin();
+      secretBox.style.display = ok ? "block" : "none";
+      if (!ok) return;
+      const list = loadOrders();
+      adminList.innerHTML = list.length ? list.slice().reverse().map(o => `
+        <div class="admin-item">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${o.id} — ${o.brand}</strong>${badge(o.status)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">${o.pkg} • TXID: ${o.txid}${o.videoUrl ? `<br/>Video: ${o.videoUrl}` : ""}${o.payoutWallet ? `<br/>Payout: ${o.payoutWallet}` : ""}</div>
+          <div class="admin-btns">
+            <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${o.id}','Paid / Successful')">Mark Paid</button>
+            <button type="button" class="btn btn-sm" onclick="setStatus('${o.id}','Payout Requested')">Reviewing</button>
+            <button type="button" class="btn btn-sm" onclick="setStatus('${o.id}','Declined')">Decline</button>
+          </div>
+        </div>
+      `).join("") : `<div style="font-size:13px;color:var(--muted);">No orders yet.</div>`;
+    }
+
+    orderForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const list = loadOrders();
+      const token = nextToken(list);
+      const order = {
+        id: token,
+        brand: brandName.value.trim(),
+        email: businessEmail.value.trim(),
+        pkg: packageSelect.value,
+        method: paymentMethod.value,
+        txid: txidInput.value.trim(),
+        notes: notesInput.value.trim(),
+        status: "Escrow Locked"
+      };
+      list.push(order); saveOrders(list);
+
+      const waText = ["🔒 *New Escrow Order*", `Token: *${token}*`, `Brand: ${order.brand}`, `Package: ${order.pkg}`, `TXID: ${order.txid}`, order.notes ? `Notes: ${order.notes}` : ""].filter(Boolean).join("\n");
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+      postFormspree({ Type: "Escrow Order", Order_ID: token, Brand: order.brand, Email: order.email, Package: order.pkg, TXID: order.txid, Notes: order.notes, WhatsApp: waUrl });
+      showReceipt(token, `Status: Escrow Locked • ${order.pkg}`, waUrl);
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      orderForm.reset();
+    });
+
+    payoutForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const id = payoutOrderId.value.trim().toUpperCase();
+      const url = ytVideoUrl.value.trim();
+      const wallet = payoutWallet.value.trim();
+      if (!extractYouTubeId(url)) { alert("Please enter a valid YouTube video URL."); return; }
+
+      const list = loadOrders();
+      let item = list.find(o => o.id.toUpperCase() === id);
+      if (!item) {
+        item = { id, brand: "External Claim", email: "-", pkg: "Escrow Release", method: "Payout Claim", txid: "-", status: "Payout Requested" };
+        list.push(item);
+      } else {
+        item.status = "Payout Requested";
+      }
+      item.videoUrl = url; item.payoutWallet = wallet;
+      saveOrders(list);
+
+      const waText = ["💸 *YouTube Payout Claim*", `Token: *${id}*`, `YouTube: ${url}`, `Payout To: ${wallet}`].join("\n");
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+      postFormspree({ Type: "Payout Claim", Order_ID: id, YouTube_URL: url, Payout_Wallet: wallet, WhatsApp: waUrl });
+      showReceipt(id, `Payout claim sent for ${url}`, waUrl);
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      payoutForm.reset();
+    });
+
+    function drawQr(id, seed) {
+      const c = document.getElementById(id); if (!c) return;
+      const ctx = c.getContext("2d"), cells = 21, cell = Math.floor(c.width / cells), off = Math.floor((c.width - cells * cell) / 2);
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = "#0b1220";
       let h = 2166136261;
-      for (let i = 0; i < seedText.length; i++) { h ^= seedText.charCodeAt(i); h = Math.imul(h, 16777619); }
-      const isFinder = (r, col) => (r < 7 && col < 7) || (r < 7 && col >= cells - 7) || (r >= cells - 7 && col < 7);
+      for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+      const finder = (r, col) => (r < 7 && col < 7) || (r < 7 && col >= cells - 7) || (r >= cells - 7 && col < 7);
       [[0,0],[0,cells-7],[cells-7,0]].forEach(([sr,sc]) => {
         for (let r=0;r<7;r++) for (let col=0;col<7;col++)
           if (r===0||r===6||col===0||col===6||(r>=2&&r<=4&&col>=2&&col<=4)) ctx.fillRect(off+(sc+col)*cell, off+(sr+r)*cell, cell, cell);
       });
       for (let r=0;r<cells;r++) for (let col=0;col<cells;col++) {
-        if (isFinder(r,col)) continue;
+        if (finder(r,col)) continue;
         h ^= r*131 + col*17 + (h>>>13); h = Math.imul(h, 1597334677);
         if ((h>>>0)%2===0) ctx.fillRect(off+col*cell, off+r*cell, cell, cell);
       }
     }
 
-    const loadOrders = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
-    const saveOrders = orders => { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); renderAll(); };
-    const generateNextToken = orders => "ORD-" + (orders.reduce((m, o) => Math.max(m, parseInt((o.id || "").match(/ORD-(\d+)/i)?.[1] || 0, 10)), 1000) + 1);
-    const isSecretUnlocked = () => sessionStorage.getItem("sr_secret_ok") === "1";
-
-    function openSecretAccess() {
-      const p = prompt("PIN:"); if (p === null) return;
-      if (normalizePin(p) === SECRET_PIN_LATIN || p.trim() === SECRET_PIN_BANGLA) {
-        sessionStorage.setItem("sr_secret_ok", "1"); renderAll(); document.getElementById("secretBox").scrollIntoView({ behavior: "smooth" });
-      }
-    }
-    const lockSecretBox = () => { sessionStorage.removeItem("sr_secret_ok"); renderAll(); };
-
-    function updateOrderStatus(id, status) {
-      if (!isSecretUnlocked()) return;
-      const orders = loadOrders(); const target = orders.find(o => o.id === id); if (!target) return;
-      target.status = status; saveOrders(orders); showToast(`${id} → ${status}`);
-      if (document.getElementById("trackInput").value.trim().toUpperCase() === id.toUpperCase()) trackOrder();
-    }
-    function exportOrdersJson() {
-      const url = URL.createObjectURL(new Blob([JSON.stringify(loadOrders(), null, 2)], { type: "application/json" }));
-      const a = document.createElement("a"); a.href = url; a.download = "sr-orders-backup.json"; a.click(); URL.revokeObjectURL(url);
-    }
-
-    const statusBadgeHtml = s => s === "Successful" ? `<span class="pill pill-success">Successful</span>`
-      : s === "Declined" ? `<span class="pill pill-declined">Declined</span>` : `<span class="pill pill-pending">Pending (Processing)</span>`;
-    const stepsHtml = s => `<div class="steps"><div class="step done">1. Submitted</div><div class="step done">2. TXID Review</div><div class="step ${s==="Successful"?"done":""}">3. Slot Locked</div><div class="step ${s==="Successful"?"done":""}">4. Published</div></div>`;
-
-    function trackOrder() {
-      const raw = document.getElementById("trackInput").value.trim().toUpperCase(), box = document.getElementById("trackResult");
-      if (!raw) { box.innerHTML = `<div style="font-size:13px;color:var(--gold);">Enter an Order ID first.</div>`; return; }
-      const found = loadOrders().find(o => String(o.id).toUpperCase() === raw);
-      box.innerHTML = found
-        ? `<div style="font-weight:800;font-size:15px;">${found.id} — ${found.brand}</div><div style="font-size:13px;color:var(--muted);margin-top:3px;">${found.pkg} • TXID: ${found.txid}</div>${statusBadgeHtml(found.status)}${stepsHtml(found.status)}`
-        : `<div><strong>${raw}</strong></div><div style="font-size:13px;color:var(--muted);margin-top:4px;">No record found in this browser yet.</div>`;
-    }
-    const copyGeneratedToken = () => lastGeneratedToken && copyText(lastGeneratedToken, "Token copied: " + lastGeneratedToken);
-    const copyShareLink = () => lastGeneratedToken && copyText(`${location.origin}${location.pathname}?ord=${encodeURIComponent(lastGeneratedToken)}`, "Track link copied");
-
-    function renderAll() {
-      const orders = loadOrders();
-      document.getElementById("countTotal").textContent = orders.length;
-      document.getElementById("countProcessing").textContent = orders.filter(o => o.status === "Pending" || o.status === "Processing").length;
-      document.getElementById("countSuccessful").textContent = orders.filter(o => o.status === "Successful").length;
-
-      const panel = document.getElementById("secretBox"), list = document.getElementById("secretOrdersList");
-      if (!isSecretUnlocked()) { panel.style.display = "none"; list.innerHTML = ""; return; }
-      panel.style.display = "block";
-      const q = (document.getElementById("adminSearch")?.value || "").trim().toLowerCase();
-      const filtered = orders.filter(o => !q || [o.id, o.brand, o.txid, o.email].some(v => String(v || "").toLowerCase().includes(q)));
-      list.innerHTML = filtered.length ? filtered.slice().reverse().map(o => `
-        <div class="admin-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><strong>${o.id} — ${o.brand}</strong>${statusBadgeHtml(o.status)}</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:6px;">${o.pkg} • ${o.method}<br />TXID: <strong>${o.txid}</strong> • Email: ${o.email}</div>
-          <div class="admin-btns">
-            <button type="button" class="btn btn-sm btn-primary" onclick="updateOrderStatus('${o.id}','Successful')">Successful</button>
-            <button type="button" class="btn btn-sm" onclick="updateOrderStatus('${o.id}','Processing')">Processing</button>
-            <button type="button" class="btn btn-sm" onclick="updateOrderStatus('${o.id}','Declined')">Declined</button>
-          </div>
-        </div>
-      `).join("") : `<div style="font-size:13px;color:var(--muted);">No matching orders.</div>`;
-    }
-
-    document.getElementById("sponsorshipForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const brand = document.getElementById("brandName").value.trim();
-      const email = document.getElementById("businessEmail").value.trim();
-      const pkg = document.getElementById("packageSelect").value;
-      const method = document.getElementById("paymentMethod").value;
-      const txid = document.getElementById("txidInput").value.trim();
-      const notes = document.getElementById("notesInput").value.trim();
-
-      if (!brand || !email || !txid) { alert("Please fill in Brand Name, Business Email, and Payment TXID."); return; }
-
-      const orders = loadOrders();
-      const token = generateNextToken(orders);
-      lastGeneratedToken = token;
-
-      const orderObj = { id: token, brand, email, pkg, method, txid, notes, status: "Pending", createdAt: new Date().toISOString() };
-      orders.push(orderObj);
-      saveOrders(orders);
-
-      const waText = [
-        "🆕 *New Sponsorship Order*",
-        `Token: *${token}*`,
-        `Brand: ${brand}`,
-        `Email: ${email}`,
-        `Package: ${pkg}`,
-        `Payment: ${method}`,
-        `TXID: ${txid}`,
-        notes ? `Notes: ${notes}` : "",
-        "Reply: Successful / Processing / Declined"
-      ].filter(Boolean).join("\n");
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-
-      const fd = new FormData();
-      fd.append("Order_ID", token);
-      fd.append("Brand_or_Company_Name", brand);
-      fd.append("Business_Email", email);
-      fd.append("Package", pkg);
-      fd.append("Payment_Method", method);
-      fd.append("Payment_TXID_or_Reference", txid);
-      fd.append("Campaign_Details", notes);
-      fd.append("WhatsApp_Link", waUrl);
-
-      fetch(FORMSPREE_URL, { method: "POST", body: fd, headers: { Accept: "application/json" } })
-        .then(r => showToast(r.ok ? "Emailed + Token ready" : "Check Formspree verification"))
-        .catch(() => showToast("Offline/blocked — use WhatsApp button"));
-
-      document.getElementById("generatedTokenText").textContent = token;
-      document.getElementById("generatedStatusText").textContent = "Pending (Processing)";
-      document.getElementById("waDirectBtn").href = waUrl;
-      document.getElementById("tokenResultBox").style.display = "block";
-      document.getElementById("trackInput").value = token;
-      trackOrder();
-
-      if (document.getElementById("autoOpenWa").checked) {
-        setTimeout(() => window.open(waUrl, "_blank", "noopener,noreferrer"), 180);
-      }
-
-      document.getElementById("brandName").value = "";
-      document.getElementById("businessEmail").value = "";
-      document.getElementById("txidInput").value = "";
-      document.getElementById("notesInput").value = "";
-    });
-
     document.addEventListener("DOMContentLoaded", () => {
-      drawQrPattern("qrTrc20", "TDgg7uHWHMfGWTELups891X7HQSDy99VL1");
-      drawQrPattern("qrBinance", "1191555183");
-      renderAll();
-      const ord = new URLSearchParams(location.search).get("ord");
-      if (ord) { document.getElementById("trackInput").value = ord.toUpperCase(); trackOrder(); }
+      drawQr("qrTrc20", "TDgg7uHWHMfGWTELups891X7HQSDy99VL1");
+      drawQr("qrBinance", "1191555183");
+      renderAdmin();
     });
   </script>
 </body>
