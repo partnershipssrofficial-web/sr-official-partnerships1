@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -93,8 +92,8 @@
     .metric.sky .val { color: var(--cyan); }
     .metric .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .channels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
-    @media (max-width: 660px) { .channels { grid-template-columns: 1fr; } }
+    .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    @media (max-width: 860px) { .channels { grid-template-columns: 1fr; } }
     .channel-card {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 14px 16px; border-radius: 18px; text-decoration: none; color: var(--text);
@@ -111,14 +110,38 @@
     .card-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
     .card-sub { font-size: 13px; color: var(--muted); }
 
-    .pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
-    @media (max-width: 920px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
+    .tier-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(15, 25, 46, 0.75); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { border-color: var(--line-hi); color: var(--mint); background: rgba(16, 185, 129, 0.14); }
+
+    .pkg-group-label {
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--cyan); margin: 14px 0 9px;
+    }
+    .pkg-group-label:first-child { margin-top: 0; }
+
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    @media (max-width: 860px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .pkg-grid { grid-template-columns: 1fr; } }
-    .pkg { padding: 15px; border-radius: 18px; cursor: pointer; background: rgba(15, 25, 46, 0.72); border: 1px solid var(--line); }
+    .pkg { padding: 15px; border-radius: 18px; cursor: pointer; background: rgba(15, 25, 46, 0.72); border: 1px solid var(--line); position: relative; }
     .pkg:hover, .pkg.active { border-color: var(--line-hi); background: rgba(16, 185, 129, 0.08); }
+    .pkg-tag {
+      display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); color: var(--cyan); margin-bottom: 6px;
+    }
     .pkg-name { font-size: 13.5px; font-weight: 700; }
-    .pkg-price { font-size: 17px; font-weight: 800; color: var(--mint); margin-top: 6px; }
+    .pkg-price { font-size: 18px; font-weight: 800; color: var(--mint); margin-top: 6px; }
     .pkg-split { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    .retainer-banner {
+      margin-top: 14px; padding: 16px 18px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
     @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -249,10 +272,14 @@
       <div class="metrics">
         <div class="metric"><div class="val">70%</div><div class="lbl">Upfront Deposit at Order Lock</div></div>
         <div class="metric amber"><div class="val">30%</div><div class="lbl">Released on Verified YouTube URL</div></div>
-        <div class="metric sky"><div class="val">55+ Q&amp;A</div><div class="lbl">Strong Offline Support Bot</div></div>
+        <div class="metric sky"><div class="val">Monthly/Yearly</div><div class="lbl">Custom Retainers via Support Team</div></div>
       </div>
 
       <div class="channels">
+        <a class="channel-card" href="https://youtube.com/@traderdevsahu?si=a7p0EPh44ZOhwgru" target="_blank" rel="noopener noreferrer">
+          <div><div style="font-weight:700;font-size:14px;">TraderDevSahu</div><div style="font-size:12px;color:var(--mint);">@traderdevsahu • Active Rate Tier</div></div>
+          <span class="btn btn-sm">Open ↗</span>
+        </a>
         <a class="channel-card" href="https://youtube.com/@aftab_ssc?si=MK5Qijb45CM8yOrt" target="_blank" rel="noopener noreferrer">
           <div><div style="font-weight:700;font-size:14px;">iraq algeria أفتاب خان</div><div style="font-size:12px;color:var(--muted);">@aftab_ssc • Primary Channel</div></div>
           <span class="btn btn-sm">Open ↗</span>
@@ -267,34 +294,93 @@
     <section id="packages" class="card">
       <div class="card-head">
         <div>
-          <div class="card-title">Partnership Packages</div>
-          <div class="card-sub">Select a tier to auto-calculate 70% upfront and 30% URL release.</div>
+          <div class="card-title">Partnership Packages — @traderdevsahu Rate Card</div>
+          <div class="card-sub">Separate production quality tiers for Shorts, 4–8 Min Long, and 8–20 Min Pro Long videos.</div>
+        </div>
+        <div class="tier-tabs">
+          <button type="button" class="tab-btn active" onclick="filterTier('all', this)">All Tiers</button>
+          <button type="button" class="tab-btn" onclick="filterTier('shorts', this)">Shorts</button>
+          <button type="button" class="tab-btn" onclick="filterTier('long48', this)">Long 4–8m</button>
+          <button type="button" class="tab-btn" onclick="filterTier('long820', this)">Long 8–20m (Pro)</button>
         </div>
       </div>
-      <div class="pkg-grid" id="pkgGrid">
-        <div class="pkg active" data-amt="650" data-label="Single Short Video" onclick="selectPkg(this)">
-          <div class="pkg-name">Single Short Video</div><div class="pkg-price">$650</div><div class="pkg-split">70% $455 • 30% $195</div>
+
+      <div class="pkg-group-label" data-tier="shorts">Shorts Packages</div>
+      <div class="pkg-grid" data-tier="shorts">
+        <div class="pkg active" data-amt="1200" data-label="Single Short Video (@traderdevsahu)" onclick="selectPkg(this)">
+          <span class="pkg-tag">SHORTS</span>
+          <div class="pkg-name">Single Short Video</div>
+          <div class="pkg-price">$1,200</div>
+          <div class="pkg-split">70% $840 • 30% $360</div>
         </div>
-        <div class="pkg" data-amt="1800" data-label="3x Shorts Pack" onclick="selectPkg(this)">
-          <div class="pkg-name">3x Shorts Pack</div><div class="pkg-price">$1,800</div><div class="pkg-split">70% $1,260 • 30% $540</div>
+        <div class="pkg" data-amt="3500" data-label="3x Shorts Pack (@traderdevsahu)" onclick="selectPkg(this)">
+          <span class="pkg-tag">SHORTS PACK</span>
+          <div class="pkg-name">3x Shorts Pack</div>
+          <div class="pkg-price">$3,500</div>
+          <div class="pkg-split">70% $2,450 • 30% $1,050</div>
         </div>
-        <div class="pkg" data-amt="12000" data-label="10x Shorts Pack" onclick="selectPkg(this)">
-          <div class="pkg-name">10x Shorts Pack</div><div class="pkg-price">$12,000</div><div class="pkg-split">70% $8,400 • 30% $3,600</div>
+        <div class="pkg" data-amt="11000" data-label="10x Shorts Pack (@traderdevsahu)" onclick="selectPkg(this)">
+          <span class="pkg-tag">BULK SHORTS</span>
+          <div class="pkg-name">10x Shorts Pack</div>
+          <div class="pkg-price">$11,000</div>
+          <div class="pkg-split">70% $7,700 • 30% $3,300</div>
         </div>
-        <div class="pkg" data-amt="22000" data-label="20x Shorts Pack" onclick="selectPkg(this)">
-          <div class="pkg-name">20x Shorts Pack</div><div class="pkg-price">$22,000</div><div class="pkg-split">70% $15,400 • 30% $6,600</div>
+      </div>
+
+      <div class="pkg-group-label" data-tier="long48">Long-Form (4–8 Minutes)</div>
+      <div class="pkg-grid" data-tier="long48">
+        <div class="pkg" data-amt="5000" data-label="Single Long 4–8 Min (@traderdevsahu)" onclick="selectPkg(this)">
+          <span class="pkg-tag">LONG 4–8M</span>
+          <div class="pkg-name">Single Long (4–8 Min)</div>
+          <div class="pkg-price">$5,000</div>
+          <div class="pkg-split">70% $3,500 • 30% $1,500</div>
         </div>
-        <div class="pkg" data-amt="2000" data-label="Single Long (4–8 Min)" onclick="selectPkg(this)">
-          <div class="pkg-name">Single Long (4–8 Min)</div><div class="pkg-price">$2,000</div><div class="pkg-split">70% $1,400 • 30% $600</div>
+        <div class="pkg" data-amt="14000" data-label="3x Long 4–8 Min Pack (@traderdevsahu)" onclick="selectPkg(this)">
+          <span class="pkg-tag">LONG PACK</span>
+          <div class="pkg-name">3x Long (4–8 Min)</div>
+          <div class="pkg-price">$14,000</div>
+          <div class="pkg-split">70% $9,800 • 30% $4,200</div>
         </div>
-        <div class="pkg" data-amt="22000" data-label="12x Long (4–8 Min)" onclick="selectPkg(this)">
-          <div class="pkg-name">12x Long (4–8 Min)</div><div class="pkg-price">$22,000</div><div class="pkg-split">70% $15,400 • 30% $6,600</div>
+        <div class="pkg" data-amt="45000" data-label="10x Long 4–8 Min Pack (@traderdevsahu)" onclick="selectPkg(this)">
+          <span class="pkg-tag">BULK LONG</span>
+          <div class="pkg-name">10x Long (4–8 Min)</div>
+          <div class="pkg-price">$45,000</div>
+          <div class="pkg-split">70% $31,500 • 30% $13,500</div>
         </div>
-        <div class="pkg" data-amt="5000" data-label="Single Long (8–20 Min)" onclick="selectPkg(this)">
-          <div class="pkg-name">Single Long (8–20 Min)</div><div class="pkg-price">$5,000</div><div class="pkg-split">70% $3,500 • 30% $1,500</div>
+      </div>
+
+      <div class="pkg-group-label" data-tier="long820">Long-Form (8–20 Minutes — Separate Pro Quality)</div>
+      <div class="pkg-grid" data-tier="long820">
+        <div class="pkg" data-amt="8000" data-label="Single Long 8–20 Min Pro (@traderdevsahu)" onclick="selectPkg(this)">
+          <span class="pkg-tag">PRO QUALITY • 8–20M</span>
+          <div class="pkg-name">Single Long (8–20 Min)</div>
+          <div class="pkg-price">$8,000</div>
+          <div class="pkg-split">70% $5,600 • 30% $2,400</div>
         </div>
-        <div class="pkg" data-amt="42500" data-label="10x Long (8–20 Min, $40K–$45K)" onclick="selectPkg(this)">
-          <div class="pkg-name">10x Long (8–20 Min)</div><div class="pkg-price">$40K – $45K</div><div class="pkg-split">Ref $42.5K • 70/30 split</div>
+        <div class="pkg" data-amt="23000" data-label="3x Long 8–20 Min Pro Pack (@traderdevsahu)" onclick="selectPkg(this)">
+          <span class="pkg-tag">PRO PACK • 8–20M</span>
+          <div class="pkg-name">3x Long (8–20 Min)</div>
+          <div class="pkg-price">$23,000</div>
+          <div class="pkg-split">70% $16,100 • 30% $6,900</div>
+        </div>
+        <div class="pkg" data-amt="72000" data-label="10x Long 8–20 Min Pro Pack (@traderdevsahu)" onclick="selectPkg(this)">
+          <span class="pkg-tag">FLAGSHIP • 8–20M</span>
+          <div class="pkg-name">10x Long (8–20 Min)</div>
+          <div class="pkg-price">$72,000</div>
+          <div class="pkg-split">70% $50,400 • 30% $21,600</div>
+        </div>
+      </div>
+
+      <div class="retainer-banner">
+        <div>
+          <div style="font-weight:800;font-size:14px;color:var(--mint);">Monthly &amp; Yearly Partnership Contracts</div>
+          <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">
+            মান্থলি (Monthly) ও ইয়ারলি (Yearly) কাস্টম প্যাকেজের জন্য সরাসরি আমাদের Support Team-এর সাথে যোগাযোগ করুন।
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="https://wa.me/601174859137?text=Hello%20Support%20Team%2C%20I%20would%20like%20to%20discuss%20a%20Monthly%20or%20Yearly%20retainer%20for%20%40traderdevsahu." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp Support Team</a>
+          <a href="mailto:partnerships.srofficial@gmail.com?subject=Monthly%20%2F%20Yearly%20Retainer%20Inquiry%20(%40traderdevsahu)" class="btn btn-sm btn-mail">Email Support Team</a>
         </div>
       </div>
     </section>
@@ -322,18 +408,19 @@
             <div class="field"><input type="tel" id="clientPhone" placeholder="Client WhatsApp (e.g. 60123456789)" /></div>
             <div class="field">
               <select id="packageSelect" onchange="syncCalc()">
-                <option value="650" data-label="Single Short Video">Single Short Video ($650)</option>
-                <option value="1800" data-label="3x Shorts Pack">3x Shorts Pack ($1,800)</option>
-                <option value="12000" data-label="10x Shorts Pack">10x Shorts Pack ($12,000)</option>
-                <option value="22000" data-label="20x Shorts Pack">20x Shorts Pack ($22,000)</option>
-                <option value="2000" data-label="Single Long (4–8 Min)">Single Long (4–8 Min — $2,000)</option>
-                <option value="22000" data-label="12x Long (4–8 Min)">12x Long (4–8 Min — $22,000)</option>
-                <option value="5000" data-label="Single Long (8–20 Min)">Single Long (8–20 Min — $5,000)</option>
-                <option value="42500" data-label="10x Long (8–20 Min, $40K–$45K)">10x Long (8–20 Min — $40K–$45K)</option>
+                <option value="1200" data-label="Single Short Video (@traderdevsahu)">Single Short Video — $1,200</option>
+                <option value="3500" data-label="3x Shorts Pack (@traderdevsahu)">3x Shorts Pack — $3,500</option>
+                <option value="11000" data-label="10x Shorts Pack (@traderdevsahu)">10x Shorts Pack — $11,000</option>
+                <option value="5000" data-label="Single Long 4–8 Min (@traderdevsahu)">Single Long (4–8 Min) — $5,000</option>
+                <option value="14000" data-label="3x Long 4–8 Min Pack (@traderdevsahu)">3x Long (4–8 Min) — $14,000</option>
+                <option value="45000" data-label="10x Long 4–8 Min Pack (@traderdevsahu)">10x Long (4–8 Min) — $45,000</option>
+                <option value="8000" data-label="Single Long 8–20 Min Pro (@traderdevsahu)">Single Long (8–20 Min Pro) — $8,000</option>
+                <option value="23000" data-label="3x Long 8–20 Min Pro Pack (@traderdevsahu)">3x Long (8–20 Min Pro) — $23,000</option>
+                <option value="72000" data-label="10x Long 8–20 Min Pro Pack (@traderdevsahu)">10x Long (8–20 Min Pro) — $72,000</option>
               </select>
             </div>
           </div>
-          <div id="splitCalc" class="split-bar"><span>70% Upfront: <strong>$455</strong></span><span>30% On URL: <strong>$195</strong></span></div>
+          <div id="splitCalc" class="split-bar"><span>70% Upfront: <strong>$840</strong></span><span>30% On URL: <strong>$360</strong></span></div>
           <div class="row-2">
             <div class="field">
               <select id="paymentMethod">
@@ -343,7 +430,7 @@
             </div>
             <div class="field"><input type="text" id="txidInput" placeholder="70% Deposit TXID" required /></div>
           </div>
-          <div class="field"><textarea id="notesInput" placeholder="Promo code, target channel &amp; brief..."></textarea></div>
+          <div class="field"><textarea id="notesInput" placeholder="Promo code, target channel (@traderdevsahu), Monthly/Yearly notes & brief..."></textarea></div>
           <button type="submit" id="orderSubmitBtn" class="btn btn-primary btn-block">Lock 70% Order &amp; Sync to Cloud</button>
         </form>
       </section>
@@ -404,31 +491,30 @@
     </footer>
   </div>
 
-  <!-- 55-FAQ Offline Support Chatbot -->
+  <!-- Support Chatbot -->
   <button type="button" class="chat-fab" onclick="toggleChat()">💬 Support Bot</button>
   <aside id="chatPanel" class="chat-panel" aria-label="Business Support Chatbot">
     <div class="chat-head">
       <div>
-        <div style="font-weight:800;font-size:13.5px;">SR Support Bot (55+ Q&amp;A)</div>
-        <div style="font-size:11px;color:var(--mint);">● Strong KB + Live Token Lookup</div>
+        <div style="font-weight:800;font-size:13.5px;">SR Support Bot (@traderdevsahu)</div>
+        <div style="font-size:11px;color:var(--mint);">● Updated Rate KB + Live Token Lookup</div>
       </div>
       <button type="button" class="btn btn-sm" onclick="toggleChat(false)">✕</button>
     </div>
     <div id="chatBody" class="chat-body">
-      <div class="msg bot">Hi / হ্যালো! ৫৫+ প্রশ্ন-উত্তরের শক্তিশালী নলেজ বেস + লাইভ Firebase টোকেন চেক চালু আছে। প্যাকেজ, 70/30, TXID, YouTube লিংক, ওয়ালেট বা আপনার টোকেন (যেমন ORD-1001) লিখে প্রশ্ন করুন।</div>
+      <div class="msg bot">Hi / হ্যালো! @traderdevsahu-এর নতুন রেট কার্ড, Monthly/Yearly কাস্টম প্যাক, 70/30 Escrow বা আপনার টোকেন (যেমন ORD-1001) লিখে প্রশ্ন করুন।</div>
     </div>
     <div class="quick-chips">
-      <button type="button" class="chip" onclick="sendQuick('Single short')">Single Short</button>
-      <button type="button" class="chip" onclick="sendQuick('10 shorts')">10 Shorts</button>
-      <button type="button" class="chip" onclick="sendQuick('20 shorts')">20 Shorts</button>
-      <button type="button" class="chip" onclick="sendQuick('Long 4-8 min')">Long 4–8m</button>
-      <button type="button" class="chip" onclick="sendQuick('Long 8-20 min')">Long 8–20m</button>
-      <button type="button" class="chip" onclick="sendQuick('70/30 rule')">70/30</button>
-      <button type="button" class="chip" onclick="sendQuick('Wallet TRC20')">Wallet</button>
-      <button type="button" class="chip" onclick="escalateManager('', true)">Manager</button>
+      <button type="button" class="chip" onclick="sendQuick('Single short')">1x Short $1,200</button>
+      <button type="button" class="chip" onclick="sendQuick('3 shorts')">3x Short $3,500</button>
+      <button type="button" class="chip" onclick="sendQuick('10 shorts')">10x Short $11K</button>
+      <button type="button" class="chip" onclick="sendQuick('Long 4-8 min')">4–8m $5K</button>
+      <button type="button" class="chip" onclick="sendQuick('Long 8-20 min')">8–20m $8K</button>
+      <button type="button" class="chip" onclick="sendQuick('Monthly yearly')">Monthly/Yearly</button>
+      <button type="button" class="chip" onclick="escalateManager('', true)">Support Team</button>
     </div>
     <form id="chatForm" class="chat-foot">
-      <input type="text" id="chatInput" placeholder="Ask any of 55+ topics or ORD-1001..." required />
+      <input type="text" id="chatInput" placeholder="Ask rates, monthly/yearly or ORD-1001..." required />
       <button type="submit" class="btn btn-primary btn-sm">Send</button>
     </form>
   </aside>
@@ -436,7 +522,7 @@
   <div id="toast" class="toast">Copied!</div>
 
   <script>
-    const STORAGE_KEY = "sr_70_30_portal_v8";
+    const STORAGE_KEY = "sr_70_30_portal_v9";
     const FIREBASE_BASE = "https://sr-orders-default-rtdb.firebaseio.com/orders";
     const FORMSPREE_URL = "https://formspree.io/f/xljnbbja";
     const DESK_WA = "601174859137";
@@ -444,34 +530,22 @@
     const PIN_LATIN = "159020";
     const PIN_BANGLA = "১৫৯০২০";
 
-    // Strong 55+ Offline FAQ Knowledge Base
     const KB_FAQ = [
-      { k: ["short", "single short", "শর্ট", "সিঙ্গেল শর্ট"], bn: "Single Short Video: $650 (70% $455 | 30% $195)।", en: "Single Short Video: $650 (70% $455 | 30% $195)." },
-      { k: ["3 shorts", "3x", "তিনটা শর্ট", "৩ শর্ট"], bn: "3x Shorts Pack: $1,800 (70% $1,260 | 30% $540)।", en: "3x Shorts Pack: $1,800 (70% $1,260 | 30% $540)." },
-      { k: ["10 shorts", "10x", "দশটা শর্ট", "১০ শর্ট"], bn: "10x Shorts Pack: $12,000 (70% $8,400 | 30% $3,600)।", en: "10x Shorts Pack: $12,000 (70% $8,400 | 30% $3,600)." },
-      { k: ["20 shorts", "20x", "বিশটা শর্ট", "২০ শর্ট"], bn: "20x Shorts Pack: $22,000 (70% $15,400 | 30% $6,600)।", en: "20x Shorts Pack: $22,000 (70% $15,400 | 30% $6,600)." },
-      { k: ["long 4-8", "4-8 min", "৪-৮ মিনিট", "সিঙ্গেল লং"], bn: "Single Long (4–8 Min): $2,000 (70% $1,400 | 30% $600)।", en: "Single Long (4–8 Min): $2,000 (70% $1,400 | 30% $600)." },
-      { k: ["12 long", "12x long", "১২টা লং", "১২ লং"], bn: "12x Long (4–8 Min): $22,000 (70% $15,400 | 30% $6,600)।", en: "12x Long (4–8 Min): $22,000 (70% $15,400 | 30% $6,600)." },
-      { k: ["long 8-20", "8-20 min", "৮-২০ মিনিট"], bn: "Single Long (8–20 Min): $5,000 (70% $3,500 | 30% $1,500)।", en: "Single Long (8–20 Min): $5,000 (70% $3,500 | 30% $1,500)." },
-      { k: ["10 long", "10x long", "40k", "45k", "১০টা লং"], bn: "10x Long (8–20 Min): $40,000–$45,000 (70/30 milestone split)।", en: "10x Long (8–20 Min): $40,000–$45,000 (70/30 milestone split)." },
+      { k: ["short", "single short", "শর্ট", "সিঙ্গেল শর্ট"], bn: "Single Short Video (@traderdevsahu): $1,200 (70% $840 | 30% $360)।", en: "Single Short Video (@traderdevsahu): $1,200 (70% $840 | 30% $360)." },
+      { k: ["3 shorts", "3x", "তিনটা শর্ট", "৩ শর্ট"], bn: "3x Shorts Pack: $3,500 (70% $2,450 | 30% $1,050)।", en: "3x Shorts Pack: $3,500 (70% $2,450 | 30% $1,050)." },
+      { k: ["10 shorts", "10x", "দশটা শর্ট", "১০ শর্ট"], bn: "10x Shorts Pack: $11,000 (70% $7,700 | 30% $3,300)।", en: "10x Shorts Pack: $11,000 (70% $7,700 | 30% $3,300)." },
+      { k: ["long 4-8", "4-8 min", "৪-৮ মিনিট", "সিঙ্গেল লং"], bn: "Single Long (4–8 Min): $5,000 (70% $3,500 | 30% $1,500)।", en: "Single Long (4–8 Min): $5,000 (70% $3,500 | 30% $1,500)." },
+      { k: ["3 long 4-8", "14000", "তিনটা লং ৪-৮"], bn: "3x Long (4–8 Min): $14,000 (70% $9,800 | 30% $4,200)।", en: "3x Long (4–8 Min): $14,000 (70% $9,800 | 30% $4,200)." },
+      { k: ["10 long 4-8", "45000", "দশটা লং ৪-৮"], bn: "10x Long (4–8 Min): $45,000 (70% $31,500 | 30% $13,500)।", en: "10x Long (4–8 Min): $45,000 (70% $31,500 | 30% $13,500)." },
+      { k: ["long 8-20", "8-20 min", "৮-২০ মিনিট", "8000", "pro"], bn: "Single Long (8–20 Min Pro Quality): $8,000 (70% $5,600 | 30% $2,400)।", en: "Single Long (8–20 Min Pro Quality): $8,000 (70% $5,600 | 30% $2,400)." },
+      { k: ["3 long 8-20", "23000"], bn: "3x Long (8–20 Min Pro): $23,000 (70% $16,100 | 30% $6,900)।", en: "3x Long (8–20 Min Pro): $23,000 (70% $16,100 | 30% $6,900)." },
+      { k: ["10 long 8-20", "72000"], bn: "10x Long (8–20 Min Pro): $72,000 (70% $50,400 | 30% $21,600)।", en: "10x Long (8–20 Min Pro): $72,000 (70% $50,400 | 30% $21,600)." },
+      { k: ["monthly", "yearly", "retainer", "মান্থলি", "ইয়ারলি", "মাসিক", "বার্ষিক"], bn: "Monthly ও Yearly কাস্টম কন্ট্র্যাক্টের জন্য সরাসরি আমাদের Support Team-এর সাথে যোগাযোগ করুন (WhatsApp +601174859137 / partnerships.srofficial@gmail.com)।", en: "For Monthly and Yearly retainer contracts, please contact our Support Team directly via WhatsApp (+601174859137) or partnerships.srofficial@gmail.com." },
       { k: ["70", "30", "split", "milestone", "rule"], bn: "70% অর্ডার লকের সময় এবং 30% লাইভ YouTube URL পেস্ট করার পর ক্লেইম হয়।", en: "70% is paid upfront to lock the slot; 30% is claimed once the YouTube URL is live." },
       { k: ["trc20", "usdt", "wallet", "address"], bn: "TRC20 Wallet: TDgg7uHWHMfGWTELups891X7HQSDy99VL1", en: "TRC20 Wallet: TDgg7uHWHMfGWTELups891X7HQSDy99VL1" },
       { k: ["binance", "pay id", "বিনান্স"], bn: "Binance Pay ID: 1191555183", en: "Binance Pay ID: 1191555183" },
-      { k: ["txid", "hash", "transaction"], bn: "70% ডিপোজিটের পর TXID/Reference '1. Lock Slot' ফর্মে দিন।", en: "Submit your 70% deposit TXID/Reference in '1. Lock Slot'." },
-      { k: ["claim", "payout", "ক্লেইম", "পেআউট"], bn: "ভিডিও ছাড়ার পর '2. Paste YouTube URL' বক্সে Token, URL ও Wallet দিন।", en: "After publishing, submit Token, URL & Wallet in '2. Paste YouTube URL'." },
-      { k: ["token", "ord-", "track", "status"], bn: "Milestone Tracker-এ ORD-1001 লিখে স্ট্যাটাস দেখুন—যেকোনো ডিভাইস থেকে লাইভ দেখা যায়।", en: "Enter ORD-1001 in Milestone Tracker to check live status from any device." },
-      { k: ["channel", "youtube", "aftab", "chartcraft"], bn: "চ্যানেল: iraq algeria أفتاب خان (@aftab_ssc) এবং ChartCraft BD।", en: "Channels: iraq algeria أفتاب خان (@aftab_ssc) and ChartCraft BD." },
-      { k: ["refund", "cancel", "রিফান্ড", "বাতিল"], bn: "কাজ শুরু না হলে রিফান্ড/রিশিডিউল ম্যানেজার রিভিউ করেন; কাজ শুরু হলে 70% নন-রিফান্ডেবল।", en: "Before production starts, manager reviews rescheduling; once started, 70% is non-refundable." },
-      { k: ["revision", "edit", "এডিট"], bn: "পাবলিশের আগে স্ক্রিপ্ট/ব্র্যান্ডিংয়ের ১টা ছোট কারেকশন ম্যানেজারের সাথে সমন্বয় করা যায়।", en: "Minor pre-publish branding checks can be coordinated with the manager." },
-      { k: ["promo", "code", "referral", "লিংক"], bn: "প্রোমো কোড বা রেফারেল লিংক অর্ডার নোট বা ম্যানেজার চ্যাটে দিন।", en: "Share promo codes or referral links in order notes or with the manager." },
-      { k: ["delivery", "time", "কতদিন", "সময়"], bn: "ডেলিভারি টাইমলাইন প্যাকেজ ও ক্যাম্পেইন ব্রিফের ওপর নির্ভর করে।", en: "Delivery timeline depends on package size and campaign brief." },
-      { k: ["invoice", "receipt", "রিসিট"], bn: "সাবমিটের পর Receipt বক্স থেকে WhatsApp/Email রিসিট পাঠানো যায়।", en: "After submit, send WhatsApp or Email receipts from the Dispatch box." },
-      { k: ["firebase", "cloud", "sync", "database"], bn: "সব অর্ডার ও টোকেন এখন Firebase Realtime Database-এ লাইভ সেভ ও সিঙ্ক হয়।", en: "All orders and tokens now sync live with Firebase Realtime Database." },
-      { k: ["manager", "support", "human", "ম্যানেজার"], bn: "WhatsApp +601174859137 বা partnerships.srofficial@gmail.com-এ ম্যানেজার পাবেন।", en: "Reach the manager on WhatsApp +601174859137 or partnerships.srofficial@gmail.com." },
-      { k: ["escrow", "safe", "secure", "নিরাপদ"], bn: "70/30 মাইলস্টোন পদ্ধতিতে শুরুতে 70% লক ও শেষে 30% রিলিজ হয়।", en: "70/30 milestones lock 70% upfront and release 30% on live URL." },
-      { k: ["kyc", "verify", "ভেরিফাই"], bn: "পে-আউটের আগে YouTube লিংক পাবলিক/আনলিস্টেড ভিজিবিলিটি চেক করা হয়।", en: "We verify YouTube link visibility before finalizing 30% payout." },
-      { k: ["hello", "hi", "hey", "সালাম", "হ্যালো"], bn: "হ্যালো! কীভাবে সাহায্য করতে পারি? প্যাকেজ, 70/30 বা আপনার টোকেন লিখুন।", en: "Hello! How can I help? Ask about packages, 70/30, or your token." },
-      { k: ["thanks", "thank you", "ধন্যবাদ"], bn: "ধন্যবাদ! আর কোনো প্রশ্ন থাকলে নির্দ্বিধায় লিখুন।", en: "Thanks! Let me know if you need anything else." }
+      { k: ["channel", "youtube", "traderdevsahu", "aftab", "chartcraft"], bn: "চ্যানেল: TraderDevSahu (@traderdevsahu), iraq algeria أفتاب خان (@aftab_ssc) এবং ChartCraft BD।", en: "Channels: TraderDevSahu (@traderdevsahu), iraq algeria أفتاب خان (@aftab_ssc), and ChartCraft BD." },
+      { k: ["manager", "support", "human", "ম্যানেজার"], bn: "WhatsApp +601174859137 বা partnerships.srofficial@gmail.com-এ Support Team পাবেন।", en: "Reach the Support Team on WhatsApp +601174859137 or partnerships.srofficial@gmail.com." }
     ];
 
     const showToast = msg => {
@@ -485,22 +559,18 @@
     const normalizePin = v => String(v || "").trim().replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
     const isBangla = text => /[\u0980-\u09FF]/.test(text);
 
-    // Local cache helpers
     const loadLocal = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
     const saveLocal = list => { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderAdmin(); };
 
-    // Firebase REST API helpers
     async function fbSaveOrder(order) {
       try {
         const res = await fetch(`${FIREBASE_BASE}/${encodeURIComponent(order.id)}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(order)
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order)
         });
         if (!res.ok) throw new Error("Firebase write failed");
         cloudStatusText.textContent = "Firebase Cloud Sync Active • Last Saved " + order.id;
         return true;
-      } catch (err) {
+      } catch {
         cloudStatusText.textContent = "Offline Cache Active (Check Firebase Rules/Net)";
         return false;
       }
@@ -509,11 +579,8 @@
     async function fbGetOrder(token) {
       try {
         const res = await fetch(`${FIREBASE_BASE}/${encodeURIComponent(token.toUpperCase())}.json`);
-        if (!res.ok) return null;
-        return await res.json();
-      } catch {
-        return null;
-      }
+        return res.ok ? await res.json() : null;
+      } catch { return null; }
     }
 
     async function fbGetAllOrders() {
@@ -521,21 +588,13 @@
         const res = await fetch(`${FIREBASE_BASE}.json`);
         if (!res.ok) return null;
         const data = await res.json();
-        if (!data || typeof data !== "object") return [];
-        return Object.values(data).filter(o => o && o.id);
-      } catch {
-        return null;
-      }
+        return (!data || typeof data !== "object") ? [] : Object.values(data).filter(o => o && o.id);
+      } catch { return null; }
     }
 
     async function refreshFromCloud() {
       const cloud = await fbGetAllOrders();
-      if (cloud) {
-        saveLocal(cloud);
-        showToast(`Synced ${cloud.length} order(s) from Firebase`);
-      } else {
-        showToast("Showing cached local orders");
-      }
+      if (cloud) { saveLocal(cloud); showToast(`Synced ${cloud.length} order(s) from Firebase`); }
     }
 
     function nextToken(list) {
@@ -543,101 +602,14 @@
       return "ORD-" + (maxNum + 1);
     }
 
-    function parseDigits(text) {
-      const bn = String(text || "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
-      const m = bn.match(/\b(\d{1,3})\b/);
-      return m ? Number(m[1]) : null;
+    function filterTier(tier, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("[data-tier]").forEach(el => {
+        const t = el.getAttribute("data-tier");
+        el.style.display = (tier === "all" || tier === t) ? "" : "none";
+      });
     }
-
-    function toggleChat(force) {
-      const open = typeof force === "boolean" ? force : !chatPanel.classList.contains("open");
-      chatPanel.classList.toggle("open", open);
-      if (open) chatInput.focus();
-    }
-
-    function addMsg(text, who = "bot") {
-      const d = document.createElement("div");
-      d.className = `msg ${who}`;
-      d.textContent = text;
-      chatBody.appendChild(d);
-      chatBody.scrollTop = chatBody.scrollHeight;
-      return d;
-    }
-
-    function escalateManager(userText = "", bn = true) {
-      const waUrl = `https://wa.me/${DESK_WA}?text=${encodeURIComponent(`Business Support Escalation:\n${userText || "Please connect me with the Business Support Manager."}`)}`;
-      const m = addMsg(bn ? "সরাসরি Business Support Manager-এর সাথে কথা বলুন:" : "Connect directly with our Business Support Manager:");
-      const row = document.createElement("div");
-      row.className = "dispatch-row";
-      row.innerHTML = `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener noreferrer" href="${waUrl}">WhatsApp Manager</a>
-        <a class="btn btn-sm btn-mail" href="mailto:${MANAGER_EMAIL}?subject=${encodeURIComponent("Support Manager Request")}&body=${encodeURIComponent(userText || "Need assistance.")}">Email Desk</a>`;
-      m.appendChild(row);
-      chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-    async function buildSmartReply(q) {
-      const bn = isBangla(q);
-      const s = q.toLowerCase();
-      const qty = parseDigits(q);
-
-      const tokMatch = s.match(/\bord-\d+\b/i);
-      if (tokMatch) {
-        const tok = tokMatch[0].toUpperCase();
-        const found = (await fbGetOrder(tok)) || loadLocal().find(o => o.id.toUpperCase() === tok);
-        if (found) {
-          return bn
-            ? `অর্ডার ${found.id}: ${found.pkgLabel} • স্ট্যাটাস: ${found.status} • 70%: $${Number(found.p70 || 0).toLocaleString()} • 30%: $${Number(found.p30 || 0).toLocaleString()}`
-            : `Order ${found.id}: ${found.pkgLabel} • Status: ${found.status} • 70%: $${Number(found.p70 || 0).toLocaleString()} • 30%: $${Number(found.p30 || 0).toLocaleString()}`;
-        }
-        return bn ? `${tok} ডাটাবেসে পাওয়া যায়নি।` : `${tok} was not found in the database.`;
-      }
-
-      if ((s.includes("short") || s.includes("শর্ট")) && qty && ![1, 3, 10, 20].includes(qty)) {
-        const est = qty * 650, p70 = Math.round(est * 0.7), p30 = est - p70;
-        return bn
-          ? `${qty}x Shorts আনুমানিক ~$${est.toLocaleString()} (70%: $${p70.toLocaleString()} | 30%: $${p30.toLocaleString()})। কাস্টম প্যাক ম্যানেজারে কনফার্ম করুন।`
-          : `Estimated ${qty}x Shorts: ~$${est.toLocaleString()} (70%: $${p70.toLocaleString()} | 30%: $${p30.toLocaleString()}). Confirm custom bundle with manager.`;
-      }
-
-      let best = null, bestScore = 0;
-      for (const item of KB_FAQ) {
-        let score = 0;
-        for (const kw of item.k) if (s.includes(kw.toLowerCase())) score += kw.length;
-        if (score > bestScore) { bestScore = score; best = item; }
-      }
-      return best ? (bn ? best.bn : best.en) : null;
-    }
-
-    function replyBot(q) {
-      const bn = isBangla(q);
-      const typing = addMsg(bn ? "টাইপ করছে..." : "Checking...", "bot typing");
-      setTimeout(async () => {
-        const ans = await buildSmartReply(q);
-        typing.remove();
-        if (ans) {
-          addMsg(ans, "bot");
-        } else {
-          postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "Strong KB Bot" });
-          addMsg(bn ? "নতুন প্রশ্নটি Support Desk-এ লগ হয়েছে। ম্যানেজারের সাথে কথা বলুন:" : "Logged to Support Desk. Connect with the manager below:", "bot");
-          escalateManager(q, bn);
-        }
-      }, 220);
-    }
-
-    function sendQuick(text) {
-      toggleChat(true);
-      addMsg(text, "user");
-      replyBot(text);
-    }
-
-    chatForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const q = chatInput.value.trim();
-      if (!q) return;
-      addMsg(q, "user");
-      chatInput.value = "";
-      replyBot(q);
-    });
 
     function selectPkg(el) {
       document.querySelectorAll(".pkg").forEach(x => x.classList.remove("active"));
@@ -663,58 +635,100 @@
 
     function previewYouTubeUrl() {
       const id = extractYouTubeId(ytVideoUrl.value.trim());
-      if (id) {
-        ytThumb.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
-        ytPreview.style.display = "block";
-      } else {
-        ytPreview.style.display = "none";
-      }
+      if (id) { ytThumb.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`; ytPreview.style.display = "block"; }
+      else { ytPreview.style.display = "none"; }
     }
 
-    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v8") === "1";
+    function toggleChat(force) {
+      const open = typeof force === "boolean" ? force : !chatPanel.classList.contains("open");
+      chatPanel.classList.toggle("open", open);
+      if (open) chatInput.focus();
+    }
 
+    function addMsg(text, who = "bot") {
+      const d = document.createElement("div");
+      d.className = `msg ${who}`; d.textContent = text;
+      chatBody.appendChild(d); chatBody.scrollTop = chatBody.scrollHeight;
+      return d;
+    }
+
+    function escalateManager(userText = "", bn = true) {
+      const waUrl = `https://wa.me/${DESK_WA}?text=${encodeURIComponent(`Support Team Escalation:\n${userText || "Please assist with Monthly/Yearly or custom inquiry."}`)}`;
+      const m = addMsg(bn ? "সরাসরি Support Team-এর সাথে যোগাযোগ করুন:" : "Connect directly with our Support Team:");
+      const row = document.createElement("div");
+      row.className = "dispatch-row";
+      row.innerHTML = `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener noreferrer" href="${waUrl}">WhatsApp Support</a>
+        <a class="btn btn-sm btn-mail" href="mailto:${MANAGER_EMAIL}?subject=${encodeURIComponent("Support Team Inquiry")}&body=${encodeURIComponent(userText || "Need assistance.")}">Email Desk</a>`;
+      m.appendChild(row); chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    async function buildSmartReply(q) {
+      const bn = isBangla(q), s = q.toLowerCase();
+      const tokMatch = s.match(/\bord-\d+\b/i);
+      if (tokMatch) {
+        const tok = tokMatch[0].toUpperCase();
+        const found = (await fbGetOrder(tok)) || loadLocal().find(o => o.id.toUpperCase() === tok);
+        if (found) return bn ? `অর্ডার ${found.id}: ${found.pkgLabel} • স্ট্যাটাস: ${found.status}` : `Order ${found.id}: ${found.pkgLabel} • Status: ${found.status}`;
+        return bn ? `${tok} ডাটাবেসে পাওয়া যায়নি।` : `${tok} was not found.`;
+      }
+      let best = null, bestScore = 0;
+      for (const item of KB_FAQ) {
+        let score = 0;
+        for (const kw of item.k) if (s.includes(kw.toLowerCase())) score += kw.length;
+        if (score > bestScore) { bestScore = score; best = item; }
+      }
+      return best ? (bn ? best.bn : best.en) : null;
+    }
+
+    function replyBot(q) {
+      const bn = isBangla(q);
+      const typing = addMsg(bn ? "টাইপ করছে..." : "Checking...", "bot typing");
+      setTimeout(async () => {
+        const ans = await buildSmartReply(q);
+        typing.remove();
+        if (ans) addMsg(ans, "bot");
+        else {
+          postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "Rate KB Bot" });
+          addMsg(bn ? "প্রশ্নটি Support Desk-এ লগ হয়েছে। Support Team-এর সাথে কথা বলুন:" : "Logged to Support Desk. Contact the Support Team below:", "bot");
+          escalateManager(q, bn);
+        }
+      }, 200);
+    }
+
+    function sendQuick(text) { toggleChat(true); addMsg(text, "user"); replyBot(text); }
+    chatForm.addEventListener("submit", e => { e.preventDefault(); const q = chatInput.value.trim(); if (!q) return; addMsg(q, "user"); chatInput.value = ""; replyBot(q); });
+
+    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v9") === "1";
     async function openAdmin() {
       const p = prompt("PIN:"); if (p === null) return;
       if (normalizePin(p) === PIN_LATIN || p.trim() === PIN_BANGLA) {
-        sessionStorage.setItem("sr_7030_admin_v8", "1");
-        await refreshFromCloud();
-        renderAdmin();
-        secretBox.scrollIntoView({ behavior: "smooth" });
-      } else {
-        showToast("Invalid PIN");
-      }
+        sessionStorage.setItem("sr_7030_admin_v9", "1");
+        await refreshFromCloud(); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
+      } else showToast("Invalid PIN");
     }
-    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v8"); renderAdmin(); };
+    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v9"); renderAdmin(); };
 
     async function setStatus(id, status) {
       if (!isAdmin()) return;
-      const list = loadLocal();
-      const item = list.find(o => o.id === id);
-      if (!item) return;
-      item.status = status;
-      saveLocal(list);
-      await fbSaveOrder(item);
+      const list = loadLocal(); const item = list.find(o => o.id === id); if (!item) return;
+      item.status = status; saveLocal(list); await fbSaveOrder(item);
       showToast(`${id} → ${status} (Synced)`);
       if (trackInput.value.trim().toUpperCase() === id) trackOrder();
     }
 
     function postFormspree(payload) {
-      const fd = new FormData();
-      Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
+      const fd = new FormData(); Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
       return fetch(FORMSPREE_URL, { method: "POST", body: fd, headers: { Accept: "application/json" } }).catch(() => null);
     }
 
     function showDispatch({ token, meta, deskWa, clientPhone, clientEmail, subject, bodyText }) {
-      receiptToken.textContent = token;
-      receiptMeta.textContent = meta;
-      deskWaBtn.href = deskWa;
+      receiptToken.textContent = token; receiptMeta.textContent = meta; deskWaBtn.href = deskWa;
       const phone = cleanPhone(clientPhone);
       clientWaBtn.style.display = phone ? "inline-flex" : "none";
       if (phone) clientWaBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(bodyText)}`;
       clientMailBtn.style.display = clientEmail && clientEmail !== "-" ? "inline-flex" : "none";
       if (clientEmail && clientEmail !== "-") clientMailBtn.href = `mailto:${encodeURIComponent(clientEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-      receiptBox.style.display = "block";
-      trackInput.value = token; trackOrder();
+      receiptBox.style.display = "block"; trackInput.value = token; trackOrder();
     }
 
     const badge = s => s === "100% Settled" ? `<span class="pill pill-done">100% Settled</span>`
@@ -725,10 +739,7 @@
       const raw = trackInput.value.trim().toUpperCase(); if (!raw) return;
       trackResult.innerHTML = `<div style="font-size:13px;color:var(--muted);">Checking Firebase for <strong>${raw}</strong>...</div>`;
       const o = (await fbGetOrder(raw)) || loadLocal().find(x => x.id.toUpperCase() === raw);
-      if (!o) {
-        trackResult.innerHTML = `<div style="font-size:13px;color:var(--muted);">No record for <strong>${raw}</strong> found.</div>`;
-        return;
-      }
+      if (!o) { trackResult.innerHTML = `<div style="font-size:13px;color:var(--muted);">No record for <strong>${raw}</strong> found.</div>`; return; }
       const d2 = o.status === "30% Claimed" || o.status === "100% Settled";
       const d4 = o.status === "100% Settled";
       trackResult.innerHTML = `
@@ -761,8 +772,7 @@
 
     orderForm.addEventListener("submit", async e => {
       e.preventDefault();
-      orderSubmitBtn.disabled = true;
-      orderSubmitBtn.textContent = "Syncing to Firebase...";
+      orderSubmitBtn.disabled = true; orderSubmitBtn.textContent = "Syncing to Firebase...";
       const { total, p70, p30 } = syncCalc();
       const pkgLabel = packageSelect.selectedOptions[0].dataset.label;
       const cloudList = (await fbGetAllOrders()) || loadLocal();
@@ -771,81 +781,48 @@
         id: token, brand: brandName.value.trim(), email: businessEmail.value.trim(),
         phone: clientPhone.value.trim(), pkgLabel, total, p70, p30,
         method: paymentMethod.value, txid: txidInput.value.trim(),
-        notes: notesInput.value.trim(), status: "70% Locked",
-        createdAt: new Date().toISOString()
+        notes: notesInput.value.trim(), status: "70% Locked", createdAt: new Date().toISOString()
       };
-      cloudList.push(order);
-      saveLocal(cloudList);
-      await fbSaveOrder(order);
+      cloudList.push(order); saveLocal(cloudList); await fbSaveOrder(order);
       payoutOrderId.value = token;
 
       const receiptText = [
         `SR Official Partnerships — Escrow Receipt (${token})`,
-        `Brand: ${order.brand}`,
-        `Package: ${pkgLabel} ($${total.toLocaleString()})`,
-        `70% Locked: $${p70.toLocaleString()} (TXID: ${order.txid})`,
-        `30% Due on YouTube URL: $${p30.toLocaleString()}`
+        `Brand: ${order.brand}`, `Package: ${pkgLabel} ($${total.toLocaleString()})`,
+        `70% Locked: $${p70.toLocaleString()} (TXID: ${order.txid})`, `30% Due on YouTube URL: $${p30.toLocaleString()}`
       ].join("\n");
 
-      const deskWa = `https://wa.me/${DESK_WA}?text=${encodeURIComponent(receiptText)}`;
       postFormspree({ Type: "70% Lock", Order_ID: token, Brand: order.brand, Email: order.email, Phone: order.phone, Total: total, Paid_70: p70, Due_30: p30, TXID: order.txid });
-      showDispatch({ token, meta: `70% ($${p70.toLocaleString()}) locked • 30% ($${p30.toLocaleString()}) due on YouTube URL`, deskWa, clientPhone: order.phone, clientEmail: order.email, subject: `Escrow Receipt — ${token}`, bodyText: receiptText });
+      showDispatch({ token, meta: `70% ($${p70.toLocaleString()}) locked • 30% ($${p30.toLocaleString()}) due on YouTube URL`, deskWa: `https://wa.me/${DESK_WA}?text=${encodeURIComponent(receiptText)}`, clientPhone: order.phone, clientEmail: order.email, subject: `Escrow Receipt — ${token}`, bodyText: receiptText });
       orderForm.reset(); syncCalc();
-      orderSubmitBtn.disabled = false;
-      orderSubmitBtn.textContent = "Lock 70% Order & Sync to Cloud";
+      orderSubmitBtn.disabled = false; orderSubmitBtn.textContent = "Lock 70% Order & Sync to Cloud";
       showToast(`${token} saved to Firebase!`);
     });
 
     payoutForm.addEventListener("submit", async e => {
       e.preventDefault();
-      const id = payoutOrderId.value.trim().toUpperCase();
-      const url = ytVideoUrl.value.trim();
-      const wallet = payoutWallet.value.trim();
-      if (!extractYouTubeId(url)) {
-        showToast("Please paste a valid YouTube video URL.");
-        return;
-      }
-
-      payoutSubmitBtn.disabled = true;
-      payoutSubmitBtn.textContent = "Syncing 30% Claim...";
+      const id = payoutOrderId.value.trim().toUpperCase(), url = ytVideoUrl.value.trim(), wallet = payoutWallet.value.trim();
+      if (!extractYouTubeId(url)) { showToast("Please paste a valid YouTube video URL."); return; }
+      payoutSubmitBtn.disabled = true; payoutSubmitBtn.textContent = "Syncing 30% Claim...";
       let item = (await fbGetOrder(id)) || loadLocal().find(o => o.id.toUpperCase() === id);
-      if (!item) {
-        item = { id, brand: "External Claim", email: "-", phone: "", pkgLabel: "Milestone", total: 0, p70: 0, p30: 0, txid: "-", status: "30% Claimed" };
-      } else {
-        item.status = "30% Claimed";
-      }
-      item.videoUrl = url;
-      item.payoutWallet = wallet;
-      item.claimedAt = new Date().toISOString();
-
-      const list = loadLocal().filter(x => x.id.toUpperCase() !== id);
-      list.push(item);
-      saveLocal(list);
-      await fbSaveOrder(item);
+      if (!item) item = { id, brand: "External Claim", email: "-", phone: "", pkgLabel: "Milestone", total: 0, p70: 0, p30: 0, txid: "-", status: "30% Claimed" };
+      else item.status = "30% Claimed";
+      item.videoUrl = url; item.payoutWallet = wallet; item.claimedAt = new Date().toISOString();
+      const list = loadLocal().filter(x => x.id.toUpperCase() !== id); list.push(item); saveLocal(list); await fbSaveOrder(item);
 
       const claimText = [
         `SR Official Partnerships — 30% Payout Claim (${id})`,
-        `Live YouTube URL: ${url}`,
-        `30% Balance Due: $${item.p30 ? Number(item.p30).toLocaleString() : "Per Contract"}`,
-        `Payout Destination: ${wallet}`
+        `Live YouTube URL: ${url}`, `30% Balance Due: $${item.p30 ? Number(item.p30).toLocaleString() : "Per Contract"}`, `Payout Destination: ${wallet}`
       ].join("\n");
 
-      const deskWa = `https://wa.me/${DESK_WA}?text=${encodeURIComponent(claimText)}`;
       postFormspree({ Type: "30% Claim", Order_ID: id, YouTube_URL: url, Payout_Wallet: wallet });
-      showDispatch({ token: id, meta: `30% payout claim synced for ${url}`, deskWa, clientPhone: item.phone, clientEmail: item.email, subject: `30% Payout Claim — ${id}`, bodyText: claimText });
-      payoutForm.reset();
-      ytPreview.style.display = "none";
-      payoutSubmitBtn.disabled = false;
-      payoutSubmitBtn.textContent = "Verify URL & Sync 30% Claim";
+      showDispatch({ token: id, meta: `30% payout claim synced for ${url}`, deskWa: `https://wa.me/${DESK_WA}?text=${encodeURIComponent(claimText)}`, clientPhone: item.phone, clientEmail: item.email, subject: `30% Payout Claim — ${id}`, bodyText: claimText });
+      payoutForm.reset(); ytPreview.style.display = "none";
+      payoutSubmitBtn.disabled = false; payoutSubmitBtn.textContent = "Verify URL & Sync 30% Claim";
       showToast(`${id} claim synced to Firebase!`);
     });
 
-    document.addEventListener("DOMContentLoaded", () => {
-      syncCalc();
-      renderAdmin();
-      refreshFromCloud();
-    });
+    document.addEventListener("DOMContentLoaded", () => { syncCalc(); renderAdmin(); refreshFromCloud(); });
   </script>
 </body>
 </html>
-```
