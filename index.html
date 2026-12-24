@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR Official Partnerships — Creator Escrow & 70/30 Hub</title>
+  <title>SR Official Partnerships — Multi-Channel Escrow & 70/30 Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -110,9 +110,9 @@
     .card-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
     .card-sub { font-size: 13px; color: var(--muted); }
 
-    .tier-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .channel-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 8px 13px; border-radius: 12px; border: 1px solid var(--line);
+      padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line);
       background: rgba(15, 25, 46, 0.75); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .tab-btn.active { border-color: var(--line-hi); color: var(--mint); background: rgba(16, 185, 129, 0.14); }
@@ -123,10 +123,10 @@
     }
     .pkg-group-label:first-child { margin-top: 0; }
 
-    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
-    @media (max-width: 860px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
+    .pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    @media (max-width: 920px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .pkg-grid { grid-template-columns: 1fr; } }
-    .pkg { padding: 15px; border-radius: 18px; cursor: pointer; background: rgba(15, 25, 46, 0.72); border: 1px solid var(--line); position: relative; }
+    .pkg { padding: 15px; border-radius: 18px; cursor: pointer; background: rgba(15, 25, 46, 0.72); border: 1px solid var(--line); }
     .pkg:hover, .pkg.active { border-color: var(--line-hi); background: rgba(16, 185, 129, 0.08); }
     .pkg-tag {
       display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
@@ -200,7 +200,6 @@
     .admin-item { padding: 14px; border-radius: 16px; background: rgba(4, 7, 15, 0.68); border: 1px solid var(--line); margin-bottom: 10px; }
     .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-    /* Chatbot Widget */
     .chat-fab {
       position: fixed; right: 20px; bottom: 20px; z-index: 90;
       display: inline-flex; align-items: center; gap: 9px;
@@ -253,11 +252,11 @@
         <div class="mark">SR</div>
         <div>
           <div class="brand-title">SR Official Partnerships</div>
-          <div class="brand-sub">70/30 Escrow • Live Firebase Cloud Sync</div>
+          <div class="brand-sub">Multi-Channel 70/30 Escrow • Live Firebase Sync</div>
         </div>
       </div>
       <nav class="nav-actions">
-        <a href="#packages" class="btn btn-sm">Packages</a>
+        <a href="#packages" class="btn btn-sm">Rate Cards</a>
         <a href="#order-section" class="btn btn-sm">70% Lock</a>
         <a href="#claim-section" class="btn btn-primary btn-sm">30% URL Claim</a>
         <button type="button" class="btn btn-sm" onclick="toggleChat(true)">Support Chat</button>
@@ -266,8 +265,8 @@
 
     <section class="hero">
       <div class="badge-live"><span class="dot"></span> <span id="cloudStatusText">Firebase Cloud Sync Active • Real-Time Escrow</span></div>
-      <h1>70% upfront slot lock. 30% triggered on live YouTube URL.</h1>
-      <p>Clients lock 70% before production. Every Order Token syncs live to our cloud database—paste the YouTube URL to claim 30% or track any token from any device.</p>
+      <h1>Each channel keeps its own rate. 70/30 escrow stays unified.</h1>
+      <p>Switch between the standard rate card for @aftab_ssc / ChartCraft BD and the separate premium rate card for @traderdevsahu.</p>
 
       <div class="metrics">
         <div class="metric"><div class="val">70%</div><div class="lbl">Upfront Deposit at Order Lock</div></div>
@@ -277,15 +276,15 @@
 
       <div class="channels">
         <a class="channel-card" href="https://youtube.com/@traderdevsahu?si=a7p0EPh44ZOhwgru" target="_blank" rel="noopener noreferrer">
-          <div><div style="font-weight:700;font-size:14px;">TraderDevSahu</div><div style="font-size:12px;color:var(--mint);">@traderdevsahu • Active Rate Tier</div></div>
+          <div><div style="font-weight:700;font-size:14px;">TraderDevSahu</div><div style="font-size:12px;color:var(--mint);">@traderdevsahu • New Premium Rates</div></div>
           <span class="btn btn-sm">Open ↗</span>
         </a>
         <a class="channel-card" href="https://youtube.com/@aftab_ssc?si=MK5Qijb45CM8yOrt" target="_blank" rel="noopener noreferrer">
-          <div><div style="font-weight:700;font-size:14px;">iraq algeria أفتاب خان</div><div style="font-size:12px;color:var(--muted);">@aftab_ssc • Primary Channel</div></div>
+          <div><div style="font-weight:700;font-size:14px;">iraq algeria أفتاب خان</div><div style="font-size:12px;color:var(--muted);">@aftab_ssc • Original Standard Rates</div></div>
           <span class="btn btn-sm">Open ↗</span>
         </a>
         <a class="channel-card" href="https://www.youtube.com/results?search_query=ChartCraft+BD" target="_blank" rel="noopener noreferrer">
-          <div><div style="font-weight:700;font-size:14px;">ChartCraft BD</div><div style="font-size:12px;color:var(--muted);">Community Channel</div></div>
+          <div><div style="font-weight:700;font-size:14px;">ChartCraft BD</div><div style="font-size:12px;color:var(--muted);">Community • Original Standard Rates</div></div>
           <span class="btn btn-sm">Open ↗</span>
         </a>
       </div>
@@ -294,93 +293,27 @@
     <section id="packages" class="card">
       <div class="card-head">
         <div>
-          <div class="card-title">Partnership Packages — @traderdevsahu Rate Card</div>
-          <div class="card-sub">Separate production quality tiers for Shorts, 4–8 Min Long, and 8–20 Min Pro Long videos.</div>
+          <div id="rateCardTitle" class="card-title">Rate Card — @traderdevsahu (New Channel)</div>
+          <div id="rateCardSub" class="card-sub">Separate pricing for Shorts, 4–8 Min Long, and 8–20 Min Pro Long videos.</div>
         </div>
-        <div class="tier-tabs">
-          <button type="button" class="tab-btn active" onclick="filterTier('all', this)">All Tiers</button>
-          <button type="button" class="tab-btn" onclick="filterTier('shorts', this)">Shorts</button>
-          <button type="button" class="tab-btn" onclick="filterTier('long48', this)">Long 4–8m</button>
-          <button type="button" class="tab-btn" onclick="filterTier('long820', this)">Long 8–20m (Pro)</button>
+        <div class="channel-tabs">
+          <button type="button" id="tabPremium" class="tab-btn active" onclick="switchRateTier('premium')">@traderdevsahu (New)</button>
+          <button type="button" id="tabStandard" class="tab-btn" onclick="switchRateTier('standard')">@aftab_ssc &amp; ChartCraft BD (Original)</button>
         </div>
       </div>
 
-      <div class="pkg-group-label" data-tier="shorts">Shorts Packages</div>
-      <div class="pkg-grid" data-tier="shorts">
-        <div class="pkg active" data-amt="1200" data-label="Single Short Video (@traderdevsahu)" onclick="selectPkg(this)">
-          <span class="pkg-tag">SHORTS</span>
-          <div class="pkg-name">Single Short Video</div>
-          <div class="pkg-price">$1,200</div>
-          <div class="pkg-split">70% $840 • 30% $360</div>
-        </div>
-        <div class="pkg" data-amt="3500" data-label="3x Shorts Pack (@traderdevsahu)" onclick="selectPkg(this)">
-          <span class="pkg-tag">SHORTS PACK</span>
-          <div class="pkg-name">3x Shorts Pack</div>
-          <div class="pkg-price">$3,500</div>
-          <div class="pkg-split">70% $2,450 • 30% $1,050</div>
-        </div>
-        <div class="pkg" data-amt="11000" data-label="10x Shorts Pack (@traderdevsahu)" onclick="selectPkg(this)">
-          <span class="pkg-tag">BULK SHORTS</span>
-          <div class="pkg-name">10x Shorts Pack</div>
-          <div class="pkg-price">$11,000</div>
-          <div class="pkg-split">70% $7,700 • 30% $3,300</div>
-        </div>
-      </div>
-
-      <div class="pkg-group-label" data-tier="long48">Long-Form (4–8 Minutes)</div>
-      <div class="pkg-grid" data-tier="long48">
-        <div class="pkg" data-amt="5000" data-label="Single Long 4–8 Min (@traderdevsahu)" onclick="selectPkg(this)">
-          <span class="pkg-tag">LONG 4–8M</span>
-          <div class="pkg-name">Single Long (4–8 Min)</div>
-          <div class="pkg-price">$5,000</div>
-          <div class="pkg-split">70% $3,500 • 30% $1,500</div>
-        </div>
-        <div class="pkg" data-amt="14000" data-label="3x Long 4–8 Min Pack (@traderdevsahu)" onclick="selectPkg(this)">
-          <span class="pkg-tag">LONG PACK</span>
-          <div class="pkg-name">3x Long (4–8 Min)</div>
-          <div class="pkg-price">$14,000</div>
-          <div class="pkg-split">70% $9,800 • 30% $4,200</div>
-        </div>
-        <div class="pkg" data-amt="45000" data-label="10x Long 4–8 Min Pack (@traderdevsahu)" onclick="selectPkg(this)">
-          <span class="pkg-tag">BULK LONG</span>
-          <div class="pkg-name">10x Long (4–8 Min)</div>
-          <div class="pkg-price">$45,000</div>
-          <div class="pkg-split">70% $31,500 • 30% $13,500</div>
-        </div>
-      </div>
-
-      <div class="pkg-group-label" data-tier="long820">Long-Form (8–20 Minutes — Separate Pro Quality)</div>
-      <div class="pkg-grid" data-tier="long820">
-        <div class="pkg" data-amt="8000" data-label="Single Long 8–20 Min Pro (@traderdevsahu)" onclick="selectPkg(this)">
-          <span class="pkg-tag">PRO QUALITY • 8–20M</span>
-          <div class="pkg-name">Single Long (8–20 Min)</div>
-          <div class="pkg-price">$8,000</div>
-          <div class="pkg-split">70% $5,600 • 30% $2,400</div>
-        </div>
-        <div class="pkg" data-amt="23000" data-label="3x Long 8–20 Min Pro Pack (@traderdevsahu)" onclick="selectPkg(this)">
-          <span class="pkg-tag">PRO PACK • 8–20M</span>
-          <div class="pkg-name">3x Long (8–20 Min)</div>
-          <div class="pkg-price">$23,000</div>
-          <div class="pkg-split">70% $16,100 • 30% $6,900</div>
-        </div>
-        <div class="pkg" data-amt="72000" data-label="10x Long 8–20 Min Pro Pack (@traderdevsahu)" onclick="selectPkg(this)">
-          <span class="pkg-tag">FLAGSHIP • 8–20M</span>
-          <div class="pkg-name">10x Long (8–20 Min)</div>
-          <div class="pkg-price">$72,000</div>
-          <div class="pkg-split">70% $50,400 • 30% $21,600</div>
-        </div>
-      </div>
+      <div id="packagesDynamic"></div>
 
       <div class="retainer-banner">
         <div>
-          <div style="font-weight:800;font-size:14px;color:var(--mint);">Monthly &amp; Yearly Partnership Contracts</div>
+          <div style="font-weight:800;font-size:14px;color:var(--mint);">Monthly &amp; Yearly Retainer Packages</div>
           <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">
-            মান্থলি (Monthly) ও ইয়ারলি (Yearly) কাস্টম প্যাকেজের জন্য সরাসরি আমাদের Support Team-এর সাথে যোগাযোগ করুন।
+            মান্থলি (Monthly) এবং ইয়ারলি (Yearly) প্যাকেজের জন্য সরাসরি আমাদের Support Team-এর সাথে যোগাযোগ করুন।
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="https://wa.me/601174859137?text=Hello%20Support%20Team%2C%20I%20would%20like%20to%20discuss%20a%20Monthly%20or%20Yearly%20retainer%20for%20%40traderdevsahu." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp Support Team</a>
-          <a href="mailto:partnerships.srofficial@gmail.com?subject=Monthly%20%2F%20Yearly%20Retainer%20Inquiry%20(%40traderdevsahu)" class="btn btn-sm btn-mail">Email Support Team</a>
+          <a href="https://wa.me/601174859137?text=Hello%20Support%20Team%2C%20I%20would%20like%20to%20discuss%20a%20Monthly%20or%20Yearly%20partnership." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp Support Team</a>
+          <a href="mailto:partnerships.srofficial@gmail.com?subject=Monthly%20%2F%20Yearly%20Partnership%20Inquiry" class="btn btn-sm btn-mail">Email Support Team</a>
         </div>
       </div>
     </section>
@@ -406,19 +339,7 @@
           </div>
           <div class="row-2">
             <div class="field"><input type="tel" id="clientPhone" placeholder="Client WhatsApp (e.g. 60123456789)" /></div>
-            <div class="field">
-              <select id="packageSelect" onchange="syncCalc()">
-                <option value="1200" data-label="Single Short Video (@traderdevsahu)">Single Short Video — $1,200</option>
-                <option value="3500" data-label="3x Shorts Pack (@traderdevsahu)">3x Shorts Pack — $3,500</option>
-                <option value="11000" data-label="10x Shorts Pack (@traderdevsahu)">10x Shorts Pack — $11,000</option>
-                <option value="5000" data-label="Single Long 4–8 Min (@traderdevsahu)">Single Long (4–8 Min) — $5,000</option>
-                <option value="14000" data-label="3x Long 4–8 Min Pack (@traderdevsahu)">3x Long (4–8 Min) — $14,000</option>
-                <option value="45000" data-label="10x Long 4–8 Min Pack (@traderdevsahu)">10x Long (4–8 Min) — $45,000</option>
-                <option value="8000" data-label="Single Long 8–20 Min Pro (@traderdevsahu)">Single Long (8–20 Min Pro) — $8,000</option>
-                <option value="23000" data-label="3x Long 8–20 Min Pro Pack (@traderdevsahu)">3x Long (8–20 Min Pro) — $23,000</option>
-                <option value="72000" data-label="10x Long 8–20 Min Pro Pack (@traderdevsahu)">10x Long (8–20 Min Pro) — $72,000</option>
-              </select>
-            </div>
+            <div class="field"><select id="packageSelect" onchange="syncCalc()"></select></div>
           </div>
           <div id="splitCalc" class="split-bar"><span>70% Upfront: <strong>$840</strong></span><span>30% On URL: <strong>$360</strong></span></div>
           <div class="row-2">
@@ -430,7 +351,7 @@
             </div>
             <div class="field"><input type="text" id="txidInput" placeholder="70% Deposit TXID" required /></div>
           </div>
-          <div class="field"><textarea id="notesInput" placeholder="Promo code, target channel (@traderdevsahu), Monthly/Yearly notes & brief..."></textarea></div>
+          <div class="field"><textarea id="notesInput" placeholder="Promo code, Monthly/Yearly request, or campaign brief..."></textarea></div>
           <button type="submit" id="orderSubmitBtn" class="btn btn-primary btn-block">Lock 70% Order &amp; Sync to Cloud</button>
         </form>
       </section>
@@ -491,26 +412,23 @@
     </footer>
   </div>
 
-  <!-- Support Chatbot -->
   <button type="button" class="chat-fab" onclick="toggleChat()">💬 Support Bot</button>
   <aside id="chatPanel" class="chat-panel" aria-label="Business Support Chatbot">
     <div class="chat-head">
       <div>
-        <div style="font-weight:800;font-size:13.5px;">SR Support Bot (@traderdevsahu)</div>
-        <div style="font-size:11px;color:var(--mint);">● Updated Rate KB + Live Token Lookup</div>
+        <div style="font-weight:800;font-size:13.5px;">SR Support Bot (Multi-Channel)</div>
+        <div style="font-size:11px;color:var(--mint);">● Both Rate Cards + Live Token Lookup</div>
       </div>
       <button type="button" class="btn btn-sm" onclick="toggleChat(false)">✕</button>
     </div>
     <div id="chatBody" class="chat-body">
-      <div class="msg bot">Hi / হ্যালো! @traderdevsahu-এর নতুন রেট কার্ড, Monthly/Yearly কাস্টম প্যাক, 70/30 Escrow বা আপনার টোকেন (যেমন ORD-1001) লিখে প্রশ্ন করুন।</div>
+      <div class="msg bot">Hi / হ্যালো! @traderdevsahu-এর নতুন রেট এবং @aftab_ssc / ChartCraft BD-এর আগের রেট—দুটোই চালু আছে। Monthly/Yearly কাস্টম প্যাক বা ORD-1001 লিখে প্রশ্ন করুন।</div>
     </div>
     <div class="quick-chips">
-      <button type="button" class="chip" onclick="sendQuick('Single short')">1x Short $1,200</button>
-      <button type="button" class="chip" onclick="sendQuick('3 shorts')">3x Short $3,500</button>
-      <button type="button" class="chip" onclick="sendQuick('10 shorts')">10x Short $11K</button>
-      <button type="button" class="chip" onclick="sendQuick('Long 4-8 min')">4–8m $5K</button>
-      <button type="button" class="chip" onclick="sendQuick('Long 8-20 min')">8–20m $8K</button>
-      <button type="button" class="chip" onclick="sendQuick('Monthly yearly')">Monthly/Yearly</button>
+      <button type="button" class="chip" onclick="sendQuick('traderdevsahu short')">New Short $1,200</button>
+      <button type="button" class="chip" onclick="sendQuick('aftab short')">Old Short $650</button>
+      <button type="button" class="chip" onclick="sendQuick('long 8-20 min')">8–20m $8,000</button>
+      <button type="button" class="chip" onclick="sendQuick('monthly yearly')">Monthly/Yearly</button>
       <button type="button" class="chip" onclick="escalateManager('', true)">Support Team</button>
     </div>
     <form id="chatForm" class="chat-foot">
@@ -522,7 +440,7 @@
   <div id="toast" class="toast">Copied!</div>
 
   <script>
-    const STORAGE_KEY = "sr_70_30_portal_v9";
+    const STORAGE_KEY = "sr_70_30_portal_v10";
     const FIREBASE_BASE = "https://sr-orders-default-rtdb.firebaseio.com/orders";
     const FORMSPREE_URL = "https://formspree.io/f/xljnbbja";
     const DESK_WA = "601174859137";
@@ -530,22 +448,72 @@
     const PIN_LATIN = "159020";
     const PIN_BANGLA = "১৫৯০২০";
 
+    const RATE_CARDS = {
+      premium: {
+        title: "Rate Card — @traderdevsahu (New Channel)",
+        sub: "Separate pricing for Shorts, 4–8 Min Long, and 8–20 Min Pro Long videos.",
+        groups: [
+          {
+            label: "Shorts Packages (@traderdevsahu)",
+            items: [
+              { amt: 1200, tag: "SHORTS", name: "Single Short Video", price: "$1,200", label: "Single Short Video (@traderdevsahu)" },
+              { amt: 3500, tag: "SHORTS PACK", name: "3x Shorts Pack", price: "$3,500", label: "3x Shorts Pack (@traderdevsahu)" },
+              { amt: 11000, tag: "BULK SHORTS", name: "10x Shorts Pack", price: "$11,000", label: "10x Shorts Pack (@traderdevsahu)" }
+            ]
+          },
+          {
+            label: "Long-Form (4–8 Minutes)",
+            items: [
+              { amt: 5000, tag: "LONG 4–8M", name: "Single Long (4–8 Min)", price: "$5,000", label: "Single Long 4–8 Min (@traderdevsahu)" },
+              { amt: 14000, tag: "LONG PACK", name: "3x Long (4–8 Min)", price: "$14,000", label: "3x Long 4–8 Min (@traderdevsahu)" },
+              { amt: 45000, tag: "BULK LONG", name: "10x Long (4–8 Min)", price: "$45,000", label: "10x Long 4–8 Min (@traderdevsahu)" }
+            ]
+          },
+          {
+            label: "Long-Form (8–20 Minutes — Pro Quality)",
+            items: [
+              { amt: 8000, tag: "PRO • 8–20M", name: "Single Long (8–20 Min)", price: "$8,000", label: "Single Long 8–20 Min Pro (@traderdevsahu)" },
+              { amt: 23000, tag: "PRO PACK", name: "3x Long (8–20 Min)", price: "$23,000", label: "3x Long 8–20 Min Pro (@traderdevsahu)" },
+              { amt: 72000, tag: "FLAGSHIP", name: "10x Long (8–20 Min)", price: "$72,000", label: "10x Long 8–20 Min Pro (@traderdevsahu)" }
+            ]
+          }
+        ]
+      },
+      standard: {
+        title: "Rate Card — @aftab_ssc & ChartCraft BD (Original)",
+        sub: "Previous standard rates kept intact for existing channels.",
+        groups: [
+          {
+            label: "Shorts Packages (Original)",
+            items: [
+              { amt: 650, tag: "SHORTS", name: "Single Short Video", price: "$650", label: "Single Short Video (@aftab_ssc)" },
+              { amt: 1800, tag: "SHORTS PACK", name: "3x Shorts Pack", price: "$1,800", label: "3x Shorts Pack (@aftab_ssc)" },
+              { amt: 12000, tag: "BULK SHORTS", name: "10x Shorts Pack", price: "$12,000", label: "10x Shorts Pack (@aftab_ssc)" },
+              { amt: 22000, tag: "MEGA SHORTS", name: "20x Shorts Pack", price: "$22,000", label: "20x Shorts Pack (@aftab_ssc)" }
+            ]
+          },
+          {
+            label: "Long-Form Packages (Original)",
+            items: [
+              { amt: 2000, tag: "4–8 MIN", name: "Single Long (4–8 Min)", price: "$2,000", label: "Single Long 4–8 Min (@aftab_ssc)" },
+              { amt: 22000, tag: "12X PACK", name: "12x Long (4–8 Min)", price: "$22,000", label: "12x Long 4–8 Min (@aftab_ssc)" },
+              { amt: 5000, tag: "8–20 MIN", name: "Single Long (8–20 Min)", price: "$5,000", label: "Single Long 8–20 Min (@aftab_ssc)" },
+              { amt: 42500, tag: "10X PACK", name: "10x Long (8–20 Min)", price: "$40K–$45K", label: "10x Long 8–20 Min (@aftab_ssc)" }
+            ]
+          }
+        ]
+      }
+    };
+
+    let activeTier = "premium";
+
     const KB_FAQ = [
-      { k: ["short", "single short", "শর্ট", "সিঙ্গেল শর্ট"], bn: "Single Short Video (@traderdevsahu): $1,200 (70% $840 | 30% $360)।", en: "Single Short Video (@traderdevsahu): $1,200 (70% $840 | 30% $360)." },
-      { k: ["3 shorts", "3x", "তিনটা শর্ট", "৩ শর্ট"], bn: "3x Shorts Pack: $3,500 (70% $2,450 | 30% $1,050)।", en: "3x Shorts Pack: $3,500 (70% $2,450 | 30% $1,050)." },
-      { k: ["10 shorts", "10x", "দশটা শর্ট", "১০ শর্ট"], bn: "10x Shorts Pack: $11,000 (70% $7,700 | 30% $3,300)।", en: "10x Shorts Pack: $11,000 (70% $7,700 | 30% $3,300)." },
-      { k: ["long 4-8", "4-8 min", "৪-৮ মিনিট", "সিঙ্গেল লং"], bn: "Single Long (4–8 Min): $5,000 (70% $3,500 | 30% $1,500)।", en: "Single Long (4–8 Min): $5,000 (70% $3,500 | 30% $1,500)." },
-      { k: ["3 long 4-8", "14000", "তিনটা লং ৪-৮"], bn: "3x Long (4–8 Min): $14,000 (70% $9,800 | 30% $4,200)।", en: "3x Long (4–8 Min): $14,000 (70% $9,800 | 30% $4,200)." },
-      { k: ["10 long 4-8", "45000", "দশটা লং ৪-৮"], bn: "10x Long (4–8 Min): $45,000 (70% $31,500 | 30% $13,500)।", en: "10x Long (4–8 Min): $45,000 (70% $31,500 | 30% $13,500)." },
-      { k: ["long 8-20", "8-20 min", "৮-২০ মিনিট", "8000", "pro"], bn: "Single Long (8–20 Min Pro Quality): $8,000 (70% $5,600 | 30% $2,400)।", en: "Single Long (8–20 Min Pro Quality): $8,000 (70% $5,600 | 30% $2,400)." },
-      { k: ["3 long 8-20", "23000"], bn: "3x Long (8–20 Min Pro): $23,000 (70% $16,100 | 30% $6,900)।", en: "3x Long (8–20 Min Pro): $23,000 (70% $16,100 | 30% $6,900)." },
-      { k: ["10 long 8-20", "72000"], bn: "10x Long (8–20 Min Pro): $72,000 (70% $50,400 | 30% $21,600)।", en: "10x Long (8–20 Min Pro): $72,000 (70% $50,400 | 30% $21,600)." },
-      { k: ["monthly", "yearly", "retainer", "মান্থলি", "ইয়ারলি", "মাসিক", "বার্ষিক"], bn: "Monthly ও Yearly কাস্টম কন্ট্র্যাক্টের জন্য সরাসরি আমাদের Support Team-এর সাথে যোগাযোগ করুন (WhatsApp +601174859137 / partnerships.srofficial@gmail.com)।", en: "For Monthly and Yearly retainer contracts, please contact our Support Team directly via WhatsApp (+601174859137) or partnerships.srofficial@gmail.com." },
-      { k: ["70", "30", "split", "milestone", "rule"], bn: "70% অর্ডার লকের সময় এবং 30% লাইভ YouTube URL পেস্ট করার পর ক্লেইম হয়।", en: "70% is paid upfront to lock the slot; 30% is claimed once the YouTube URL is live." },
-      { k: ["trc20", "usdt", "wallet", "address"], bn: "TRC20 Wallet: TDgg7uHWHMfGWTELups891X7HQSDy99VL1", en: "TRC20 Wallet: TDgg7uHWHMfGWTELups891X7HQSDy99VL1" },
-      { k: ["binance", "pay id", "বিনান্স"], bn: "Binance Pay ID: 1191555183", en: "Binance Pay ID: 1191555183" },
-      { k: ["channel", "youtube", "traderdevsahu", "aftab", "chartcraft"], bn: "চ্যানেল: TraderDevSahu (@traderdevsahu), iraq algeria أفتاب خان (@aftab_ssc) এবং ChartCraft BD।", en: "Channels: TraderDevSahu (@traderdevsahu), iraq algeria أفتاب خان (@aftab_ssc), and ChartCraft BD." },
-      { k: ["manager", "support", "human", "ম্যানেজার"], bn: "WhatsApp +601174859137 বা partnerships.srofficial@gmail.com-এ Support Team পাবেন।", en: "Reach the Support Team on WhatsApp +601174859137 or partnerships.srofficial@gmail.com." }
+      { k: ["traderdevsahu", "new short", "1200"], bn: "@traderdevsahu নতুন রেট: Single Short $1,200 | 3x $3,500 | 10x $11,000।", en: "@traderdevsahu rates: Single Short $1,200 | 3x $3,500 | 10x $11,000." },
+      { k: ["aftab", "old short", "650", "standard", "chartcraft"], bn: "@aftab_ssc / ChartCraft BD আগের রেট: Single Short $650 | 3x $1,800 | 10x $12,000 | 20x $22,000।", en: "@aftab_ssc / ChartCraft BD original rates: Single Short $650 | 3x $1,800 | 10x $12,000 | 20x $22,000." },
+      { k: ["8-20", "8000", "23000", "72000", "pro"], bn: "@traderdevsahu 8–20 Min Pro Quality: 1x $8,000 | 3x $23,000 | 10x $72,000।", en: "@traderdevsahu 8–20 Min Pro Quality: 1x $8,000 | 3x $23,000 | 10x $72,000." },
+      { k: ["4-8", "5000", "14000", "45000"], bn: "@traderdevsahu 4–8 Min Long: 1x $5,000 | 3x $14,000 | 10x $45,000।", en: "@traderdevsahu 4–8 Min Long: 1x $5,000 | 3x $14,000 | 10x $45,000." },
+      { k: ["monthly", "yearly", "মান্থলি", "ইয়ারলি"], bn: "Monthly ও Yearly কাস্টম কন্ট্র্যাক্টের জন্য Support Team-এর সাথে যোগাযোগ করুন।", en: "Contact our Support Team for Monthly and Yearly retainer contracts." },
+      { k: ["70", "30", "split", "escrow"], bn: "70% অর্ডার লকের সময় এবং 30% লাইভ YouTube URL পেস্ট করার পর ক্লেইম হয়।", en: "70% upfront slot lock; 30% released on live YouTube URL." }
     ];
 
     const showToast = msg => {
@@ -569,10 +537,8 @@
         });
         if (!res.ok) throw new Error("Firebase write failed");
         cloudStatusText.textContent = "Firebase Cloud Sync Active • Last Saved " + order.id;
-        return true;
       } catch {
         cloudStatusText.textContent = "Offline Cache Active (Check Firebase Rules/Net)";
-        return false;
       }
     }
 
@@ -602,13 +568,37 @@
       return "ORD-" + (maxNum + 1);
     }
 
-    function filterTier(tier, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.querySelectorAll("[data-tier]").forEach(el => {
-        const t = el.getAttribute("data-tier");
-        el.style.display = (tier === "all" || tier === t) ? "" : "none";
-      });
+    function switchRateTier(tier) {
+      activeTier = tier;
+      const card = RATE_CARDS[tier];
+      rateCardTitle.textContent = card.title;
+      rateCardSub.textContent = card.sub;
+      tabPremium.classList.toggle("active", tier === "premium");
+      tabStandard.classList.toggle("active", tier === "standard");
+
+      const allItems = card.groups.flatMap(g => g.items);
+      packageSelect.innerHTML = allItems.map(it => `<option value="${it.amt}" data-label="${it.label}">${it.label} — ${it.price}</option>`).join("");
+
+      packagesDynamic.innerHTML = card.groups.map((g, gi) => `
+        <div class="pkg-group-label">${g.label}</div>
+        <div class="pkg-grid">
+          ${g.items.map((it, ii) => {
+            const p70 = Math.round(it.amt * 0.7);
+            const p30 = it.amt - p70;
+            const activeCls = (gi === 0 && ii === 0) ? "active" : "";
+            return `
+              <div class="pkg ${activeCls}" data-amt="${it.amt}" data-label="${it.label}" onclick="selectPkg(this)">
+                <span class="pkg-tag">${it.tag}</span>
+                <div class="pkg-name">${it.name}</div>
+                <div class="pkg-price">${it.price}</div>
+                <div class="pkg-split">70% $${p70.toLocaleString()} • 30% $${p30.toLocaleString()}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      syncCalc();
     }
 
     function selectPkg(el) {
@@ -688,7 +678,7 @@
         typing.remove();
         if (ans) addMsg(ans, "bot");
         else {
-          postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "Rate KB Bot" });
+          postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "Multi-Channel KB" });
           addMsg(bn ? "প্রশ্নটি Support Desk-এ লগ হয়েছে। Support Team-এর সাথে কথা বলুন:" : "Logged to Support Desk. Contact the Support Team below:", "bot");
           escalateManager(q, bn);
         }
@@ -698,15 +688,15 @@
     function sendQuick(text) { toggleChat(true); addMsg(text, "user"); replyBot(text); }
     chatForm.addEventListener("submit", e => { e.preventDefault(); const q = chatInput.value.trim(); if (!q) return; addMsg(q, "user"); chatInput.value = ""; replyBot(q); });
 
-    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v9") === "1";
+    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v10") === "1";
     async function openAdmin() {
       const p = prompt("PIN:"); if (p === null) return;
       if (normalizePin(p) === PIN_LATIN || p.trim() === PIN_BANGLA) {
-        sessionStorage.setItem("sr_7030_admin_v9", "1");
+        sessionStorage.setItem("sr_7030_admin_v10", "1");
         await refreshFromCloud(); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
       } else showToast("Invalid PIN");
     }
-    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v9"); renderAdmin(); };
+    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v10"); renderAdmin(); };
 
     async function setStatus(id, status) {
       if (!isAdmin()) return;
@@ -794,7 +784,7 @@
 
       postFormspree({ Type: "70% Lock", Order_ID: token, Brand: order.brand, Email: order.email, Phone: order.phone, Total: total, Paid_70: p70, Due_30: p30, TXID: order.txid });
       showDispatch({ token, meta: `70% ($${p70.toLocaleString()}) locked • 30% ($${p30.toLocaleString()}) due on YouTube URL`, deskWa: `https://wa.me/${DESK_WA}?text=${encodeURIComponent(receiptText)}`, clientPhone: order.phone, clientEmail: order.email, subject: `Escrow Receipt — ${token}`, bodyText: receiptText });
-      orderForm.reset(); syncCalc();
+      orderForm.reset(); switchRateTier(activeTier);
       orderSubmitBtn.disabled = false; orderSubmitBtn.textContent = "Lock 70% Order & Sync to Cloud";
       showToast(`${token} saved to Firebase!`);
     });
@@ -822,7 +812,7 @@
       showToast(`${id} claim synced to Firebase!`);
     });
 
-    document.addEventListener("DOMContentLoaded", () => { syncCalc(); renderAdmin(); refreshFromCloud(); });
+    document.addEventListener("DOMContentLoaded", () => { switchRateTier("premium"); renderAdmin(); refreshFromCloud(); });
   </script>
 </body>
 </html>
