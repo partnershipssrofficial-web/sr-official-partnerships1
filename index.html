@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>SR Official Partnerships — All-in-One Hub</title>
-  <meta name="description" content="Single unified SR Official Partnerships house: Client Hub, Payments & QR Vault, Support Board, English Bot, and Admin Console.">
+  <title>SR Official Partnerships — Unified Hub</title>
+  <meta name="description" content="Client Hub, Payments & QR Vault, Support Board, English Bot, and Orders Admin in one file.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #04070f;
-      --card: rgba(11, 18, 34, 0.94);
+      --card: rgba(11, 18, 34, 0.95);
       --line: rgba(148, 163, 184, 0.18);
       --mint: #34d399;
       --emerald: #10b981;
@@ -32,42 +32,42 @@
         radial-gradient(840px 520px at 98% 0%, rgba(56, 189, 248, 0.16), transparent 58%),
         var(--bg);
       padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
     }
-    main { max-width: 1060px; margin: 0 auto; padding: 16px; }
+    main { max-width: 1060px; margin: 0 auto; padding: 14px; }
     header, .box {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 20px;
+      border-radius: 20px;
+      padding: 18px;
       backdrop-filter: blur(12px);
     }
     header {
-      position: sticky; top: 12px; z-index: 25;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-      padding: 12px 16px;
+      position: sticky; top: 10px; z-index: 25;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .mark {
-      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(135deg, var(--mint), var(--sky)); color: #03130d; font-weight: 800;
     }
     .zone-switcher {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 8px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 8px;
     }
     @media (max-width: 720px) { .zone-switcher { grid-template-columns: 1fr; } }
     .zone-btn {
-      padding: 14px 16px; border-radius: 18px; text-align: left;
-      border: 1px solid var(--line); background: rgba(11, 18, 34, 0.8); cursor: pointer;
+      padding: 12px 14px; border-radius: 16px; text-align: left;
+      border: 1px solid var(--line); background: rgba(11, 18, 34, 0.85); cursor: pointer;
     }
     .zone-btn[aria-selected="true"] {
       border-color: var(--mint); background: rgba(16, 185, 129, 0.16); color: var(--mint);
     }
     .zone-panel { display: none; margin-top: 12px; }
     .zone-panel.active { display: block; }
-    .hero { border-color: rgba(52, 211, 153, 0.45); text-align: center; padding: 38px 22px; }
-    h1 { font-size: clamp(30px, 6vw, 50px); line-height: 1.08; letter-spacing: -0.03em; max-width: 780px; margin: 0 auto 12px; }
-    h2 { font-size: 20px; margin: 28px 0 12px; letter-spacing: -0.02em; }
+    .hero { border-color: rgba(52, 211, 153, 0.45); text-align: center; padding: 34px 20px; }
+    h1 { font-size: clamp(28px, 6vw, 48px); line-height: 1.08; letter-spacing: -0.03em; max-width: 780px; margin: 0 auto 12px; }
+    h2 { font-size: 20px; margin: 26px 0 12px; letter-spacing: -0.02em; }
     h3 { font-size: 16px; margin-bottom: 6px; }
     p, small, li { color: var(--mut); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -75,10 +75,10 @@
     .big { display: block; font-size: 28px; font-weight: 800; color: var(--mint); margin-top: 6px; }
     button, .btn, input, select, textarea {
       font: inherit; color: inherit; border-radius: 12px;
-      border: 1px solid var(--line); background: rgba(4, 7, 15, 0.9); padding: 11px 15px;
+      border: 1px solid var(--line); background: rgba(4, 7, 15, 0.9); padding: 11px 14px;
     }
     button, .btn { cursor: pointer; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .go { background: linear-gradient(135deg, var(--mint), var(--emerald)); color: #03130d; border: 0; font-weight: 800; }
     .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -90,7 +90,7 @@
     a { color: var(--sky); }
     a.go { color: #03130d; }
     .av {
-      display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
+      display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
       margin-bottom: 10px; font-weight: 800; font-size: 17px; color: #03130d;
       background: linear-gradient(135deg, var(--mint), var(--sky)); border: 2px solid #f8fafc;
     }
@@ -103,13 +103,13 @@
     .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: #e2e8f0; word-break: break-all; margin: 8px 0 10px; }
     .tag { display: inline-block; font-size: 11px; font-weight: 800; color: var(--amber); background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35); padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
     .status-banner {
-      display: none; margin-top: 12px; padding: 14px 16px; border-radius: 14px; font-size: 14px;
-      border: 1px solid var(--line); background: rgba(15, 23, 42, 0.9);
+      display: none; margin-top: 12px; padding: 13px 15px; border-radius: 14px; font-size: 14px;
+      border: 1px solid var(--line); background: rgba(15, 23, 42, 0.92);
     }
     .status-banner.show { display: block; }
-    .status-banner.pending { border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.1); color: #fde68a; }
-    .status-banner.success { border-color: rgba(52, 211, 153, 0.5); background: rgba(16, 185, 129, 0.12); color: #a7f3d0; }
-    .status-banner.error { border-color: rgba(251, 113, 133, 0.5); background: rgba(251, 113, 133, 0.1); color: #fecdd3; }
+    .status-banner.pending { border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.12); color: #fde68a; }
+    .status-banner.success { border-color: rgba(52, 211, 153, 0.5); background: rgba(16, 185, 129, 0.14); color: #a7f3d0; }
+    .status-banner.error { border-color: rgba(251, 113, 133, 0.5); background: rgba(251, 113, 133, 0.14); color: #fecdd3; }
     .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .pill-new { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
@@ -121,12 +121,12 @@
     #topics [hidden] { display: none; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .fab-group {
-      position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+      position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40;
       display: flex; gap: 8px; flex-wrap: wrap;
     }
     .chat-panel {
-      display: none; position: fixed; right: 14px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 50;
-      width: min(400px, calc(100vw - 28px)); height: 530px; border-radius: 20px;
+      display: none; position: fixed; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+      width: min(390px, calc(100vw - 24px)); height: 520px; border-radius: 20px;
       background: #08101f; border: 1px solid rgba(52, 211, 153, 0.45);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); flex-direction: column; overflow: hidden;
     }
@@ -156,7 +156,7 @@
         <span class="mark">SR</span>
         <div>
           <strong>SR Official Partnerships</strong>
-          <div style="font-size:12px;color:var(--mut);">One House • 70/30 Direct Terms • 72h Delivery</div>
+          <div style="font-size:12px;color:var(--mut);">Unified Hub • 70/30 Terms • 72h Delivery</div>
         </div>
       </div>
       <div class="actions" style="margin:0;">
@@ -187,9 +187,9 @@
     <section id="zone-client" class="zone-panel active">
       <div class="box hero">
         <h1>Creators your audience already watches.</h1>
-        <p><span class="big" style="font-size:42px;margin:0 0 6px;">713,413</span>subscribers across iraq algeria أفتاب خان and Inicia TV (from channel screenshots).</p>
+        <p><span class="big" style="font-size:40px;margin:0 0 6px;">713,413</span>subscribers across iraq algeria أفتاب خان and Inicia TV (from channel screenshots).</p>
         <p class="muted-note">Direct 70% upfront / 30% after publishing • 72-hour delivery window after confirmed payment &amp; brief.</p>
-        <div class="actions" style="justify-content:center;margin-top:18px;">
+        <div class="actions" style="justify-content:center;margin-top:16px;">
           <a class="btn go" href="#rates">Choose package</a>
           <button type="button" class="btn" onclick="switchZone('payments')">Open QR Payments</button>
           <button type="button" class="btn" onclick="switchZone('support')">Support &amp; Admin</button>
@@ -378,7 +378,7 @@
       </div>
     </section>
 
-    <p style="margin-top:28px;"><a class="btn go" href="https://wa.me/601174859137" target="_blank" rel="noopener">WhatsApp +601174859137</a></p>
+    <p style="margin-top:26px;"><a class="btn go" href="https://wa.me/601174859137" target="_blank" rel="noopener">WhatsApp +601174859137</a></p>
     <p class="muted-note">Partnerships: <a href="mailto:partnerships.srofficial@gmail.com">partnerships.srofficial@gmail.com</a></p>
   </main>
 
@@ -396,7 +396,7 @@
       <button type="button" class="btn-sm" onclick="toggleBot(false)">✕</button>
     </div>
     <div class="chat-body" id="chatBody">
-      <div class="msg bot">Hi! Ask me anything about prices, channels, 70/30 payment, Binance/Crypto QR, card invoice, delivery, refunds, monthly/yearly plans, or order status.</div>
+      <div class="msg bot">Hi! Ask me about prices, channels, 70/30 payment, Binance/Crypto QR, card invoice, delivery, refunds, monthly/yearly plans, or order status.</div>
     </div>
     <div class="chips">
       <button type="button" class="chip" onclick="askChip('All prices')">Prices</button>
@@ -421,7 +421,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="config.js" onerror="window.__CONFIG_LOAD_ERROR__=true;"></script>
   <script>
-    // Optional inline fallback if config.js is not present (replace apiKey before live use)
     window.FIREBASE_CONFIG = window.FIREBASE_CONFIG || {
       apiKey: "PASTE_API_KEY",
       authDomain: "sr-orders.firebaseapp.com",
@@ -557,7 +556,7 @@
     let dbReady = false, auth = null, ordersRef = null, adminData = {};
     const cfg = window.FIREBASE_CONFIG;
     if (!cfg || !cfg.apiKey || cfg.apiKey === "PASTE_API_KEY") {
-      setBanner(configBanner, "pending", "<strong>Firebase Config Not Set Yet:</strong> Replace <code>PASTE_API_KEY</code> with your real Firebase Web App key. WhatsApp &amp; Email booking still work.");
+      setBanner(configBanner, "pending", "<strong>Firebase Config Not Set Yet:</strong> Replace <code>PASTE_API_KEY</code> in <code>config.js</code> or <code>index.html</code>. WhatsApp &amp; Email booking still work.");
       adminIn.disabled = true;
     } else {
       try {
