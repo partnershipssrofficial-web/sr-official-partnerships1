@@ -1,818 +1,649 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR Official Partnerships — Multi-Channel Escrow & 70/30 Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>SR Official Partnerships — All-in-One Hub</title>
+  <meta name="description" content="Single unified SR Official Partnerships house: Client Hub, Payments & QR Vault, Support Board, English Bot, and Admin Console.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #04070f;
-      --panel: rgba(11, 18, 34, 0.82);
-      --panel-2: rgba(18, 29, 54, 0.9);
-      --line: rgba(148, 163, 184, 0.14);
-      --line-hi: rgba(52, 211, 153, 0.42);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --emerald: #10b981;
+      --card: rgba(11, 18, 34, 0.94);
+      --line: rgba(148, 163, 184, 0.18);
       --mint: #34d399;
-      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --sky: #38bdf8;
       --amber: #fbbf24;
-      --radius: 22px;
+      --rose: #fb7185;
+      --mut: #94a3b8;
+      --text: #f8fafc;
+      color-scheme: dark;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { background: var(--bg); scroll-behavior: smooth; }
     body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text);
+      font: 15px/1.6 "Plus Jakarta Sans", system-ui, sans-serif;
       background:
-        radial-gradient(1100px 560px at 8% -8%, rgba(16, 185, 129, 0.2), transparent 60%),
-        radial-gradient(900px 520px at 95% 2%, rgba(56, 189, 248, 0.16), transparent 58%),
-        linear-gradient(180deg, #050914 0%, #04070f 100%);
-      min-height: 100vh;
-      line-height: 1.58;
-      -webkit-font-smoothing: antialiased;
+        radial-gradient(920px 520px at 6% 0%, rgba(16, 185, 129, 0.2), transparent 60%),
+        radial-gradient(840px 520px at 98% 0%, rgba(56, 189, 248, 0.16), transparent 58%),
+        var(--bg);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
-
-    .container { max-width: 1080px; margin: 0 auto; padding: 18px 18px 110px; }
-
-    .topbar {
-      position: sticky; top: 14px; z-index: 50;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      padding: 12px 18px; border-radius: 20px;
-      background: rgba(8, 13, 26, 0.8); backdrop-filter: blur(18px);
-      border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    main { max-width: 1060px; margin: 0 auto; padding: 16px; }
+    header, .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    header {
+      position: sticky; top: 12px; z-index: 25;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .mark {
-      width: 42px; height: 42px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--mint), var(--emerald) 52%, var(--cyan));
-      display: grid; place-items: center; font-weight: 800; color: #03130d; font-size: 15px;
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--mint), var(--sky)); color: #03130d; font-weight: 800;
     }
-    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
-    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-    .btn {
-      border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
-      padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+    .zone-switcher {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 8px;
     }
-    .btn:hover { transform: translateY(-1px); border-color: rgba(148, 163, 184, 0.35); }
-    .btn-primary { background: linear-gradient(135deg, var(--mint), var(--emerald)); color: #03130d; border-color: transparent; }
-    .btn-wa { background: #16a34a; border-color: #16a34a; color: #fff; }
-    .btn-mail { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); color: #bae6fd; }
-    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
-    .btn-block { width: 100%; justify-content: center; padding: 13px 16px; }
-
-    .hero {
-      margin-top: 20px; padding: 34px 28px; border-radius: 28px;
-      background: linear-gradient(155deg, rgba(17, 29, 53, 0.9), rgba(8, 13, 26, 0.94));
-      border: 1px solid var(--line-hi); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+    @media (max-width: 720px) { .zone-switcher { grid-template-columns: 1fr; } }
+    .zone-btn {
+      padding: 14px 16px; border-radius: 18px; text-align: left;
+      border: 1px solid var(--line); background: rgba(11, 18, 34, 0.8); cursor: pointer;
     }
-    .badge-live {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      color: var(--mint); background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.28);
-      margin-bottom: 14px;
+    .zone-btn[aria-selected="true"] {
+      border-color: var(--mint); background: rgba(16, 185, 129, 0.16); color: var(--mint);
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
-    .hero h1 { font-size: clamp(26px, 4.2vw, 42px); line-height: 1.12; letter-spacing: -0.03em; max-width: 780px; }
-    .hero p { color: var(--muted); font-size: 14.5px; max-width: 720px; margin-top: 12px; }
-
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
-    @media (max-width: 700px) { .metrics { grid-template-columns: 1fr; } }
-    .metric { padding: 15px 16px; border-radius: 18px; background: rgba(4, 7, 15, 0.65); border: 1px solid var(--line); }
-    .metric .val { font-size: 22px; font-weight: 800; color: var(--mint); }
-    .metric.amber .val { color: var(--amber); }
-    .metric.sky .val { color: var(--cyan); }
-    .metric .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
-    @media (max-width: 860px) { .channels { grid-template-columns: 1fr; } }
-    .channel-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 16px; border-radius: 18px; text-decoration: none; color: var(--text);
-      background: rgba(15, 25, 46, 0.75); border: 1px solid var(--line);
+    .zone-panel { display: none; margin-top: 12px; }
+    .zone-panel.active { display: block; }
+    .hero { border-color: rgba(52, 211, 153, 0.45); text-align: center; padding: 38px 22px; }
+    h1 { font-size: clamp(30px, 6vw, 50px); line-height: 1.08; letter-spacing: -0.03em; max-width: 780px; margin: 0 auto 12px; }
+    h2 { font-size: 20px; margin: 28px 0 12px; letter-spacing: -0.02em; }
+    h3 { font-size: 16px; margin-bottom: 6px; }
+    p, small, li { color: var(--mut); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+    .big { display: block; font-size: 28px; font-weight: 800; color: var(--mint); margin-top: 6px; }
+    button, .btn, input, select, textarea {
+      font: inherit; color: inherit; border-radius: 12px;
+      border: 1px solid var(--line); background: rgba(4, 7, 15, 0.9); padding: 11px 15px;
     }
-    .channel-card:hover { border-color: var(--cyan); }
-
-    .card {
-      margin-top: 18px; padding: 22px; border-radius: var(--radius);
-      background: var(--panel); backdrop-filter: blur(16px); border: 1px solid var(--line);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4);
+    button, .btn { cursor: pointer; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    .go { background: linear-gradient(135deg, var(--mint), var(--emerald)); color: #03130d; border: 0; font-weight: 800; }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    [aria-pressed="true"] { border-color: var(--mint); background: rgba(16, 185, 129, 0.16); color: var(--mint); }
+    .pkg { text-align: left; }
+    .pkg small { display: block; margin-top: 4px; }
+    input, select, textarea { width: 100%; margin-bottom: 10px; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--mint); }
+    a { color: var(--sky); }
+    a.go { color: #03130d; }
+    .av {
+      display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
+      margin-bottom: 10px; font-weight: 800; font-size: 17px; color: #03130d;
+      background: linear-gradient(135deg, var(--mint), var(--sky)); border: 2px solid #f8fafc;
     }
-    .card-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .card-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-    .card-sub { font-size: 13px; color: var(--muted); }
-
-    .channel-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn {
-      padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line);
-      background: rgba(15, 25, 46, 0.75); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    .qr-wrap {
+      margin: 10px 0; padding: 10px; border-radius: 14px;
+      background: #ffffff; display: flex; justify-content: center; align-items: center; min-height: 148px;
     }
-    .tab-btn.active { border-color: var(--line-hi); color: var(--mint); background: rgba(16, 185, 129, 0.14); }
-
-    .pkg-group-label {
-      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--cyan); margin: 14px 0 9px;
+    .qr-wrap img { width: 148px; height: 148px; object-fit: contain; display: block; }
+    .qr-fallback { font-size: 12px; color: #334155; text-align: center; font-weight: 600; display: none; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: #e2e8f0; word-break: break-all; margin: 8px 0 10px; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 800; color: var(--amber); background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35); padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+    .status-banner {
+      display: none; margin-top: 12px; padding: 14px 16px; border-radius: 14px; font-size: 14px;
+      border: 1px solid var(--line); background: rgba(15, 23, 42, 0.9);
     }
-    .pkg-group-label:first-child { margin-top: 0; }
-
-    .pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
-    @media (max-width: 920px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .pkg-grid { grid-template-columns: 1fr; } }
-    .pkg { padding: 15px; border-radius: 18px; cursor: pointer; background: rgba(15, 25, 46, 0.72); border: 1px solid var(--line); }
-    .pkg:hover, .pkg.active { border-color: var(--line-hi); background: rgba(16, 185, 129, 0.08); }
-    .pkg-tag {
-      display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15); color: var(--cyan); margin-bottom: 6px;
-    }
-    .pkg-name { font-size: 13.5px; font-weight: 700; }
-    .pkg-price { font-size: 18px; font-weight: 800; color: var(--mint); margin-top: 6px; }
-    .pkg-split { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
-
-    .retainer-banner {
-      margin-top: 14px; padding: 16px 18px; border-radius: 18px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.08));
-      border: 1px solid rgba(52, 211, 153, 0.32);
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-    }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
-    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
-    .grid-2 .card { margin-top: 0; }
-    .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (max-width: 540px) { .row-2 { grid-template-columns: 1fr; } }
-
-    .field { margin-bottom: 11px; }
-    input, select, textarea {
-      width: 100%; background: rgba(4, 7, 15, 0.85); border: 1px solid var(--line);
-      color: var(--text); border-radius: 13px; padding: 12px 14px; font-size: 14px; outline: none; font-family: inherit;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--mint); }
-    textarea { min-height: 76px; resize: vertical; }
-
-    .split-bar {
-      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      padding: 12px 14px; border-radius: 14px; margin-bottom: 11px; font-size: 13px;
-      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(52, 211, 153, 0.25);
-    }
-
-    .yt-preview {
-      display: none; margin-bottom: 11px; border-radius: 14px; overflow: hidden;
-      border: 1px solid var(--line-hi); background: rgba(4, 7, 15, 0.85);
-    }
-    .yt-preview img { width: 100%; max-height: 180px; object-fit: cover; display: block; }
-    .yt-preview-cap { padding: 8px 12px; font-size: 12px; color: var(--mint); font-weight: 700; }
-
-    .wallet-box { margin-top: 14px; padding: 13px 14px; border-radius: 16px; background: rgba(4, 7, 15, 0.65); border: 1px solid var(--line); }
-    .wallet-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: #cbd5e1; word-break: break-all; margin-top: 6px; }
-
-    .receipt {
-      display: none; margin-top: 18px; padding: 20px; border-radius: 22px;
-      background: linear-gradient(145deg, rgba(6, 36, 30, 0.9), rgba(9, 18, 34, 0.92));
-      border: 1px solid var(--line-hi);
-    }
-    .token-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      margin: 12px 0; padding: 11px 15px; border-radius: 14px;
-      background: rgba(3, 12, 10, 0.85); border: 1px dashed rgba(52, 211, 153, 0.45);
-    }
-    .token { font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: var(--mint); }
-    .dispatch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-
-    .status-box { margin-top: 12px; padding: 15px; border-radius: 16px; background: rgba(4, 7, 15, 0.65); border: 1px solid var(--line); }
-    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-top: 8px; }
-    .pill-70 { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
-    .pill-30 { background: rgba(56, 189, 248, 0.16); color: var(--cyan); }
-    .pill-done { background: rgba(16, 185, 129, 0.16); color: var(--mint); }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 12px; }
-    .step { padding: 8px 6px; border-radius: 11px; text-align: center; font-size: 11.5px; background: #070d1b; border: 1px solid var(--line); color: var(--muted); }
-    .step.done { border-color: var(--line-hi); color: var(--mint); background: rgba(16, 185, 129, 0.12); font-weight: 700; }
-
-    #secretBox { display: none; border-color: var(--line-hi); }
-    .admin-item { padding: 14px; border-radius: 16px; background: rgba(4, 7, 15, 0.68); border: 1px solid var(--line); margin-bottom: 10px; }
-    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-
-    .chat-fab {
-      position: fixed; right: 20px; bottom: 20px; z-index: 90;
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 13px 18px; border-radius: 999px; border: none; cursor: pointer;
-      background: linear-gradient(135deg, var(--mint), var(--emerald));
-      color: #03130d; font-weight: 800; font-size: 13.5px;
-      box-shadow: 0 18px 40px rgba(16, 185, 129, 0.35);
+    .status-banner.show { display: block; }
+    .status-banner.pending { border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.1); color: #fde68a; }
+    .status-banner.success { border-color: rgba(52, 211, 153, 0.5); background: rgba(16, 185, 129, 0.12); color: #a7f3d0; }
+    .status-banner.error { border-color: rgba(251, 113, 133, 0.5); background: rgba(251, 113, 133, 0.1); color: #fecdd3; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .pill-new { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    @media (max-width: 560px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    .step { padding: 8px 6px; border-radius: 10px; text-align: center; font-size: 12px; background: #070d1b; border: 1px solid var(--line); color: var(--mut); }
+    .step.done { border-color: var(--mint); color: var(--mint); background: rgba(16, 185, 129, 0.14); font-weight: 700; }
+    .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    #topics button { display: block; width: 100%; text-align: left; margin-bottom: 8px; }
+    #topics [hidden] { display: none; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .fab-group {
+      position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+      display: flex; gap: 8px; flex-wrap: wrap;
     }
     .chat-panel {
-      display: none; position: fixed; right: 20px; bottom: 78px; z-index: 95;
-      width: min(400px, calc(100vw - 32px)); height: 540px; border-radius: 24px;
-      background: #0a1222; border: 1px solid var(--line-hi);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
-      flex-direction: column; overflow: hidden;
+      display: none; position: fixed; right: 14px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+      width: min(400px, calc(100vw - 28px)); height: 530px; border-radius: 20px;
+      background: #08101f; border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); flex-direction: column; overflow: hidden;
     }
     .chat-panel.open { display: flex; }
-    .chat-head {
-      padding: 14px 16px; background: rgba(16, 28, 52, 0.95); border-bottom: 1px solid var(--line);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .chat-body { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .msg { max-width: 88%; padding: 10px 13px; border-radius: 15px; font-size: 13px; line-height: 1.52; white-space: pre-line; }
+    .chat-head { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: rgba(15, 25, 46, 0.95); }
+    .chat-body { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .msg { max-width: 90%; padding: 9px 12px; border-radius: 14px; font-size: 13px; white-space: pre-line; }
     .msg.bot { align-self: flex-start; background: rgba(20, 33, 60, 0.92); border: 1px solid var(--line); }
-    .msg.user { align-self: flex-end; background: rgba(16, 185, 129, 0.18); border: 1px solid var(--line-hi); }
-    .msg.typing { color: var(--muted); font-style: italic; }
-    .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 14px 10px; }
-    .chip {
-      padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: rgba(15, 25, 46, 0.9); border: 1px solid var(--line); color: var(--mint); cursor: pointer;
-    }
-    .chat-foot { padding: 10px 12px; border-top: 1px solid var(--line); display: flex; gap: 8px; background: #070d1b; }
-    .chat-foot input { padding: 10px 12px; font-size: 13px; }
-
-    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
-    .vault-trigger { cursor: pointer; user-select: none; }
-    .footer-cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-
+    .msg.user { align-self: flex-end; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45); }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 10px 8px; background: #08101f; }
+    .chip { padding: 5px 9px; font-size: 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(15, 25, 46, 0.95); color: var(--mint); cursor: pointer; font-weight: 700; }
+    .chat-foot { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: #050914; }
+    .chat-foot input { margin: 0; padding: 9px 12px; font-size: 13px; }
     .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 70;
       background: var(--mint); color: #03130d; font-weight: 800; font-size: 13px;
-      padding: 10px 18px; border-radius: 999px; z-index: 120; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+      padding: 8px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
     .toast.show { opacity: 1; }
+    .muted-note { margin-top: 10px; font-size: 13px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
+  <main>
+    <header>
       <div class="brand">
-        <div class="mark">SR</div>
+        <span class="mark">SR</span>
         <div>
-          <div class="brand-title">SR Official Partnerships</div>
-          <div class="brand-sub">Multi-Channel 70/30 Escrow • Live Firebase Sync</div>
+          <strong>SR Official Partnerships</strong>
+          <div style="font-size:12px;color:var(--mut);">One House • 70/30 Direct Terms • 72h Delivery</div>
         </div>
       </div>
-      <nav class="nav-actions">
-        <a href="#packages" class="btn btn-sm">Rate Cards</a>
-        <a href="#order-section" class="btn btn-sm">70% Lock</a>
-        <a href="#claim-section" class="btn btn-primary btn-sm">30% URL Claim</a>
-        <button type="button" class="btn btn-sm" onclick="toggleChat(true)">Support Chat</button>
-      </nav>
+      <div class="actions" style="margin:0;">
+        <button type="button" class="btn-sm go" onclick="switchZone('client')">1. Client Hub</button>
+        <button type="button" class="btn-sm" onclick="switchZone('payments')">2. Payments &amp; QR</button>
+        <button type="button" class="btn-sm" onclick="switchZone('support')">3. Support &amp; Admin</button>
+      </div>
     </header>
 
-    <section class="hero">
-      <div class="badge-live"><span class="dot"></span> <span id="cloudStatusText">Firebase Cloud Sync Active • Real-Time Escrow</span></div>
-      <h1>Each channel keeps its own rate. 70/30 escrow stays unified.</h1>
-      <p>Switch between the standard rate card for @aftab_ssc / ChartCraft BD and the separate premium rate card for @traderdevsahu.</p>
+    <div id="configBanner" class="status-banner" role="alert"></div>
 
-      <div class="metrics">
-        <div class="metric"><div class="val">70%</div><div class="lbl">Upfront Deposit at Order Lock</div></div>
-        <div class="metric amber"><div class="val">30%</div><div class="lbl">Released on Verified YouTube URL</div></div>
-        <div class="metric sky"><div class="val">Monthly/Yearly</div><div class="lbl">Custom Retainers via Support Team</div></div>
+    <nav class="zone-switcher" role="tablist" aria-label="Website areas">
+      <button type="button" class="zone-btn" id="zbtn-client" role="tab" aria-selected="true" onclick="switchZone('client')">
+        <strong>Area 1: Client Hub</strong>
+        <small style="display:block;">Channels, Rate Cards, Booking, Receipt Cache &amp; 30% Check</small>
+      </button>
+      <button type="button" class="zone-btn" id="zbtn-payments" role="tab" aria-selected="false" onclick="switchZone('payments')">
+        <strong>Area 2: Payments &amp; QR Vault</strong>
+        <small style="display:block;">Binance Pay, USDT TRC20, BTC QR Codes &amp; Card Invoice</small>
+      </button>
+      <button type="button" class="zone-btn" id="zbtn-support" role="tab" aria-selected="false" onclick="switchZone('support')">
+        <strong>Area 3: Support &amp; Admin</strong>
+        <small style="display:block;">Support Board, English Bot &amp; Google-Auth Orders Admin</small>
+      </button>
+    </nav>
+
+    <!-- AREA 1: CLIENT HUB -->
+    <section id="zone-client" class="zone-panel active">
+      <div class="box hero">
+        <h1>Creators your audience already watches.</h1>
+        <p><span class="big" style="font-size:42px;margin:0 0 6px;">713,413</span>subscribers across iraq algeria أفتاب خان and Inicia TV (from channel screenshots).</p>
+        <p class="muted-note">Direct 70% upfront / 30% after publishing • 72-hour delivery window after confirmed payment &amp; brief.</p>
+        <div class="actions" style="justify-content:center;margin-top:18px;">
+          <a class="btn go" href="#rates">Choose package</a>
+          <button type="button" class="btn" onclick="switchZone('payments')">Open QR Payments</button>
+          <button type="button" class="btn" onclick="switchZone('support')">Support &amp; Admin</button>
+        </div>
       </div>
 
-      <div class="channels">
-        <a class="channel-card" href="https://youtube.com/@traderdevsahu?si=a7p0EPh44ZOhwgru" target="_blank" rel="noopener noreferrer">
-          <div><div style="font-weight:700;font-size:14px;">TraderDevSahu</div><div style="font-size:12px;color:var(--mint);">@traderdevsahu • New Premium Rates</div></div>
-          <span class="btn btn-sm">Open ↗</span>
-        </a>
-        <a class="channel-card" href="https://youtube.com/@aftab_ssc?si=MK5Qijb45CM8yOrt" target="_blank" rel="noopener noreferrer">
-          <div><div style="font-weight:700;font-size:14px;">iraq algeria أفتاب خان</div><div style="font-size:12px;color:var(--muted);">@aftab_ssc • Original Standard Rates</div></div>
-          <span class="btn btn-sm">Open ↗</span>
-        </a>
-        <a class="channel-card" href="https://www.youtube.com/results?search_query=ChartCraft+BD" target="_blank" rel="noopener noreferrer">
-          <div><div style="font-weight:700;font-size:14px;">ChartCraft BD</div><div style="font-size:12px;color:var(--muted);">Community • Original Standard Rates</div></div>
-          <span class="btn btn-sm">Open ↗</span>
-        </a>
+      <h2>Our channels</h2>
+      <div class="grid">
+        <div class="box">
+          <div class="av">AK</div>
+          <a href="https://youtube.com/@aftab_ssc" target="_blank" rel="noopener">iraq algeria أفتاب خان</a>
+          <span class="big">538,796</span>
+          <small>9.9M views in 28 days (studio screenshot, date not shown).</small>
+        </div>
+        <div class="box">
+          <div class="av">IT</div>
+          <strong>Inicia TV</strong>
+          <span class="big">174,617</span>
+          <small>7.5M views in 28 days (studio screenshot, 21 March 2026).</small>
+        </div>
+        <div class="box">
+          <div class="av">TD</div>
+          <a href="https://youtube.com/@traderdevsahu" target="_blank" rel="noopener">TraderDevSahu</a>
+          <p style="margin-top:8px;">Premium rate card</p>
+        </div>
+        <div class="box">
+          <div class="av">CC</div>
+          <a href="https://youtube.com/@chartcraftbd_official" target="_blank" rel="noopener">ChartCraft BD</a>
+          <p style="margin-top:8px;">Standard rate card</p>
+        </div>
       </div>
+
+      <h2 id="rates">Choose your package</h2>
+      <div class="tabs" id="tabs" role="group" aria-label="Channel rate cards"></div>
+      <div class="grid" id="list"></div>
+
+      <h2 id="book">Request your slot (Submit Order)</h2>
+      <form class="box" id="f">
+        <p id="sum" aria-live="polite" style="color:var(--mint);font-weight:800;margin-bottom:12px;"></p>
+        <input id="n" placeholder="Brand name" aria-label="Brand name" required>
+        <input id="bw" type="url" placeholder="Brand website (https://...)" aria-label="Brand website" required>
+        <input id="be" type="email" placeholder="Brand email" aria-label="Brand email" required>
+        <input id="bp" type="tel" placeholder="Brand WhatsApp number with country code" aria-label="Brand WhatsApp number" required>
+        <select id="paymentMethod" aria-label="Payment method">
+          <option value="Binance Pay ID (1191555183)">Binance Pay ID (1191555183)</option>
+          <option value="USDT TRC20">USDT TRC20</option>
+          <option value="BTC Bitcoin">BTC Bitcoin</option>
+          <option value="BTC SegWit">BTC SegWit</option>
+          <option value="BTC BSC (BEP20)">BTC BSC (BEP20)</option>
+          <option value="Card Payment (Invoice Link)">Card Payment (Invoice Link)</option>
+        </select>
+        <input id="txid" placeholder="Payment TXID / Reference (unverified until checked by desk)" aria-label="Payment TXID or Reference">
+        <textarea id="d" rows="3" placeholder="Product, goal, talking points, promo links" aria-label="Campaign brief" required></textarea>
+        <div class="actions">
+          <button class="go" id="submitBtn" type="submit">Submit Order</button>
+          <button type="button" id="em">Send by email</button>
+          <button type="button" id="waReq">Send by WhatsApp</button>
+        </div>
+        <div id="orderStatusBanner" class="status-banner" role="status" aria-live="polite"></div>
+        <p class="muted-note">Status starts as <strong>New (Pending manual verification)</strong>. Submitted TXIDs are not auto-verified on-chain.</p>
+      </form>
+
+      <h2>Order reference cache (this browser only)</h2>
+      <div class="box">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input id="trackId" placeholder="Enter your saved Order Reference ID" style="flex:1;min-width:220px;margin:0;">
+          <button type="button" class="go" id="trackBtn">Check Cached Receipt</button>
+        </div>
+        <div id="trackBanner" class="status-banner" role="status" aria-live="polite"></div>
+      </div>
+
+      <h2>Check your video, then request 30% details</h2>
+      <form class="box" id="v">
+        <input id="o" placeholder="Brand name or Order Reference" aria-label="Brand name or Order Reference" required>
+        <input id="u" type="url" placeholder="Paste the YouTube video link" aria-label="Video link" pattern="https://((www|m)\.)?(youtube\.com/(watch\?v=|shorts/)|youtu\.be/).+" required>
+        <div class="actions">
+          <button type="button" id="w">Watch the video</button>
+          <button class="go" type="submit">I checked it, request 30% payment details</button>
+        </div>
+        <div id="claimBanner" class="status-banner" role="status" aria-live="polite"></div>
+      </form>
     </section>
 
-    <section id="packages" class="card">
-      <div class="card-head">
-        <div>
-          <div id="rateCardTitle" class="card-title">Rate Card — @traderdevsahu (New Channel)</div>
-          <div id="rateCardSub" class="card-sub">Separate pricing for Shorts, 4–8 Min Long, and 8–20 Min Pro Long videos.</div>
-        </div>
-        <div class="channel-tabs">
-          <button type="button" id="tabPremium" class="tab-btn active" onclick="switchRateTier('premium')">@traderdevsahu (New)</button>
-          <button type="button" id="tabStandard" class="tab-btn" onclick="switchRateTier('standard')">@aftab_ssc &amp; ChartCraft BD (Original)</button>
-        </div>
+    <!-- AREA 2: PAYMENTS & QR VAULT -->
+    <section id="zone-payments" class="zone-panel">
+      <div class="box" style="margin-bottom:14px;">
+        <span class="tag">AREA 2 • PAYMENTS &amp; QR</span>
+        <h2>Official payment channels &amp; QR codes</h2>
+        <p>Verify the exact network, contract suffix, and account name before sending your 70% upfront deposit.</p>
       </div>
-
-      <div id="packagesDynamic"></div>
-
-      <div class="retainer-banner">
-        <div>
-          <div style="font-weight:800;font-size:14px;color:var(--mint);">Monthly &amp; Yearly Retainer Packages</div>
-          <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">
-            মান্থলি (Monthly) এবং ইয়ারলি (Yearly) প্যাকেজের জন্য সরাসরি আমাদের Support Team-এর সাথে যোগাযোগ করুন।
+      <div class="pay-grid">
+        <div class="box">
+          <span class="tag">BINANCE PAY</span>
+          <h3>Binance Pay ID</h3>
+          <div class="qr-wrap">
+            <img src="assets/binance-pay-qr.png" alt="Binance Pay QR" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span class="qr-fallback">Save QR as assets/binance-pay-qr.png<br>Pay ID: 1191555183</span>
           </div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="https://wa.me/601174859137?text=Hello%20Support%20Team%2C%20I%20would%20like%20to%20discuss%20a%20Monthly%20or%20Yearly%20partnership." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">WhatsApp Support Team</a>
-          <a href="mailto:partnerships.srofficial@gmail.com?subject=Monthly%20%2F%20Yearly%20Partnership%20Inquiry" class="btn btn-sm btn-mail">Email Support Team</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="secretBox" class="card">
-      <div class="card-head">
-        <div><div class="card-title">Settlement Vault (Cloud Synced)</div><div class="card-sub">Update 70% lock, 30% claim, or 100% settlement across all devices.</div></div>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="btn btn-sm" onclick="refreshFromCloud()">Refresh</button>
-          <button type="button" class="btn btn-sm" onclick="lockAdmin()">Lock</button>
-        </div>
-      </div>
-      <div id="adminList"></div>
-    </section>
-
-    <div class="grid-2">
-      <section id="order-section" class="card">
-        <div class="card-head"><div><div class="card-title">1. Lock Slot (70% Upfront)</div><div class="card-sub">Saves to Firebase, emails desk &amp; prepares client receipt.</div></div></div>
-        <form id="orderForm">
-          <div class="row-2">
-            <div class="field"><input type="text" id="brandName" placeholder="Brand / Client Name" required /></div>
-            <div class="field"><input type="email" id="businessEmail" placeholder="Client Business Email" required /></div>
-          </div>
-          <div class="row-2">
-            <div class="field"><input type="tel" id="clientPhone" placeholder="Client WhatsApp (e.g. 60123456789)" /></div>
-            <div class="field"><select id="packageSelect" onchange="syncCalc()"></select></div>
-          </div>
-          <div id="splitCalc" class="split-bar"><span>70% Upfront: <strong>$840</strong></span><span>30% On URL: <strong>$360</strong></span></div>
-          <div class="row-2">
-            <div class="field">
-              <select id="paymentMethod">
-                <option value="USDT — TRC20">USDT — TRC20</option>
-                <option value="Binance Pay ID">Binance Pay ID</option>
-              </select>
-            </div>
-            <div class="field"><input type="text" id="txidInput" placeholder="70% Deposit TXID" required /></div>
-          </div>
-          <div class="field"><textarea id="notesInput" placeholder="Promo code, Monthly/Yearly request, or campaign brief..."></textarea></div>
-          <button type="submit" id="orderSubmitBtn" class="btn btn-primary btn-block">Lock 70% Order &amp; Sync to Cloud</button>
-        </form>
-      </section>
-
-      <section id="claim-section" class="card">
-        <div class="card-head"><div><div class="card-title">2. Paste YouTube URL (Claim 30%)</div><div class="card-sub">Verify live link preview &amp; sync payout claim.</div></div></div>
-        <form id="payoutForm">
-          <div class="field"><input type="text" id="payoutOrderId" placeholder="Order Token (e.g. ORD-1001)" required /></div>
-          <div class="field"><input type="url" id="ytVideoUrl" placeholder="https://youtu.be/... or youtube.com/watch?v=..." required oninput="previewYouTubeUrl()" /></div>
-          <div id="ytPreview" class="yt-preview">
-            <img id="ytThumb" src="" alt="YouTube Thumbnail Preview" />
-            <div class="yt-preview-cap">✓ Valid YouTube video link detected</div>
-          </div>
-          <div class="field"><input type="text" id="payoutWallet" placeholder="30% Payout Wallet (TRC20 / Binance Pay ID)" required /></div>
-          <button type="submit" id="payoutSubmitBtn" class="btn btn-primary btn-block">Verify URL &amp; Sync 30% Claim</button>
-        </form>
-
-        <div class="wallet-box">
-          <div class="wallet-top"><strong style="font-size:12.5px;color:var(--amber);">USDT • TRC20</strong><button type="button" class="btn btn-sm" onclick="copyText('TDgg7uHWHMfGWTELups891X7HQSDy99VL1','TRC20 copied')">Copy</button></div>
-          <div class="mono">TDgg7uHWHMfGWTELups891X7HQSDy99VL1</div>
-        </div>
-        <div class="wallet-box" style="margin-top:9px;">
-          <div class="wallet-top"><strong style="font-size:12.5px;color:var(--amber);">Binance Pay ID</strong><button type="button" class="btn btn-sm" onclick="copyText('1191555183','Binance ID copied')">Copy</button></div>
           <div class="mono">1191555183</div>
+          <small>Account name: <strong>MD MANNAN HOSAN</strong>.</small>
+          <div class="actions"><button type="button" class="btn-sm go" onclick="copyVal('1191555183','Binance Pay ID copied')">Copy Pay ID</button></div>
         </div>
-      </section>
-    </div>
 
-    <section id="receiptBox" class="receipt">
-      <div style="font-size:13px;font-weight:800;color:var(--mint);">Cloud-Synced Receipt Ready — Creator Desk &amp; Client</div>
-      <div class="token-row">
-        <span id="receiptToken" class="token">ORD-1001</span>
-        <button type="button" class="btn btn-sm btn-primary" onclick="copyText(receiptToken.textContent,'Token copied')">Copy Token</button>
-      </div>
-      <div id="receiptMeta" style="font-size:13px;color:#cbd5e1;"></div>
-      <div class="dispatch-row">
-        <a id="deskWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa">Send to Creator WhatsApp</a>
-        <a id="clientWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa" style="display:none;">Send Receipt to Client WhatsApp</a>
-        <a id="clientMailBtn" href="#" class="btn btn-sm btn-mail" style="display:none;">Email Client Receipt</a>
+        <div class="box">
+          <span class="tag">USDT • TRC20</span>
+          <h3>Tron (TRC20) Deposit</h3>
+          <div class="qr-wrap">
+            <img src="assets/usdt-trc20-qr.jpg" alt="USDT TRC20 QR" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span class="qr-fallback">Save QR as assets/usdt-trc20-qr.jpg<br>TRC20: TDgg7uHWHMfGWTELups891X7HQSDy99VL1</span>
+          </div>
+          <div class="mono">TDgg7uHWHMfGWTELups891X7HQSDy99VL1</div>
+          <small>Send USDT on Tron (TRC20) network only.</small>
+          <div class="actions"><button type="button" class="btn-sm go" onclick="copyVal('TDgg7uHWHMfGWTELups891X7HQSDy99VL1','TRC20 address copied')">Copy TRC20</button></div>
+        </div>
+
+        <div class="box">
+          <span class="tag">BTC • BITCOIN</span>
+          <h3>Bitcoin (BTC) Deposit</h3>
+          <div class="qr-wrap">
+            <img src="assets/btc-bitcoin-qr.jpg" alt="BTC Bitcoin QR" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span class="qr-fallback">Save QR as assets/btc-bitcoin-qr.jpg<br>BTC: 16G8WdHi65Xr7TB6et98YCWK5tabr9GScP</span>
+          </div>
+          <div class="mono">16G8WdHi65Xr7TB6et98YCWK5tabr9GScP</div>
+          <small>Supports BTC deposits on Bitcoin network.</small>
+          <div class="actions"><button type="button" class="btn-sm go" onclick="copyVal('16G8WdHi65Xr7TB6et98YCWK5tabr9GScP','BTC address copied')">Copy BTC</button></div>
+        </div>
+
+        <div class="box">
+          <span class="tag">BTC • SEGWIT</span>
+          <h3>SegWit (SEGWITBTC)</h3>
+          <div class="qr-wrap">
+            <img src="assets/btc-segwit-qr.jpg" alt="BTC SegWit QR" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span class="qr-fallback">Save QR as assets/btc-segwit-qr.jpg<br>SegWit: bc1q8f5x439hyaw4ktrqa0y53ugawwhe6cyr7j403</span>
+          </div>
+          <div class="mono">bc1q8f5x439hyaw4ktrqa0y53ugawwhe6cyr7j403</div>
+          <small>Native SegWit bech32 BTC receiving address.</small>
+          <div class="actions"><button type="button" class="btn-sm go" onclick="copyVal('bc1q8f5x439hyaw4ktrqa0y53ugawwhe6cyr7j403','SegWit address copied')">Copy SegWit</button></div>
+        </div>
+
+        <div class="box">
+          <span class="tag">BTC • BEP20</span>
+          <h3>BNB Smart Chain (BSC)</h3>
+          <div class="qr-wrap">
+            <img src="assets/btc-bsc-qr.jpg" alt="BTC BSC BEP20 QR" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span class="qr-fallback">Save QR as assets/btc-bsc-qr.jpg<br>BSC: 0x99fd91d8b8631dcd6b492688245e9ff026a79ea0</span>
+          </div>
+          <div class="mono">0x99fd91d8b8631dcd6b492688245e9ff026a79ea0</div>
+          <small>Verify BSC BTC contract ends with ead9c.</small>
+          <div class="actions"><button type="button" class="btn-sm go" onclick="copyVal('0x99fd91d8b8631dcd6b492688245e9ff026a79ea0','BSC address copied')">Copy BSC</button></div>
+        </div>
+
+        <div class="box">
+          <span class="tag">CARD INVOICE</span>
+          <h3>Card Payment Request</h3>
+          <div class="mono">Secure Invoice Link via Desk</div>
+          <small>Never enter raw card numbers in chat or forms. Select Card Request and submit in Area 1.</small>
+          <div class="actions"><button type="button" class="btn-sm go" onclick="paymentMethod.value='Card Payment (Invoice Link)';switchZone('client');book.scrollIntoView({behavior:'smooth'});">Select Card Request</button></div>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <div class="card-head"><div><div class="card-title">Live Milestone Tracker</div><div class="card-sub">Search any Order Token from any device via Firebase.</div></div></div>
-      <div class="row-2">
-        <div class="field" style="margin:0;"><input type="text" id="trackInput" placeholder="Enter ORD-1001" /></div>
-        <button type="button" class="btn btn-primary btn-block" onclick="trackOrder()">Check Live Status</button>
+    <!-- AREA 3: SUPPORT & ADMIN CONSOLE -->
+    <section id="zone-support" class="zone-panel">
+      <div class="box" style="margin-bottom:14px;">
+        <span class="tag">AREA 3 • SUPPORT &amp; ADMIN</span>
+        <h2>Support board</h2>
+        <input id="q" type="search" placeholder="Search questions (rates, 70/30, pending, binance, card, refunds)" aria-label="Search questions">
+        <div class="board">
+          <div id="topics"></div>
+          <div class="box">
+            <h3 id="at"></h3>
+            <p id="aa"></p>
+            <div class="actions"><button type="button" class="btn-sm go" onclick="toggleBot(true)">Open English Support Bot</button></div>
+          </div>
+        </div>
       </div>
-      <div id="trackResult" class="status-box"><div style="font-size:13px;color:var(--muted);">Enter an Order Token above.</div></div>
+
+      <div class="box">
+        <h2>SR Orders Admin (Google Auth)</h2>
+        <div class="actions" style="margin-bottom:10px;">
+          <button class="go" type="button" id="adminIn">Sign in with Google</button>
+          <button type="button" id="adminOut">Sign out</button>
+        </div>
+        <p id="adminMsg" style="margin-bottom:12px;">Sign in with partnerships.srofficial@gmail.com to manage live orders.</p>
+        <div id="adminRows"></div>
+      </div>
     </section>
 
-    <footer>
-      <div class="vault-trigger" onclick="openAdmin()">© 2026 SR Official Partnerships • Escrow &amp; Milestone Hub</div>
-      <div class="footer-cta">
-        <a href="https://wa.me/601174859137" target="_blank" rel="noopener noreferrer" class="btn btn-sm">WhatsApp: +601174859137</a>
-        <a href="mailto:partnerships.srofficial@gmail.com" class="btn btn-sm">partnerships.srofficial@gmail.com</a>
-      </div>
-    </footer>
+    <p style="margin-top:28px;"><a class="btn go" href="https://wa.me/601174859137" target="_blank" rel="noopener">WhatsApp +601174859137</a></p>
+    <p class="muted-note">Partnerships: <a href="mailto:partnerships.srofficial@gmail.com">partnerships.srofficial@gmail.com</a></p>
+  </main>
+
+  <div class="fab-group">
+    <button type="button" class="go" onclick="toggleBot()">Support Bot</button>
+    <a class="btn" href="https://wa.me/601174859137" target="_blank" rel="noopener">WhatsApp us</a>
   </div>
 
-  <button type="button" class="chat-fab" onclick="toggleChat()">💬 Support Bot</button>
-  <aside id="chatPanel" class="chat-panel" aria-label="Business Support Chatbot">
+  <aside class="chat-panel" id="chatPanel" aria-label="SR Support Bot">
     <div class="chat-head">
       <div>
-        <div style="font-weight:800;font-size:13.5px;">SR Support Bot (Multi-Channel)</div>
-        <div style="font-size:11px;color:var(--mint);">● Both Rate Cards + Live Token Lookup</div>
+        <strong style="font-size:13.5px;">SR Support Bot</strong>
+        <div style="font-size:11px;color:var(--mint);">English Help Desk • All Options Covered</div>
       </div>
-      <button type="button" class="btn btn-sm" onclick="toggleChat(false)">✕</button>
+      <button type="button" class="btn-sm" onclick="toggleBot(false)">✕</button>
     </div>
-    <div id="chatBody" class="chat-body">
-      <div class="msg bot">Hi / হ্যালো! @traderdevsahu-এর নতুন রেট এবং @aftab_ssc / ChartCraft BD-এর আগের রেট—দুটোই চালু আছে। Monthly/Yearly কাস্টম প্যাক বা ORD-1001 লিখে প্রশ্ন করুন।</div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg bot">Hi! Ask me anything about prices, channels, 70/30 payment, Binance/Crypto QR, card invoice, delivery, refunds, monthly/yearly plans, or order status.</div>
     </div>
-    <div class="quick-chips">
-      <button type="button" class="chip" onclick="sendQuick('traderdevsahu short')">New Short $1,200</button>
-      <button type="button" class="chip" onclick="sendQuick('aftab short')">Old Short $650</button>
-      <button type="button" class="chip" onclick="sendQuick('long 8-20 min')">8–20m $8,000</button>
-      <button type="button" class="chip" onclick="sendQuick('monthly yearly')">Monthly/Yearly</button>
-      <button type="button" class="chip" onclick="escalateManager('', true)">Support Team</button>
+    <div class="chips">
+      <button type="button" class="chip" onclick="askChip('All prices')">Prices</button>
+      <button type="button" class="chip" onclick="askChip('TraderDevSahu price')">TraderDevSahu</button>
+      <button type="button" class="chip" onclick="askChip('Aftab price')">Aftab / ChartCraft</button>
+      <button type="button" class="chip" onclick="askChip('Payment methods')">Payments &amp; QR</button>
+      <button type="button" class="chip" onclick="askChip('Card payment')">Card</button>
+      <button type="button" class="chip" onclick="askChip('Delivery and refund')">Delivery/Refund</button>
+      <button type="button" class="chip" onclick="askChip('Order status')">Order Status</button>
+      <button type="button" class="chip" onclick="askChip('Monthly yearly plan')">Monthly/Yearly</button>
     </div>
-    <form id="chatForm" class="chat-foot">
-      <input type="text" id="chatInput" placeholder="Ask rates, monthly/yearly or ORD-1001..." required />
-      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    <form class="chat-foot" id="chatForm">
+      <input id="chatInput" placeholder="Ask any price, payment, or order question..." required>
+      <button type="submit" class="btn-sm go">Send</button>
     </form>
   </aside>
 
-  <div id="toast" class="toast">Copied!</div>
+  <div class="toast" id="toast">Copied!</div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="config.js" onerror="window.__CONFIG_LOAD_ERROR__=true;"></script>
   <script>
-    const STORAGE_KEY = "sr_70_30_portal_v10";
-    const FIREBASE_BASE = "https://sr-orders-default-rtdb.firebaseio.com/orders";
-    const FORMSPREE_URL = "https://formspree.io/f/xljnbbja";
-    const DESK_WA = "601174859137";
-    const MANAGER_EMAIL = "partnerships.srofficial@gmail.com";
-    const PIN_LATIN = "159020";
-    const PIN_BANGLA = "১৫৯০২০";
-
-    const RATE_CARDS = {
-      premium: {
-        title: "Rate Card — @traderdevsahu (New Channel)",
-        sub: "Separate pricing for Shorts, 4–8 Min Long, and 8–20 Min Pro Long videos.",
-        groups: [
-          {
-            label: "Shorts Packages (@traderdevsahu)",
-            items: [
-              { amt: 1200, tag: "SHORTS", name: "Single Short Video", price: "$1,200", label: "Single Short Video (@traderdevsahu)" },
-              { amt: 3500, tag: "SHORTS PACK", name: "3x Shorts Pack", price: "$3,500", label: "3x Shorts Pack (@traderdevsahu)" },
-              { amt: 11000, tag: "BULK SHORTS", name: "10x Shorts Pack", price: "$11,000", label: "10x Shorts Pack (@traderdevsahu)" }
-            ]
-          },
-          {
-            label: "Long-Form (4–8 Minutes)",
-            items: [
-              { amt: 5000, tag: "LONG 4–8M", name: "Single Long (4–8 Min)", price: "$5,000", label: "Single Long 4–8 Min (@traderdevsahu)" },
-              { amt: 14000, tag: "LONG PACK", name: "3x Long (4–8 Min)", price: "$14,000", label: "3x Long 4–8 Min (@traderdevsahu)" },
-              { amt: 45000, tag: "BULK LONG", name: "10x Long (4–8 Min)", price: "$45,000", label: "10x Long 4–8 Min (@traderdevsahu)" }
-            ]
-          },
-          {
-            label: "Long-Form (8–20 Minutes — Pro Quality)",
-            items: [
-              { amt: 8000, tag: "PRO • 8–20M", name: "Single Long (8–20 Min)", price: "$8,000", label: "Single Long 8–20 Min Pro (@traderdevsahu)" },
-              { amt: 23000, tag: "PRO PACK", name: "3x Long (8–20 Min)", price: "$23,000", label: "3x Long 8–20 Min Pro (@traderdevsahu)" },
-              { amt: 72000, tag: "FLAGSHIP", name: "10x Long (8–20 Min)", price: "$72,000", label: "10x Long 8–20 Min Pro (@traderdevsahu)" }
-            ]
-          }
-        ]
-      },
-      standard: {
-        title: "Rate Card — @aftab_ssc & ChartCraft BD (Original)",
-        sub: "Previous standard rates kept intact for existing channels.",
-        groups: [
-          {
-            label: "Shorts Packages (Original)",
-            items: [
-              { amt: 650, tag: "SHORTS", name: "Single Short Video", price: "$650", label: "Single Short Video (@aftab_ssc)" },
-              { amt: 1800, tag: "SHORTS PACK", name: "3x Shorts Pack", price: "$1,800", label: "3x Shorts Pack (@aftab_ssc)" },
-              { amt: 12000, tag: "BULK SHORTS", name: "10x Shorts Pack", price: "$12,000", label: "10x Shorts Pack (@aftab_ssc)" },
-              { amt: 22000, tag: "MEGA SHORTS", name: "20x Shorts Pack", price: "$22,000", label: "20x Shorts Pack (@aftab_ssc)" }
-            ]
-          },
-          {
-            label: "Long-Form Packages (Original)",
-            items: [
-              { amt: 2000, tag: "4–8 MIN", name: "Single Long (4–8 Min)", price: "$2,000", label: "Single Long 4–8 Min (@aftab_ssc)" },
-              { amt: 22000, tag: "12X PACK", name: "12x Long (4–8 Min)", price: "$22,000", label: "12x Long 4–8 Min (@aftab_ssc)" },
-              { amt: 5000, tag: "8–20 MIN", name: "Single Long (8–20 Min)", price: "$5,000", label: "Single Long 8–20 Min (@aftab_ssc)" },
-              { amt: 42500, tag: "10X PACK", name: "10x Long (8–20 Min)", price: "$40K–$45K", label: "10x Long 8–20 Min (@aftab_ssc)" }
-            ]
-          }
-        ]
-      }
+    // Optional inline fallback if config.js is not present (replace apiKey before live use)
+    window.FIREBASE_CONFIG = window.FIREBASE_CONFIG || {
+      apiKey: "PASTE_API_KEY",
+      authDomain: "sr-orders.firebaseapp.com",
+      databaseURL: "https://sr-orders-default-rtdb.firebaseio.com",
+      projectId: "sr-orders"
     };
 
-    let activeTier = "premium";
+    const ZONES = ["client", "payments", "support"];
+    function switchZone(z) {
+      ZONES.forEach(id => {
+        document.getElementById("zone-" + id).classList.toggle("active", id === z);
+        document.getElementById("zbtn-" + id).setAttribute("aria-selected", String(id === z));
+      });
+    }
 
-    const KB_FAQ = [
-      { k: ["traderdevsahu", "new short", "1200"], bn: "@traderdevsahu নতুন রেট: Single Short $1,200 | 3x $3,500 | 10x $11,000।", en: "@traderdevsahu rates: Single Short $1,200 | 3x $3,500 | 10x $11,000." },
-      { k: ["aftab", "old short", "650", "standard", "chartcraft"], bn: "@aftab_ssc / ChartCraft BD আগের রেট: Single Short $650 | 3x $1,800 | 10x $12,000 | 20x $22,000।", en: "@aftab_ssc / ChartCraft BD original rates: Single Short $650 | 3x $1,800 | 10x $12,000 | 20x $22,000." },
-      { k: ["8-20", "8000", "23000", "72000", "pro"], bn: "@traderdevsahu 8–20 Min Pro Quality: 1x $8,000 | 3x $23,000 | 10x $72,000।", en: "@traderdevsahu 8–20 Min Pro Quality: 1x $8,000 | 3x $23,000 | 10x $72,000." },
-      { k: ["4-8", "5000", "14000", "45000"], bn: "@traderdevsahu 4–8 Min Long: 1x $5,000 | 3x $14,000 | 10x $45,000।", en: "@traderdevsahu 4–8 Min Long: 1x $5,000 | 3x $14,000 | 10x $45,000." },
-      { k: ["monthly", "yearly", "মান্থলি", "ইয়ারলি"], bn: "Monthly ও Yearly কাস্টম কন্ট্র্যাক্টের জন্য Support Team-এর সাথে যোগাযোগ করুন।", en: "Contact our Support Team for Monthly and Yearly retainer contracts." },
-      { k: ["70", "30", "split", "escrow"], bn: "70% অর্ডার লকের সময় এবং 30% লাইভ YouTube URL পেস্ট করার পর ক্লেইম হয়।", en: "70% upfront slot lock; 30% released on live YouTube URL." }
+    const RATES = {
+      "TraderDevSahu": [
+        ["1 Short", 1200], ["3 Shorts", 3500], ["10 Shorts", 11000],
+        ["1 Long, 4–8 min", 5000], ["3 Long, 4–8 min", 14000], ["10 Long, 4–8 min", 45000],
+        ["1 Long, 8–20 min", 8000], ["3 Long, 8–20 min", 23000], ["10 Long, 8–20 min", 72000]
+      ],
+      "Aftab Khan / ChartCraft BD": [
+        ["1 Short", 650], ["3 Shorts", 1800], ["10 Shorts", 12000], ["20 Shorts", 22000],
+        ["1 Long, 4–8 min", 2000], ["12 Long, 4–8 min", 22000],
+        ["1 Long, 8–20 min", 5000], ["10 Long, 8–20 min", 0]
+      ]
+    };
+    const LOCAL_ORDERS_KEY = "sr_client_orders_v1";
+    const money = x => "$" + x.toLocaleString("en-US");
+    let currentChannel = "TraderDevSahu", pick = "", amt = 0, lastRef = "";
+
+    const saveLocalRef = rec => { try { const l = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "{}"); l[rec.id] = rec; localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(l)); } catch {} };
+    const getLocalRef = id => { try { return JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "{}")[id] || null; } catch { return null; } };
+
+    function copyVal(text, label) {
+      navigator.clipboard?.writeText(text).then(() => {
+        toast.textContent = label; toast.classList.add("show");
+        clearTimeout(window.__tt); window.__tt = setTimeout(() => toast.classList.remove("show"), 1800);
+      });
+    }
+    function setBanner(el, kind, html) { el.className = "status-banner show " + kind; el.innerHTML = html; }
+
+    function choose(channel, name, price, el) {
+      document.querySelectorAll(".pkg").forEach(x => x.setAttribute("aria-pressed", "false"));
+      el.setAttribute("aria-pressed", "true");
+      pick = `${channel}: ${name}`; amt = price;
+      const upfront = Math.round(price * 0.7);
+      sum.textContent = price
+        ? `${pick} — 70% upfront ${money(upfront)}, 30% after publishing ${money(price - upfront)}.`
+        : `${pick} — Quote range $40K–$45K; exact quote confirmed before payment.`;
+    }
+    function show(channel) {
+      currentChannel = channel;
+      [...tabs.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === channel));
+      list.replaceChildren(...RATES[channel].map(([name, price], i) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "box pkg";
+        b.innerHTML = `${name}<span class="big">${price ? money(price) : "$40K–45K"}</span><small>${price ? "70% upfront: " + money(Math.round(price * 0.7)) : "Exact quote first"}</small>`;
+        b.onclick = () => { choose(channel, name, price, b); book.scrollIntoView({ behavior: "smooth" }); };
+        if (i === 0) choose(channel, name, price, b);
+        return b;
+      }));
+    }
+    Object.keys(RATES).forEach(ch => { const b = document.createElement("button"); b.type = "button"; b.textContent = ch; b.onclick = () => show(ch); tabs.append(b); });
+    show("TraderDevSahu");
+
+    const buildRequestText = () => [
+      "Booking request", `Package: ${pick}`, lastRef ? `Reference: ${lastRef}` : "",
+      `Payment Method: ${paymentMethod.value}`, txid.value.trim() ? `TXID/Ref (Unverified): ${txid.value.trim()}` : "",
+      `Brand: ${n.value}`, `Website: ${bw.value}`, `Email: ${be.value}`, `WhatsApp: ${bp.value}`, `Brief: ${d.value}`
+    ].filter(Boolean).join("\n");
+    const openExternal = url => window.open(url, "_blank", "noopener");
+    waReq.onclick = () => { if (f.reportValidity()) openExternal("https://wa.me/601174859137?text=" + encodeURIComponent(buildRequestText())); };
+    em.onclick = () => { if (f.reportValidity()) openExternal("mailto:partnerships.srofficial@gmail.com?subject=" + encodeURIComponent("Booking request — " + pick) + "&body=" + encodeURIComponent(buildRequestText())); };
+
+    w.onclick = () => { if (u.reportValidity()) openExternal(u.value); };
+    v.onsubmit = e => {
+      e.preventDefault();
+      setBanner(claimBanner, "success", `<strong>Success!</strong> Opening WhatsApp to request 30% payment details for <code>${o.value}</code>.`);
+      openExternal("https://wa.me/601174859137?text=" + encodeURIComponent(`Video checked\nBrand/Ref: ${o.value}\nVideo: ${u.value}\nPlease send the 30% payment details.`));
+    };
+
+    const TOPICS = [
+      ["Order status (Pending / Verification)", "New orders start as 'New (Pending manual verification)'. After 70% confirmation, status moves to '70% paid' (72h window), then 'Published', then 'Completed'."],
+      ["Binance & Crypto wallets", "Binance Pay ID: 1191555183 (MD MANNAN HOSAN). TRC20: TDgg7uHWHMfGWTELups891X7HQSDy99VL1. BTC: 16G8WdHi65Xr7TB6et98YCWK5tabr9GScP. SegWit: bc1q8f5x439hyaw4ktrqa0y53ugawwhe6cyr7j403. BSC: 0x99fd91d8b8631dcd6b492688245e9ff026a79ea0."],
+      ["Card payments", "Card payments use a secure invoice/checkout link shared by WhatsApp or email—never paste card numbers in chat."],
+      ["Short video rates", "TraderDevSahu: 1x $1,200, 3x $3,500, 10x $11,000. Aftab Khan / ChartCraft BD: 1x $650, 3x $1,800, 10x $12,000, 20x $22,000."],
+      ["Long video, 4–8 minutes", "TraderDevSahu: 1x $5,000, 3x $14,000, 10x $45,000. Aftab Khan / ChartCraft BD: 1x $2,000, 12x $22,000."],
+      ["Long video, 8–20 minutes", "TraderDevSahu: 1x $8,000, 3x $23,000, 10x $72,000. Aftab Khan / ChartCraft BD: 1x $5,000, 10x $40K–45K."],
+      ["Delivery & refunds", "Target delivery is 72 hours after confirmed 70% payment and complete brief. Undelivered slots qualify for a refund of amounts paid."],
+      ["Monthly & yearly plans", "Email partnerships.srofficial@gmail.com or message +601174859137 on WhatsApp for custom retainers."]
     ];
+    function openTopic(i) {
+      [...topics.children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+      at.textContent = TOPICS[i][0]; aa.textContent = TOPICS[i][1];
+    }
+    TOPICS.forEach(([title], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = title; b.onclick = () => openTopic(i); topics.append(b); });
+    openTopic(0);
+    q.oninput = () => TOPICS.forEach((t, i) => { topics.children[i].hidden = !t.join(" ").toLowerCase().includes(q.value.toLowerCase()); });
 
-    const showToast = msg => {
-      const t = document.getElementById("toast");
-      t.textContent = msg; t.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    const BOT_RULES = [
+      { keys: ["all price", "all rate", "price list", "prices", "rates", "how much", "cost"], ans: "TraderDevSahu: Shorts 1x $1,200 | 3x $3,500 | 10x $11,000; Long 4–8m 1x $5,000 | 3x $14,000 | 10x $45,000; Long 8–20m 1x $8,000 | 3x $23,000 | 10x $72,000.\nAftab / ChartCraft: Shorts 1x $650 | 3x $1,800 | 10x $12,000 | 20x $22,000; Long 4–8m 1x $2,000 | 12x $22,000; Long 8–20m 1x $5,000 | 10x $40K–$45K." },
+      { keys: ["traderdevsahu", "premium"], ans: "TraderDevSahu: Shorts 1x $1,200 | 3x $3,500 | 10x $11,000; Long 4–8m 1x $5,000 | 3x $14,000 | 10x $45,000; Long 8–20m 1x $8,000 | 3x $23,000 | 10x $72,000." },
+      { keys: ["aftab", "chartcraft", "standard"], ans: "Aftab Khan / ChartCraft BD: Shorts 1x $650 | 3x $1,800 | 10x $12,000 | 20x $22,000; Long 4–8m 1x $2,000 | 12x $22,000; Long 8–20m 1x $5,000 | 10x $40K–$45K." },
+      { keys: ["binance", "1191555183"], ans: "Binance Pay ID: 1191555183 (MD MANNAN HOSAN). QR is in Area 2." },
+      { keys: ["trc20", "usdt"], ans: "USDT TRC20: TDgg7uHWHMfGWTELups891X7HQSDy99VL1 (QR in Area 2)." },
+      { keys: ["segwit", "bc1q"], ans: "BTC SegWit: bc1q8f5x439hyaw4ktrqa0y53ugawwhe6cyr7j403 (QR in Area 2)." },
+      { keys: ["bsc", "bep20", "0x"], ans: "BTC BSC (BEP20): 0x99fd91d8b8631dcd6b492688245e9ff026a79ea0 (contract ends ead9c)." },
+      { keys: ["btc", "bitcoin"], ans: "BTC: Bitcoin 16G8WdHi65Xr7TB6et98YCWK5tabr9GScP | SegWit bc1q8f5x439hyaw4ktrqa0y53ugawwhe6cyr7j403 | BSC 0x99fd91d8b8631dcd6b492688245e9ff026a79ea0." },
+      { keys: ["payment", "qr", "crypto", "wallet"], ans: "Area 2 has QR codes & copy buttons for Binance Pay, USDT TRC20, BTC (Bitcoin/SegWit/BSC), plus Card Invoice request." },
+      { keys: ["card", "invoice"], ans: "Card payments use an invoice link sent via WhatsApp or Email—never enter card numbers in chat." },
+      { keys: ["70", "30", "delivery", "refund"], ans: "70% upfront, 30% on live URL. Target delivery is 72 hours after confirmed 70% payment and complete brief." },
+      { keys: ["status", "pending", "track"], ans: "Flow: New (Pending) → 70% paid → Published → Completed. Area 1 checks cached receipts in this browser; Area 3 has Google-Auth Admin." },
+      { keys: ["monthly", "yearly", "retainer"], ans: "Email partnerships.srofficial@gmail.com or WhatsApp +601174859137 for Monthly/Yearly custom retainers." }
+    ];
+    function toggleBot(force) { const open = typeof force === "boolean" ? force : !chatPanel.classList.contains("open"); chatPanel.classList.toggle("open", open); if (open) chatInput.focus(); }
+    function addChatMsg(txt, who) { const d = document.createElement("div"); d.className = "msg " + who; d.textContent = txt; chatBody.append(d); chatBody.scrollTop = chatBody.scrollHeight; }
+    function getBotAnswer(raw) {
+      const s = raw.toLowerCase();
+      for (const r of BOT_RULES) if (r.keys.some(k => s.includes(k))) return r.ans;
+      return "Ask about TraderDevSahu/Aftab rates, Binance/TRC20/BTC QR, card invoices, 70/30 delivery/refunds, or order status. Or message +601174859137.";
+    }
+    function askChip(t) { toggleBot(true); addChatMsg(t, "user"); addChatMsg(getBotAnswer(t), "bot"); }
+    chatForm.onsubmit = e => { e.preventDefault(); const raw = chatInput.value.trim(); if (!raw) return; addChatMsg(raw, "user"); chatInput.value = ""; addChatMsg(getBotAnswer(raw), "bot"); };
+
+    trackBtn.onclick = () => {
+      const id = trackId.value.trim();
+      if (!id) { setBanner(trackBanner, "pending", "Please enter your Order Reference ID."); return; }
+      const rec = getLocalRef(id);
+      if (!rec) { setBanner(trackBanner, "pending", `No cached receipt for <code>${id}</code> on this browser.`); return; }
+      setBanner(trackBanner, "success", `<strong>${rec.brand} — ${rec.package}</strong> <span class="pill pill-new">Cached: ${rec.status}</span><div style="margin-top:6px;">Ref: <code>${rec.id}</code> • ${rec.paymentMethod} • TXID: Unverified</div><div class="steps"><div class="step done">1. Submitted</div><div class="step">2. 70% Paid</div><div class="step">3. Published</div><div class="step">4. Completed</div></div>`);
     };
-    const copyText = (text, label) => navigator.clipboard?.writeText(text).then(() => showToast(label));
-    const cleanPhone = p => String(p || "").replace(/\D+/g, "");
-    const normalizePin = v => String(v || "").trim().replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
-    const isBangla = text => /[\u0980-\u09FF]/.test(text);
 
-    const loadLocal = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } };
-    const saveLocal = list => { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); renderAdmin(); };
-
-    async function fbSaveOrder(order) {
+    let dbReady = false, auth = null, ordersRef = null, adminData = {};
+    const cfg = window.FIREBASE_CONFIG;
+    if (!cfg || !cfg.apiKey || cfg.apiKey === "PASTE_API_KEY") {
+      setBanner(configBanner, "pending", "<strong>Firebase Config Not Set Yet:</strong> Replace <code>PASTE_API_KEY</code> with your real Firebase Web App key. WhatsApp &amp; Email booking still work.");
+      adminIn.disabled = true;
+    } else {
       try {
-        const res = await fetch(`${FIREBASE_BASE}/${encodeURIComponent(order.id)}.json`, {
-          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order)
-        });
-        if (!res.ok) throw new Error("Firebase write failed");
-        cloudStatusText.textContent = "Firebase Cloud Sync Active • Last Saved " + order.id;
+        firebase.initializeApp(cfg);
+        auth = firebase.auth();
+        ordersRef = firebase.database().ref("orders");
+        dbReady = true;
       } catch {
-        cloudStatusText.textContent = "Offline Cache Active (Check Firebase Rules/Net)";
+        setBanner(configBanner, "error", "<strong>Firebase Init Failed:</strong> Check your Firebase Web App config values.");
+        adminIn.disabled = true;
       }
     }
 
-    async function fbGetOrder(token) {
-      try {
-        const res = await fetch(`${FIREBASE_BASE}/${encodeURIComponent(token.toUpperCase())}.json`);
-        return res.ok ? await res.json() : null;
-      } catch { return null; }
-    }
-
-    async function fbGetAllOrders() {
-      try {
-        const res = await fetch(`${FIREBASE_BASE}.json`);
-        if (!res.ok) return null;
-        const data = await res.json();
-        return (!data || typeof data !== "object") ? [] : Object.values(data).filter(o => o && o.id);
-      } catch { return null; }
-    }
-
-    async function refreshFromCloud() {
-      const cloud = await fbGetAllOrders();
-      if (cloud) { saveLocal(cloud); showToast(`Synced ${cloud.length} order(s) from Firebase`); }
-    }
-
-    function nextToken(list) {
-      const maxNum = list.reduce((m, o) => Math.max(m, parseInt((o.id || "").match(/ORD-(\d+)/i)?.[1] || 0, 10)), 1000);
-      return "ORD-" + (maxNum + 1);
-    }
-
-    function switchRateTier(tier) {
-      activeTier = tier;
-      const card = RATE_CARDS[tier];
-      rateCardTitle.textContent = card.title;
-      rateCardSub.textContent = card.sub;
-      tabPremium.classList.toggle("active", tier === "premium");
-      tabStandard.classList.toggle("active", tier === "standard");
-
-      const allItems = card.groups.flatMap(g => g.items);
-      packageSelect.innerHTML = allItems.map(it => `<option value="${it.amt}" data-label="${it.label}">${it.label} — ${it.price}</option>`).join("");
-
-      packagesDynamic.innerHTML = card.groups.map((g, gi) => `
-        <div class="pkg-group-label">${g.label}</div>
-        <div class="pkg-grid">
-          ${g.items.map((it, ii) => {
-            const p70 = Math.round(it.amt * 0.7);
-            const p30 = it.amt - p70;
-            const activeCls = (gi === 0 && ii === 0) ? "active" : "";
-            return `
-              <div class="pkg ${activeCls}" data-amt="${it.amt}" data-label="${it.label}" onclick="selectPkg(this)">
-                <span class="pkg-tag">${it.tag}</span>
-                <div class="pkg-name">${it.name}</div>
-                <div class="pkg-price">${it.price}</div>
-                <div class="pkg-split">70% $${p70.toLocaleString()} • 30% $${p30.toLocaleString()}</div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `).join("");
-
-      syncCalc();
-    }
-
-    function selectPkg(el) {
-      document.querySelectorAll(".pkg").forEach(x => x.classList.remove("active"));
-      el.classList.add("active");
-      packageSelect.value = el.dataset.amt;
-      syncCalc();
-      showToast(`${el.dataset.label} selected`);
-    }
-
-    function syncCalc() {
-      const total = Number(packageSelect.value || 0);
-      const p70 = Math.round(total * 0.7);
-      const p30 = total - p70;
-      splitCalc.innerHTML = `<span>70% Upfront: <strong>$${p70.toLocaleString()}</strong></span><span>30% On URL: <strong>$${p30.toLocaleString()}</strong></span>`;
-      document.querySelectorAll(".pkg").forEach(x => x.classList.toggle("active", x.dataset.amt === packageSelect.value));
-      return { total, p70, p30 };
-    }
-
-    function extractYouTubeId(url) {
-      const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{6,})/);
-      return m ? m[1] : null;
-    }
-
-    function previewYouTubeUrl() {
-      const id = extractYouTubeId(ytVideoUrl.value.trim());
-      if (id) { ytThumb.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`; ytPreview.style.display = "block"; }
-      else { ytPreview.style.display = "none"; }
-    }
-
-    function toggleChat(force) {
-      const open = typeof force === "boolean" ? force : !chatPanel.classList.contains("open");
-      chatPanel.classList.toggle("open", open);
-      if (open) chatInput.focus();
-    }
-
-    function addMsg(text, who = "bot") {
-      const d = document.createElement("div");
-      d.className = `msg ${who}`; d.textContent = text;
-      chatBody.appendChild(d); chatBody.scrollTop = chatBody.scrollHeight;
-      return d;
-    }
-
-    function escalateManager(userText = "", bn = true) {
-      const waUrl = `https://wa.me/${DESK_WA}?text=${encodeURIComponent(`Support Team Escalation:\n${userText || "Please assist with Monthly/Yearly or custom inquiry."}`)}`;
-      const m = addMsg(bn ? "সরাসরি Support Team-এর সাথে যোগাযোগ করুন:" : "Connect directly with our Support Team:");
-      const row = document.createElement("div");
-      row.className = "dispatch-row";
-      row.innerHTML = `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener noreferrer" href="${waUrl}">WhatsApp Support</a>
-        <a class="btn btn-sm btn-mail" href="mailto:${MANAGER_EMAIL}?subject=${encodeURIComponent("Support Team Inquiry")}&body=${encodeURIComponent(userText || "Need assistance.")}">Email Desk</a>`;
-      m.appendChild(row); chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-    async function buildSmartReply(q) {
-      const bn = isBangla(q), s = q.toLowerCase();
-      const tokMatch = s.match(/\bord-\d+\b/i);
-      if (tokMatch) {
-        const tok = tokMatch[0].toUpperCase();
-        const found = (await fbGetOrder(tok)) || loadLocal().find(o => o.id.toUpperCase() === tok);
-        if (found) return bn ? `অর্ডার ${found.id}: ${found.pkgLabel} • স্ট্যাটাস: ${found.status}` : `Order ${found.id}: ${found.pkgLabel} • Status: ${found.status}`;
-        return bn ? `${tok} ডাটাবেসে পাওয়া যায়নি।` : `${tok} was not found.`;
-      }
-      let best = null, bestScore = 0;
-      for (const item of KB_FAQ) {
-        let score = 0;
-        for (const kw of item.k) if (s.includes(kw.toLowerCase())) score += kw.length;
-        if (score > bestScore) { bestScore = score; best = item; }
-      }
-      return best ? (bn ? best.bn : best.en) : null;
-    }
-
-    function replyBot(q) {
-      const bn = isBangla(q);
-      const typing = addMsg(bn ? "টাইপ করছে..." : "Checking...", "bot typing");
-      setTimeout(async () => {
-        const ans = await buildSmartReply(q);
-        typing.remove();
-        if (ans) addMsg(ans, "bot");
-        else {
-          postFormspree({ Type: "Chatbot Support Ticket", Message: q, Channel: "Multi-Channel KB" });
-          addMsg(bn ? "প্রশ্নটি Support Desk-এ লগ হয়েছে। Support Team-এর সাথে কথা বলুন:" : "Logged to Support Desk. Contact the Support Team below:", "bot");
-          escalateManager(q, bn);
-        }
-      }, 200);
-    }
-
-    function sendQuick(text) { toggleChat(true); addMsg(text, "user"); replyBot(text); }
-    chatForm.addEventListener("submit", e => { e.preventDefault(); const q = chatInput.value.trim(); if (!q) return; addMsg(q, "user"); chatInput.value = ""; replyBot(q); });
-
-    const isAdmin = () => sessionStorage.getItem("sr_7030_admin_v10") === "1";
-    async function openAdmin() {
-      const p = prompt("PIN:"); if (p === null) return;
-      if (normalizePin(p) === PIN_LATIN || p.trim() === PIN_BANGLA) {
-        sessionStorage.setItem("sr_7030_admin_v10", "1");
-        await refreshFromCloud(); renderAdmin(); secretBox.scrollIntoView({ behavior: "smooth" });
-      } else showToast("Invalid PIN");
-    }
-    const lockAdmin = () => { sessionStorage.removeItem("sr_7030_admin_v10"); renderAdmin(); };
-
-    async function setStatus(id, status) {
-      if (!isAdmin()) return;
-      const list = loadLocal(); const item = list.find(o => o.id === id); if (!item) return;
-      item.status = status; saveLocal(list); await fbSaveOrder(item);
-      showToast(`${id} → ${status} (Synced)`);
-      if (trackInput.value.trim().toUpperCase() === id) trackOrder();
-    }
-
-    function postFormspree(payload) {
-      const fd = new FormData(); Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
-      return fetch(FORMSPREE_URL, { method: "POST", body: fd, headers: { Accept: "application/json" } }).catch(() => null);
-    }
-
-    function showDispatch({ token, meta, deskWa, clientPhone, clientEmail, subject, bodyText }) {
-      receiptToken.textContent = token; receiptMeta.textContent = meta; deskWaBtn.href = deskWa;
-      const phone = cleanPhone(clientPhone);
-      clientWaBtn.style.display = phone ? "inline-flex" : "none";
-      if (phone) clientWaBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(bodyText)}`;
-      clientMailBtn.style.display = clientEmail && clientEmail !== "-" ? "inline-flex" : "none";
-      if (clientEmail && clientEmail !== "-") clientMailBtn.href = `mailto:${encodeURIComponent(clientEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-      receiptBox.style.display = "block"; trackInput.value = token; trackOrder();
-    }
-
-    const badge = s => s === "100% Settled" ? `<span class="pill pill-done">100% Settled</span>`
-      : s === "30% Claimed" ? `<span class="pill pill-30">30% Claimed</span>`
-      : `<span class="pill pill-70">70% Locked</span>`;
-
-    async function trackOrder() {
-      const raw = trackInput.value.trim().toUpperCase(); if (!raw) return;
-      trackResult.innerHTML = `<div style="font-size:13px;color:var(--muted);">Checking Firebase for <strong>${raw}</strong>...</div>`;
-      const o = (await fbGetOrder(raw)) || loadLocal().find(x => x.id.toUpperCase() === raw);
-      if (!o) { trackResult.innerHTML = `<div style="font-size:13px;color:var(--muted);">No record for <strong>${raw}</strong> found.</div>`; return; }
-      const d2 = o.status === "30% Claimed" || o.status === "100% Settled";
-      const d4 = o.status === "100% Settled";
-      trackResult.innerHTML = `
-        <div style="font-weight:800;">${o.id} — ${o.brand}</div>
-        <div style="font-size:13px;color:var(--muted);">${o.pkgLabel} • 70%: $${Number(o.p70 || 0).toLocaleString()} • 30%: $${Number(o.p30 || 0).toLocaleString()}</div>
-        ${o.videoUrl ? `<div style="font-size:12px;margin-top:4px;">YouTube: <a href="${o.videoUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">${o.videoUrl}</a></div>` : ""}
-        ${badge(o.status)}
-        <div class="steps">
-          <div class="step done">1. 70% Paid</div>
-          <div class="step ${d2?"done":""}">2. URL Live</div>
-          <div class="step ${d2?"done":""}">3. 30% Claimed</div>
-          <div class="step ${d4?"done":""}">4. Settled</div>
-        </div>`;
-    }
-
-    function renderAdmin() {
-      const ok = isAdmin(); secretBox.style.display = ok ? "block" : "none"; if (!ok) return;
-      const list = loadLocal();
-      adminList.innerHTML = list.length ? list.slice().reverse().map(o => `
-        <div class="admin-item">
-          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${o.id} — ${o.brand}</strong>${badge(o.status)}</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:6px;">70%: $${Number(o.p70 || 0).toLocaleString()} • 30%: $${Number(o.p30 || 0).toLocaleString()} • TXID: ${o.txid}${o.videoUrl ? `<br/>URL: ${o.videoUrl}` : ""}</div>
-          <div class="admin-actions">
-            <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${o.id}','100% Settled')">100% Settled</button>
-            <button type="button" class="btn btn-sm" onclick="setStatus('${o.id}','30% Claimed')">30% Claimed</button>
-          </div>
-        </div>
-      `).join("") : `<div style="font-size:13px;color:var(--muted);">No orders yet.</div>`;
-    }
-
-    orderForm.addEventListener("submit", async e => {
-      e.preventDefault();
-      orderSubmitBtn.disabled = true; orderSubmitBtn.textContent = "Syncing to Firebase...";
-      const { total, p70, p30 } = syncCalc();
-      const pkgLabel = packageSelect.selectedOptions[0].dataset.label;
-      const cloudList = (await fbGetAllOrders()) || loadLocal();
-      const token = nextToken(cloudList);
-      const order = {
-        id: token, brand: brandName.value.trim(), email: businessEmail.value.trim(),
-        phone: clientPhone.value.trim(), pkgLabel, total, p70, p30,
-        method: paymentMethod.value, txid: txidInput.value.trim(),
-        notes: notesInput.value.trim(), status: "70% Locked", createdAt: new Date().toISOString()
+    f.onsubmit = async e => {
+      e.preventDefault(); submitBtn.disabled = true;
+      setBanner(orderStatusBanner, "pending", "<strong>Pending...</strong> Submitting your order securely.");
+      const payload = {
+        brand: n.value.trim(), website: bw.value.trim(), email: be.value.trim(), phone: bp.value.trim(),
+        paymentMethod: paymentMethod.value, txid: txid.value.trim(), brief: d.value.trim(),
+        package: pick, total: amt, status: "New", createdAt: firebase.database.ServerValue.TIMESTAMP
       };
-      cloudList.push(order); saveLocal(cloudList); await fbSaveOrder(order);
-      payoutOrderId.value = token;
+      if (!dbReady) {
+        setBanner(orderStatusBanner, "error", "<strong>Database Unavailable:</strong> Use <strong>Send by WhatsApp</strong> or <strong>Send by email</strong> above.");
+        submitBtn.disabled = false;
+        return;
+      }
+      try {
+        const ref = ordersRef.push();
+        await ref.set(payload);
+        lastRef = ref.key;
+        saveLocalRef({ id: lastRef, ...payload, createdAt: Date.now() });
+        trackId.value = lastRef;
+        setBanner(orderStatusBanner, "success", `<strong>Success!</strong> Reference: <code>${lastRef}</code> <button type="button" class="btn-sm go" onclick="copyVal('${lastRef}','Reference copied')">Copy</button><div style="margin-top:6px;">Status: <span class="pill pill-new">New (Pending manual verification)</span></div>`);
+        f.reset(); show(currentChannel);
+      } catch {
+        setBanner(orderStatusBanner, "error", "<strong>Submission Failed.</strong> Use Send by WhatsApp or Send by email above.");
+      } finally { submitBtn.disabled = false; }
+    };
 
-      const receiptText = [
-        `SR Official Partnerships — Escrow Receipt (${token})`,
-        `Brand: ${order.brand}`, `Package: ${pkgLabel} ($${total.toLocaleString()})`,
-        `70% Locked: $${p70.toLocaleString()} (TXID: ${order.txid})`, `30% Due on YouTube URL: $${p30.toLocaleString()}`
-      ].join("\n");
+    if (dbReady) {
+      adminIn.onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => adminMsg.textContent = e.message);
+      adminOut.onclick = () => auth.signOut();
+      auth.onAuthStateChanged(u => {
+        ordersRef.off(); adminData = {}; drawAdmin();
+        adminMsg.textContent = u ? "Signed in as " + u.email : "Sign in with partnerships.srofficial@gmail.com to manage live orders.";
+        if (u) ordersRef.on("value", s => { adminData = s.val() || {}; drawAdmin(); }, () => adminMsg.textContent = "This account has no access.");
+      });
+    }
 
-      postFormspree({ Type: "70% Lock", Order_ID: token, Brand: order.brand, Email: order.email, Phone: order.phone, Total: total, Paid_70: p70, Due_30: p30, TXID: order.txid });
-      showDispatch({ token, meta: `70% ($${p70.toLocaleString()}) locked • 30% ($${p30.toLocaleString()}) due on YouTube URL`, deskWa: `https://wa.me/${DESK_WA}?text=${encodeURIComponent(receiptText)}`, clientPhone: order.phone, clientEmail: order.email, subject: `Escrow Receipt — ${token}`, bodyText: receiptText });
-      orderForm.reset(); switchRateTier(activeTier);
-      orderSubmitBtn.disabled = false; orderSubmitBtn.textContent = "Lock 70% Order & Sync to Cloud";
-      showToast(`${token} saved to Firebase!`);
-    });
-
-    payoutForm.addEventListener("submit", async e => {
-      e.preventDefault();
-      const id = payoutOrderId.value.trim().toUpperCase(), url = ytVideoUrl.value.trim(), wallet = payoutWallet.value.trim();
-      if (!extractYouTubeId(url)) { showToast("Please paste a valid YouTube video URL."); return; }
-      payoutSubmitBtn.disabled = true; payoutSubmitBtn.textContent = "Syncing 30% Claim...";
-      let item = (await fbGetOrder(id)) || loadLocal().find(o => o.id.toUpperCase() === id);
-      if (!item) item = { id, brand: "External Claim", email: "-", phone: "", pkgLabel: "Milestone", total: 0, p70: 0, p30: 0, txid: "-", status: "30% Claimed" };
-      else item.status = "30% Claimed";
-      item.videoUrl = url; item.payoutWallet = wallet; item.claimedAt = new Date().toISOString();
-      const list = loadLocal().filter(x => x.id.toUpperCase() !== id); list.push(item); saveLocal(list); await fbSaveOrder(item);
-
-      const claimText = [
-        `SR Official Partnerships — 30% Payout Claim (${id})`,
-        `Live YouTube URL: ${url}`, `30% Balance Due: $${item.p30 ? Number(item.p30).toLocaleString() : "Per Contract"}`, `Payout Destination: ${wallet}`
-      ].join("\n");
-
-      postFormspree({ Type: "30% Claim", Order_ID: id, YouTube_URL: url, Payout_Wallet: wallet });
-      showDispatch({ token: id, meta: `30% payout claim synced for ${url}`, deskWa: `https://wa.me/${DESK_WA}?text=${encodeURIComponent(claimText)}`, clientPhone: item.phone, clientEmail: item.email, subject: `30% Payout Claim — ${id}`, bodyText: claimText });
-      payoutForm.reset(); ytPreview.style.display = "none";
-      payoutSubmitBtn.disabled = false; payoutSubmitBtn.textContent = "Verify URL & Sync 30% Claim";
-      showToast(`${id} claim synced to Firebase!`);
-    });
-
-    document.addEventListener("DOMContentLoaded", () => { switchRateTier("premium"); renderAdmin(); refreshFromCloud(); });
+    function drawAdmin() {
+      adminRows.replaceChildren();
+      Object.entries(adminData).reverse().forEach(([id, o]) => {
+        const c = document.createElement("div"); c.className = "box"; c.style.marginBottom = "10px";
+        const h = document.createElement("strong"); h.textContent = `${o.brand || id} · ${o.status || "New"} · TXID ${o.txidVerified ? "Verified" : "Unverified"}`; c.append(h);
+        [o.package, o.total ? `Total $${o.total} · 70% $${Math.round(o.total * 0.7)} · 30% $${o.total - Math.round(o.total * 0.7)}` : "", o.paymentMethod, o.txid, o.email, o.phone, "Ref " + id].filter(Boolean).forEach(t => { const p = document.createElement("p"); p.textContent = t; c.append(p); });
+        if (o.video) {
+          const vp = document.createElement("p");
+          const va = document.createElement("a"); va.href = o.video; va.target = "_blank"; va.rel = "noopener"; va.textContent = o.video;
+          vp.append("Video: ", va); c.append(vp);
+        }
+        const act = document.createElement("div"); act.className = "actions";
+        const vb = document.createElement("button"); vb.textContent = o.txidVerified ? "Mark TXID Unverified" : "Verify TXID";
+        vb.onclick = () => ordersRef.child(id).update({ txidVerified: !o.txidVerified });
+        act.append(vb);
+        ["70% paid", "Published", "Completed", "Refunded"].forEach(st => {
+          const b = document.createElement("button"); b.textContent = st;
+          b.onclick = () => {
+            if (!confirm("Set status to " + st + "?")) return;
+            const up = { status: st };
+            if (st === "70% paid") up.paidAt = Date.now();
+            if (st === "Published") { const v = prompt("Video link (https://)"); if (!v || !v.startsWith("https://")) return; up.video = v; }
+            ordersRef.child(id).update(up);
+          };
+          act.append(b);
+        });
+        if (o.video) {
+          const msgTxt = `Your video is live: ${o.video}\nPlease check it and send the remaining 30%.`;
+          const wa = document.createElement("button"); wa.className = "go"; wa.textContent = "WhatsApp 30%";
+          wa.onclick = () => openExternal("https://wa.me/" + String(o.phone || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(msgTxt));
+          const ml = document.createElement("a"); ml.className = "btn"; ml.textContent = "Email 30%";
+          ml.href = "mailto:" + encodeURIComponent(o.email || "") + "?subject=Your%20video&body=" + encodeURIComponent(msgTxt);
+          act.append(wa, ml);
+        }
+        c.append(act); adminRows.append(c);
+      });
+    }
   </script>
 </body>
 </html>
